@@ -47315,6 +47315,7 @@ void main(){ vec4 t = vI == 1 ? texture(uF, vU) : texture(uS, vU); if (t.a < .45
         harrow: "post",
         lch: "irons",
         hmb: "holo",
+        tkd: "holo",
         ped: "dot",
         cpk: "own",
         bps: "holo",
@@ -51565,7 +51566,7 @@ void main(){ vec4 t = vI == 1 ? texture(uF, vU) : texture(uS, vU); if (t.a < .45
           tR = Math.min(0.3 * innerHeight, Math.max(tR, m * 1.06));
           window.__TUNM = m / innerHeight;
         }
-        const tr = out.scoped() || P.rsight || g === "ddn" || g === "cpk" || g === "cga" || g === "bps" || g === "src" || g === "odr" || g === "cdb" || g === "hmb" || g === "bal" || g === "ped" ? 0 : Math.max(0, Math.min(1, (F.ads - 0.6) / 0.3)) * tR, pr = renderer.getPixelRatio();
+        const tr = out.scoped() || P.rsight || g === "ddn" || g === "tkd" || g === "cpk" || g === "cga" || g === "bps" || g === "src" || g === "odr" || g === "cdb" || g === "hmb" || g === "bal" || g === "ped" ? 0 : Math.max(0, Math.min(1, (F.ads - 0.6) / 0.3)) * tR, pr = renderer.getPixelRatio();
         TUN.uTunR.value = tr * pr;
         TUN.uTunC.value.set((sp.x * 0.5 + 0.5) * innerWidth * pr, (sp.y * 0.5 + 0.5) * innerHeight * pr);
         if (tr > 0 && !(TUNG = TUNG || /* @__PURE__ */ new Set()).has(g)) {
@@ -55858,7 +55859,7 @@ void main(){ vec4 t = vI == 1 ? texture(uF, vU) : texture(uS, vU); if (t.a < .45
   }
   function upgradeOptic(THREE, g, root, gcol = 6349055, keep = SLAB_OPT.has(g) ? 0 : 1) {
     const k = OPTK[g];
-    if (!k || k[0] === "i" || ["ped", "hmb", "gsx", "wkl", "ykz", "asg", "smx", "aru", "hak", "dio", "ol2", "dgs", "grd", "b11", "dnd", "fen", "lmu", "clm", "omn", "vpr", "cga", "cgs", "bps", "c6", "src", "odr", "cdb", "lch"].includes(g)) return null;
+    if (!k || k[0] === "i" || ["tkd", "ped", "hmb", "gsx", "wkl", "ykz", "asg", "smx", "aru", "hak", "dio", "ol2", "dgs", "grd", "b11", "dnd", "fen", "lmu", "clm", "omn", "vpr", "cga", "cgs", "bps", "c6", "src", "odr", "cdb", "lch"].includes(g)) return null;
     root.updateMatrixWorld(true);
     const inv = root.matrixWorld.clone().invert();
     const bbOf = (o) => {
@@ -56291,7 +56292,7 @@ void main(){ vec4 t = vI == 1 ? texture(uF, vU) : texture(uS, vU); if (t.a < .45
         lmu: { label: "LEAD MULCHER \u2014 drum-fed machine gun", base: "rifle", bd: 1, anchor: [-795, -131], lt: [-492, -126], muzzle: [0, 0], sight: [-661, 124], auto: 0.07, flash: 0.45, mag: 100, rate: 0.07, mech: "none", parts: { Mag: "mag", Trigger: "trigger" }, groups: { Forend: "upper", Optic: "upper", Frame: "lower", Barrels: "lower", RecoilSlide: "lower", Trigger: "lower", Stock: "attach", Grip: "attach", Mag: "attach" }, hide: [] },
         hts: { label: "HOT SHOTS \u2014 quad-barrel pump shotgun", base: "shotgun", bd: 1, anchor: [-565, -74], lt: [-313, -49], muzzle: [0, 0], sight: [-422.6, 69.8], auto: 0, flash: 0.75, mag: 4, rk: "shells", rate: 0.85, mech: "pump", parts: { Pump: "pump", Trigger: "trigger" }, groups: { Block: "upper", Shroud: "upper", Barrels: "upper", Receiver: "upper", Decals: "upper", Stock: "lower", Guard: "lower" }, hide: [] },
         hpp: { label: "HEAD POPPA \u2014 junk flanker pump shotgun", base: "shotgun", bd: 1, anchor: [-727, -116], lt: [-229, -72], muzzle: [0, 0], sight: [-596.8, 56], auto: 0, flash: 0.8, mag: 6, rk: "shells", rate: 0.9, mech: "pump", parts: { Pump: "pump", Trigger: "trigger" }, groups: { Shroud: "upper", Front: "upper", Receiver: "upper", Spikes: "upper", Decals: "upper", Stock: "lower", Grip: "lower", Tube: "lower", Straps: "lower" }, hide: [] },
-        tkd: { label: "1000 DEGREES \u2014 suppressed heat sidearm", base: "pistol", bd: 1, gcol: 16738842, ltf: [-4e-4, 0.2701, -0.0491], pistolClass: 1, anchor: [-325, -40], muzzle: [0, 0], sight: [-250.2, 58.8], auto: 0, flash: 0.12, fcol: 16747072, mag: 12, rate: 0.22, mech: "none", parts: { Trigger: "trigger", Mag: "mag" }, groups: { Slide: "upper", Supp: "upper", Optic: "upper", Decals: "upper", Frame: "lower", Grip: "lower", Module: "lower" }, hide: [] },
+        tkd: { label: "1000 DEGREES \u2014 suppressed heat sidearm", base: "pistol", bd: 1, gcol: 16738842, ltf: [-4e-4, 0.2701, -0.0491], pistolClass: 1, anchor: [-425, -58], muzzle: [0, 0], sight: [-322, 61], auto: 0, flash: 0.12, fcol: 16747072, mag: 12, rate: 0.22, mech: "none", parts: { Trigger: "trigger", Mag: "mag" }, groups: { Supp: "upper", Slide: "upper", PlasmaCore: "upper", Frame: "lower", Grip: "lower", Mag: "lower", Trigger: "lower", Shroud: "attach", Optic: "attach", OpticGlass: "attach", Module: "attach", PlasmaGauge: "attach" }, hide: [] },
         six: { label: "6IX PELLETZ \u2014 tactical pump shotgun", base: "shotgun", bd: 1, anchor: [-769, -64], lt: [-462, -55], muzzle: [0, 0], sight: [-672.7, 102.9], auto: 0, flash: 0.75, mag: 6, rk: "shells", rate: 0.85, mech: "pump", parts: { Pump: "pump", Trigger: "trigger" }, groups: { Barrel: "upper", Shroud: "upper", Receiver: "upper", Optic: "upper", Decals: "upper", Lower: "lower", Grip: "lower", Stock: "lower", Light: "lower", MagTube: "lower" }, hide: [] },
         aru: { label: "A.R.U \u2014 assault rifle unit", base: "rifle", bd: 1, gcol: 4259680, anchor: [-600, -110], lt: [-276, -70], muzzle: [0, 0], sight: [-559, 108.4], auto: 0.085, flash: 0.35, mag: 30, rate: 0.085, mech: "none", parts: { Mag: "mag", Trigger: "trigger" }, groups: { Frame: "upper", Cover: "upper", Optic: "upper", OpticTint: "upper", OpticDot: "upper", GlowVents: "upper", Glow2Fx: "upper", Barrels: "lower", Forend: "lower", RecoilSlide: "lower", Trigger: "lower", Grip: "attach", Stock: "attach", Mag: "attach" }, hide: [] },
         c45: { label: "CANNON-45 \u2014 six-shot grenade launcher", base: "rifle", bd: 1, anchor: [-614, -67], lt: [-250, -114], muzzle: [0, 0], sight: [-620.8, 84.9], auto: 0, flash: 0.9, fcol: 16752704, mag: 6, rate: 0.7, mech: "none", magAx: [1, 0, 0], magW: 0.165, parts: { Drum: "mag", Trigger: "trigger" }, groups: { Barrel: "upper", Receiver: "upper", Optic: "upper", Decals: "upper", Frame: "lower", Fore: "lower", Grip: "lower", Stock: "lower", Drum: "attach", Trigger: "attach" }, hide: [] },
