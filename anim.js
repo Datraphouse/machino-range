@@ -47314,6 +47314,7 @@ void main(){ vec4 t = vI == 1 ? texture(uF, vU) : texture(uS, vU); if (t.a < .45
         rifle: "dot",
         harrow: "post",
         lch: "irons",
+        hmb: "holo",
         cpk: "own",
         bps: "holo",
         ae9: "own",
@@ -51563,7 +51564,7 @@ void main(){ vec4 t = vI == 1 ? texture(uF, vU) : texture(uS, vU); if (t.a < .45
           tR = Math.min(0.3 * innerHeight, Math.max(tR, m * 1.06));
           window.__TUNM = m / innerHeight;
         }
-        const tr = out.scoped() || P.rsight || g === "cpk" || g === "cga" || g === "bps" || g === "src" || g === "odr" || g === "cdb" ? 0 : Math.max(0, Math.min(1, (F.ads - 0.6) / 0.3)) * tR, pr = renderer.getPixelRatio();
+        const tr = out.scoped() || P.rsight || g === "cpk" || g === "cga" || g === "bps" || g === "src" || g === "odr" || g === "cdb" || g === "hmb" ? 0 : Math.max(0, Math.min(1, (F.ads - 0.6) / 0.3)) * tR, pr = renderer.getPixelRatio();
         TUN.uTunR.value = tr * pr;
         TUN.uTunC.value.set((sp.x * 0.5 + 0.5) * innerWidth * pr, (sp.y * 0.5 + 0.5) * innerHeight * pr);
         if (tr > 0 && !(TUNG = TUNG || /* @__PURE__ */ new Set()).has(g)) {
@@ -55856,7 +55857,7 @@ void main(){ vec4 t = vI == 1 ? texture(uF, vU) : texture(uS, vU); if (t.a < .45
   }
   function upgradeOptic(THREE, g, root, gcol = 6349055, keep = SLAB_OPT.has(g) ? 0 : 1) {
     const k = OPTK[g];
-    if (!k || k[0] === "i" || ["gsx", "wkl", "ykz", "asg", "smx", "aru", "hak", "dio", "ol2", "dgs", "grd", "b11", "dnd", "fen", "lmu", "clm", "omn", "vpr", "cga", "cgs", "bps", "c6", "src", "odr", "cdb", "lch"].includes(g)) return null;
+    if (!k || k[0] === "i" || ["hmb", "gsx", "wkl", "ykz", "asg", "smx", "aru", "hak", "dio", "ol2", "dgs", "grd", "b11", "dnd", "fen", "lmu", "clm", "omn", "vpr", "cga", "cgs", "bps", "c6", "src", "odr", "cdb", "lch"].includes(g)) return null;
     root.updateMatrixWorld(true);
     const inv = root.matrixWorld.clone().invert();
     const bbOf = (o) => {
@@ -56311,7 +56312,7 @@ void main(){ vec4 t = vI == 1 ? texture(uF, vU) : texture(uS, vU); if (t.a < .45
         ryu: { label: "RYUJIN \u2014 single-shot launcher", base: "rifle", bd: 1, gcol: 6356864, anchor: [-510, -66], lt: [-225, -126], muzzle: [0, 0], sight: [-229, 122], auto: 0, flash: 1.1, mag: 1, rate: 1.2, mech: "none", parts: { Trigger: "trigger" }, groups: { Housing: "upper", Tube: "upper", Spine: "upper", Sight: "upper", Decals: "upper", Fore: "lower", Grip: "lower", Cap: "lower" }, hide: [] },
         smx: { label: "SUPER-MAX \u2014 energy bullpup", base: "rifle", bd: 1, energy: 1, fcol: 6356848, gcol: 4259680, gcol2: 9502624, anchor: [-440, -112], lt: [-204, -79], muzzle: [0, 0], sight: [-444, 108], auto: 0.1, flash: 0.4, mag: 45, rate: 0.1, mech: "none", parts: { Mag: "mag", Trigger: "trigger" }, groups: { Frame: "upper", Deck: "upper", Optic: "upper", GlowVents: "upper", Glow2Fx: "upper", GlowMag: "upper", Barrels: "lower", RecoilSlide: "lower", Trigger: "lower", Grip: "attach", Stock: "attach", Mag: "attach" }, hide: [] },
         bal: { label: "THE BALBOA \u2014 shrouded heavy revolver", base: "pistol", bd: 1, ltf: [-4e-4, 0.2701, -0.0491], pistolClass: 1, anchor: [-296, -40], muzzle: [0, 0], sight: [-240.8, 33.8], auto: 0, flash: 0.45, mag: 6, rate: 0.42, mech: "none", parts: { Cylinder: "cylinder", Trigger: "trigger", Hammer: "aux" }, groups: { Shroud: "upper", Light: "upper", Decals: "upper", Frame: "lower", Grip: "lower", Cylinder: "lower" }, hide: [] },
-        hmb: { label: "THE HAMBURGER \u2014 low-bore armoured revolver", base: "pistol", bd: 1, gcol: 5308256, ltf: [-4e-4, 0.2701, -0.0491], pistolClass: 1, anchor: [-290, -10], muzzle: [0, 0], sight: [-273.2, 84.8], auto: 0, flash: 0.5, mag: 6, rate: 0.45, mech: "none", parts: { Cylinder: "cylinder", Trigger: "trigger", Hammer: "aux" }, groups: { Shroud: "upper", Body: "upper", Decals: "upper", Frame: "lower", Grip: "lower", Guard: "lower", Cylinder: "lower", Fold: "lower" }, hide: [] },
+        hmb: { label: "THE HAMBURGER \u2014 low-bore armoured revolver", base: "pistol", bd: 1, gcol: 5308256, ltf: [-4e-4, 0.2701, -0.0491], pistolClass: 1, anchor: [-290, -10], muzzle: [0, 0], sight: [-234.9, 63.7], auto: 0, flash: 0.5, mag: 6, rate: 0.45, mech: "none", parts: { Cylinder: "cylinder", Trigger: "trigger", Hammer: "aux" }, groups: { Shroud: "upper", Armor: "upper", Body: "upper", Barrel: "upper", Frame: "lower", Cylinder: "lower", Grip: "lower", Trigger: "lower", Hammer: "lower", Fold: "attach", Cage: "attach", Sight: "attach" }, hide: [] },
         tim: { label: "TIME IMPERFECT \u2014 compact SMG", base: "rifle", bd: 1, gcol: 5308392, anchor: [-442, -70], lt: [-290, -95], muzzle: [0, 0], sight: [-443.6, 99.3], auto: 0.075, flash: 0.35, mag: 32, rate: 0.075, mech: "none", parts: { Mag: "mag", Trigger: "trigger" }, groups: { Supp: "upper", Shroud: "upper", Handle: "upper", Receiver: "upper", Rail: "upper", Optic: "upper", Decals: "upper", Stock: "lower", Grip: "lower", Fore: "lower", Stop: "lower", Guard: "lower" }, hide: [] },
         trw: { label: "TRAINING WHEELS \u2014 bullpup marksman", base: "rifle", bd: 1, gcol: 5308368, anchor: [-692, -27], lt: [-400, -62], muzzle: [0, 0], sight: [-638.5, 108.8], auto: 0, flash: 0.7, mag: 10, rate: 0.32, mech: "none", parts: { Mag: "mag", Trigger: "trigger" }, groups: { Barrel: "upper", Cover: "upper", Frame: "upper", Rear: "upper", Rail: "upper", Optic: "upper", Cables: "upper", Decals: "upper", Lower: "lower", Grip: "lower", Guard: "lower", Brace: "lower", Butt: "lower" }, hide: [] },
         ttt: { label: "TUNG TUNG TUNG SAHUR \u2014 compact carbine", base: "rifle", bd: 1, gcol: 5308240, anchor: [-479, -42], lt: [-335, -80], muzzle: [0, 0], sight: [-466.8, 108], auto: 0.09, flash: 0.45, mag: 30, rate: 0.09, mech: "none", parts: { Trigger: "trigger" }, groups: { Brake: "upper", Guard: "upper", Shroud: "upper", Cover: "upper", Optic: "upper", Block: "upper", Decals: "upper", Lower: "lower", Stock: "lower", Brace: "lower", Fore: "lower", Grip: "lower", Cables: "lower" }, hide: [] },
