@@ -1,0 +1,7 @@
+# Machino Range
+
+Playable build: https://datraphouse.github.io/machino-range/
+
+Browser shooting range. This repo only holds the built game; the source is in machino-range-game-source.
+
+Sound credits: Free Firearm Sound Library (CC0), Kenney (CC0), OpenGameArt CC0 packs, Sonniss GDC game audio bundles. Character animations: Adobe Mixamo. Assets are part of the game and are not offered for separate reuse.
