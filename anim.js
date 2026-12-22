@@ -47315,6 +47315,7 @@ void main(){ vec4 t = vI == 1 ? texture(uF, vU) : texture(uS, vU); if (t.a < .45
         harrow: "post",
         lch: "irons",
         hmb: "holo",
+        ped: "dot",
         cpk: "own",
         bps: "holo",
         ae9: "own",
@@ -55857,7 +55858,7 @@ void main(){ vec4 t = vI == 1 ? texture(uF, vU) : texture(uS, vU); if (t.a < .45
   }
   function upgradeOptic(THREE, g, root, gcol = 6349055, keep = SLAB_OPT.has(g) ? 0 : 1) {
     const k = OPTK[g];
-    if (!k || k[0] === "i" || ["hmb", "gsx", "wkl", "ykz", "asg", "smx", "aru", "hak", "dio", "ol2", "dgs", "grd", "b11", "dnd", "fen", "lmu", "clm", "omn", "vpr", "cga", "cgs", "bps", "c6", "src", "odr", "cdb", "lch"].includes(g)) return null;
+    if (!k || k[0] === "i" || ["ped", "hmb", "gsx", "wkl", "ykz", "asg", "smx", "aru", "hak", "dio", "ol2", "dgs", "grd", "b11", "dnd", "fen", "lmu", "clm", "omn", "vpr", "cga", "cgs", "bps", "c6", "src", "odr", "cdb", "lch"].includes(g)) return null;
     root.updateMatrixWorld(true);
     const inv = root.matrixWorld.clone().invert();
     const bbOf = (o) => {
@@ -56308,7 +56309,7 @@ void main(){ vec4 t = vI == 1 ? texture(uF, vU) : texture(uS, vU); if (t.a < .45
         mag: { label: "MAGGY THE MAGSTA \u2014 heavy carbine", base: "rifle", bd: 1, gcol: 4259696, anchor: [-593, -60], lt: [-305, -69], muzzle: [0, 0], sight: [-568.8, 97.8], auto: 0.11, flash: 0.45, mag: 24, rate: 0.11, mech: "none", parts: { Mag: "mag", Trigger: "trigger" }, groups: { Brake: "upper", Shroud: "upper", Upper: "upper", Optic: "upper", Decals: "upper", Hand: "lower", Lower: "lower", Frame: "lower", Grip: "lower" }, hide: [] },
         nby: { label: "NASTY BUNCH \u2014 suppressed marksman rifle", base: "rifle", bd: 1, gcol: 10551104, anchor: [-950, -60], lt: [-585, -34], muzzle: [0, 0], sight: [-958.8, 97.8], auto: 0, flash: 0.2, mag: 10, rate: 0.3, mech: "none", parts: { Mag: "mag", Trigger: "trigger" }, groups: { Supp: "upper", Barrel: "upper", Hand: "upper", Scope: "upper", Decals: "upper", Receiver: "lower", Stock: "lower", Grip: "lower", Cables: "lower" }, hide: [] },
         ots: { label: "OLD TIMEY SHOOTA \u2014 suppressed bullpup rifle", base: "rifle", bd: 1, gcol: 5308288, anchor: [-822, -51], lt: [-538, -19], muzzle: [0, 0], sight: [-737.6, 96.8], auto: 0, flash: 0.2, mag: 20, rate: 0.22, mech: "none", parts: { Mag: "mag", Trigger: "trigger" }, groups: { Supp: "upper", Barrel: "upper", Cover: "upper", Optic: "upper", Decals: "upper", Body: "lower", Stock: "lower", Grip: "lower" }, hide: [] },
-        ped: { label: "PERFECT EDGE \u2014 suppressed bayonet pistol", base: "pistol", bd: 1, ltf: [-4e-4, 0.2701, -0.0491], pistolClass: 1, anchor: [-300, -30], muzzle: [0, 0], sight: [-266.6, 45.6], auto: 0, flash: 0.1, mag: 15, rate: 0.2, mech: "none", parts: { Trigger: "trigger", Mag: "mag" }, groups: { Supp: "upper", Slide: "upper", Optic: "upper", Decals: "upper", Frame: "lower", Grip: "lower", Blade: "lower", Wire: "lower" }, hide: [] },
+        ped: { label: "PERFECT EDGE \u2014 suppressed bayonet pistol", base: "pistol", bd: 1, ltf: [-4e-4, 0.2701, -0.0491], pistolClass: 1, anchor: [-262, -30], muzzle: [0, 0], sight: [-226, 27.6], auto: 0, flash: 0.1, mag: 15, rate: 0.2, mech: "none", parts: { Trigger: "trigger", Mag: "mag" }, groups: { Supp: "upper", Slide: "upper", Wire: "upper", Frame: "lower", Grip: "lower", Mag: "lower", Trigger: "lower", Light: "attach", Blade: "attach", Optic: "attach", OpticGlass: "attach" }, hide: [] },
         ryu: { label: "RYUJIN \u2014 single-shot launcher", base: "rifle", bd: 1, gcol: 6356864, anchor: [-510, -66], lt: [-225, -126], muzzle: [0, 0], sight: [-229, 122], auto: 0, flash: 1.1, mag: 1, rate: 1.2, mech: "none", parts: { Trigger: "trigger" }, groups: { Housing: "upper", Tube: "upper", Spine: "upper", Sight: "upper", Decals: "upper", Fore: "lower", Grip: "lower", Cap: "lower" }, hide: [] },
         smx: { label: "SUPER-MAX \u2014 energy bullpup", base: "rifle", bd: 1, energy: 1, fcol: 6356848, gcol: 4259680, gcol2: 9502624, anchor: [-440, -112], lt: [-204, -79], muzzle: [0, 0], sight: [-444, 108], auto: 0.1, flash: 0.4, mag: 45, rate: 0.1, mech: "none", parts: { Mag: "mag", Trigger: "trigger" }, groups: { Frame: "upper", Deck: "upper", Optic: "upper", GlowVents: "upper", Glow2Fx: "upper", GlowMag: "upper", Barrels: "lower", RecoilSlide: "lower", Trigger: "lower", Grip: "attach", Stock: "attach", Mag: "attach" }, hide: [] },
         bal: { label: "THE BALBOA \u2014 shrouded heavy revolver", base: "pistol", bd: 1, ltf: [-4e-4, 0.2701, -0.0491], pistolClass: 1, anchor: [-296, -40], muzzle: [0, 0], sight: [-243, 30.3], auto: 0, flash: 0.45, mag: 6, rate: 0.42, mech: "none", parts: { Cylinder: "cylinder", Trigger: "trigger", Hammer: "aux" }, groups: { Shroud: "upper", Front: "upper", Rail: "upper", Receiver: "upper", Lower: "lower", Guard: "lower", Cylinder: "lower", Grip: "lower", Trigger: "lower", Hammer: "lower", SideRail: "attach", Light: "attach", Lens: "attach" }, hide: [] },
