@@ -51563,7 +51563,7 @@ void main(){ vec4 t = vI == 1 ? texture(uF, vU) : texture(uS, vU); if (t.a < .45
           tR = Math.min(0.3 * innerHeight, Math.max(tR, m * 1.06));
           window.__TUNM = m / innerHeight;
         }
-        const tr = out.scoped() || P.rsight || g === "cpk" || g === "cga" || g === "bps" || g === "src" ? 0 : Math.max(0, Math.min(1, (F.ads - 0.6) / 0.3)) * tR, pr = renderer.getPixelRatio();
+        const tr = out.scoped() || P.rsight || g === "cpk" || g === "cga" || g === "bps" || g === "src" || g === "odr" ? 0 : Math.max(0, Math.min(1, (F.ads - 0.6) / 0.3)) * tR, pr = renderer.getPixelRatio();
         TUN.uTunR.value = tr * pr;
         TUN.uTunC.value.set((sp.x * 0.5 + 0.5) * innerWidth * pr, (sp.y * 0.5 + 0.5) * innerHeight * pr);
         if (tr > 0 && !(TUNG = TUNG || /* @__PURE__ */ new Set()).has(g)) {
@@ -52621,6 +52621,7 @@ void main(){ vec4 t = vI == 1 ? texture(uF, vU) : texture(uS, vU); if (t.a < .45
       Object.assign(FPG.cgs, { scope: true, pip: { r: 0.0152, zoom: 5.5, col: 16726568 }, fov: 18, vfov: 40, zoom: 5.5, avf: 30, adsZ: 0.3, mass: 1.6 });
       Object.assign(FPG.cga, { zoom: 2.2, avf: 26 });
       Object.assign(FPG.src, { zoom: 1.6 });
+      Object.assign(FPG.odr, { zoom: 1.6 });
       Object.assign(FPG.c6, { scope: true, pip: { r: 0.0144, zoom: 3, col: 16752688 }, fov: 30, vfov: 46, zoom: 3, avf: 30 });
       Object.assign(FPG.lch, { mass: 1.6, draw: "heavy" });
       D2HIP = {
@@ -55855,7 +55856,7 @@ void main(){ vec4 t = vI == 1 ? texture(uF, vU) : texture(uS, vU); if (t.a < .45
   }
   function upgradeOptic(THREE, g, root, gcol = 6349055, keep = SLAB_OPT.has(g) ? 0 : 1) {
     const k = OPTK[g];
-    if (!k || k[0] === "i" || ["gsx", "wkl", "ykz", "asg", "smx", "aru", "hak", "dio", "ol2", "dgs", "grd", "b11", "dnd", "fen", "lmu", "clm", "omn", "vpr", "cga", "cgs", "bps", "c6", "src"].includes(g)) return null;
+    if (!k || k[0] === "i" || ["gsx", "wkl", "ykz", "asg", "smx", "aru", "hak", "dio", "ol2", "dgs", "grd", "b11", "dnd", "fen", "lmu", "clm", "omn", "vpr", "cga", "cgs", "bps", "c6", "src", "odr"].includes(g)) return null;
     root.updateMatrixWorld(true);
     const inv = root.matrixWorld.clone().invert();
     const bbOf = (o) => {
@@ -56272,7 +56273,7 @@ void main(){ vec4 t = vI == 1 ? texture(uF, vU) : texture(uS, vU); if (t.a < .45
         c6: { label: "HOME RUNNER \u2014 Service Model C-6 suppressed carbine", base: "rifle", gcol: 16752688, ltf: [0.0225, 7e-3, 0.0206], anchor: [-655, -72], lt: [-400, -96], muzzle: [0, 0], sight: [-700, 95.3], auto: 0.09, flash: 0.12, mag: 30, rate: 0.09, mech: "none", parts: { Mag: "mag", Trigger: "trigger" }, groups: { Suppressor: "upper", Barrel: "upper", Hand: "upper", Truss: "upper", SideRail: "upper", Guard: "upper", Cowl: "lower", Frame: "lower", Foregrip: "lower", Mag: "lower", Trigger: "lower", Receiver: "attach", Stock: "attach", Scope: "attach" }, hide: [] },
         cga: { label: "HARDLINER \u2014 Model-CGA Util marksman rifle", base: "rifle", ltf: [0.0225, 7e-3, 0.0206], anchor: [-911, -85], lt: [-577, -125], muzzle: [0, 0], sight: [-839, 116], auto: 0, flash: 0.45, mag: 10, rate: 0.28, mech: "bolt", parts: { Mag: "mag", Trigger: "trigger", Bolt: "bolt", Bipod: "aux" }, groups: { Barrel: "upper", Handguard: "upper", Receiver: "upper", Rail: "upper", Lower: "lower", Stock: "lower", Grip: "lower", Foregrip: "lower", Optic: "attach", OpticGlass: "attach" }, hide: [] },
         cgs: { label: "KINGSMAN \u2014 Service Model D-S sniper", base: "rifle", ltf: [0.0225, 7e-3, 0.0206], anchor: [-911, -85], lt: [-670, -125], muzzle: [0, 0], sight: [-931.5, 95.7], auto: 0, flash: 0.7, mag: 5, rate: 1.2, mech: "boltaction", parts: { Mag: "mag", Trigger: "trigger", Bolt: "bolt", Bipod: "aux" }, groups: { Barrel: "upper", Handguard: "upper", Receiver: "upper", Rail: "upper", Lower: "lower", Stock: "lower", Grip: "lower", Foregrip: "lower", Optic: "attach", Laser: "attach" }, hide: [] },
-        odr: { label: "OPEN-FRAME \u2014 olive assault rifle", base: "rifle", ltf: [0.0209, 0.0195, 0.041], anchor: [-735, -92], lt: [-420, -180], muzzle: [2, 0], sight: [-692, 108], auto: 0.1, flash: 0.35, mag: 30, rate: 0.1, mech: "none", parts: { Mag: "mag", Trigger: "trigger" }, groups: { Receiver: "upper", Shroud: "upper", Lower: "lower", Grip: "lower", Stock: "lower" }, hide: [] },
+        odr: { label: "FIRST GRADE \u2014 olive marksman carbine", base: "rifle", ltf: [0.0225, 7e-3, 0.0206], anchor: [-798, -92], lt: [-440, -86], muzzle: [0, 0], sight: [-818, 109.3], auto: 0.1, flash: 0.35, mag: 30, rate: 0.1, mech: "none", parts: { Mag: "mag", Trigger: "trigger" }, groups: { Barrel: "upper", Tubes: "upper", Cover: "upper", Light: "upper", Guard: "lower", Strap: "lower", Lower: "lower", Mag: "lower", Trigger: "lower", Receiver: "attach", Grip: "attach", Stock: "attach", Optic: "attach", OpticGlass: "attach", Glow: "attach" }, hide: [] },
         src: { label: "STANDARD USE \u2014 SR-C-19842 Omni Corp carbine", base: "rifle", ltf: [0.0225, 7e-3, 0.0206], anchor: [-556, -80], lt: [-265, -84], muzzle: [0, 0], sight: [-552, 97.3], auto: 0.11, flash: 0.35, mag: 25, rate: 0.11, mech: "none", parts: { Mag: "mag", Trigger: "trigger" }, groups: { Barrel: "upper", Guard: "upper", Rail: "upper", Chassis: "upper", GlassWindow: "upper", Cradle: "lower", Foregrip: "lower", Mag: "lower", Lower: "lower", Trigger: "lower", Receiver: "attach", Grip: "attach", Stock: "attach", Optic: "attach", OpticGlass: "attach" }, hide: [] },
         omn: { label: "SHARPSHOOTER \u2014 Omnis Foundry 07 compact SMG", base: "rifle", anchor: [-298, -80], lt: [-134, -96], muzzle: [1, 0], sight: [-321, 64.5], auto: 0.065, flash: 0.25, mag: 32, rate: 0.065, mech: "bolt", boltT: 0.022, parts: { Magazine: "mag", Trigger: "trigger", Bolt: "bolt" }, groups: { Barrel: "upper", FrontSight: "upper", Shroud: "upper", Rail: "upper", Receiver: "upper", Grip: "lower", Magazine: "lower", Foregrip: "lower", Stock: "lower", Trigger: "lower", Optic: "attach", Bolt: "attach", Spring: "attach" }, hide: [] },
         cgu: { label: "BATTERIZER \u2014 MODEL C-GUTIL burst laser rifle", base: "rifle", anchor: [-435, -43], lt: [-150, -45], muzzle: [0, 0], sight: [-227.6, 88.8], auto: 0, burst: [3, 0.075], flash: 0.25, mag: 36, fcol: 7399679, energy: 1, beam: [0.012, 0.07], rate: 0.42, mech: "none", parts: { Magazine: "mag", Trigger: "trigger", Charger: "bolt" }, groups: { Barrel: "upper", Rail: "upper", Body: "upper", Coil: "upper", Receiver: "lower", Arm: "lower", Grip: "lower", Trigger: "lower", Stock: "lower", Magazine: "attach", Charger: "attach" }, hide: [] },
