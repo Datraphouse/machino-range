@@ -47310,6 +47310,7 @@ void main(){ vec4 t = vI == 1 ? texture(uF, vU) : texture(uS, vU); if (t.a < .45
     "src/sights.js"() {
       init_scopes();
       STYLE = {
+        jir: "holo",
         bmx: "skull",
         hol: "dot",
         // reticle per gun (default 'dot' when the gun has an optic, 'irons' when it has none)
@@ -51034,7 +51035,7 @@ void main(){ vec4 t = vI == 1 ? texture(uF, vU) : texture(uS, vU); if (t.a < .45
     scopeEl.style.cssText = "position:fixed;inset:0;pointer-events:none;display:none;background:radial-gradient(circle at 50% 50%,transparent 0,transparent 31vmin,#000 31.5vmin);";
     scopeEl.innerHTML = '<div style="position:absolute;left:50%;top:19vmin;bottom:19vmin;width:1px;background:#000"></div><div style="position:absolute;top:50%;left:calc(50% - 31vmin);right:calc(50% - 31vmin);height:1px;background:#000"></div><div style="position:absolute;left:calc(50% - 2px);top:calc(50% - 2px);width:4px;height:4px;border-radius:50%;background:#e22"></div>';
     document.body.appendChild(scopeEl);
-    const NOTUN = /* @__PURE__ */ new Set(["bmx", "hol", "spz", "wkb", "bfb", "ddn", "tkd", "tim", "wdc", "mag", "six", "cpk", "cga", "bps", "src", "odr", "cdb", "hmb", "bal", "ped"]);
+    const NOTUN = /* @__PURE__ */ new Set(["jir", "bmx", "hol", "spz", "wkb", "bfb", "ddn", "tkd", "tim", "wdc", "mag", "six", "cpk", "cga", "bps", "src", "odr", "cdb", "hmb", "bal", "ped"]);
     const SIGHTS = createSights(three_module_exports), OPT = {};
     const TUN = { uTunR: { value: 0 }, uTunC: { value: new Vector2() } }, TUN_R = 0.11;
     let TUNG = null;
@@ -55881,7 +55882,7 @@ void main(){ vec4 t = vI == 1 ? texture(uF, vU) : texture(uS, vU); if (t.a < .45
   }
   function upgradeOptic(THREE, g, root, gcol = 6349055, keep = SLAB_OPT.has(g) ? 0 : 1) {
     const k = OPTK[g];
-    if (!k || k[0] === "i" || ["bmx", "spz", "wkb", "irb", "ots", "bfb", "nby", "six", "mag", "tkd", "tim", "wdc", "ped", "hmb", "gsx", "wkl", "ykz", "asg", "smx", "aru", "hak", "dio", "ol2", "dgs", "grd", "b11", "dnd", "fen", "lmu", "clm", "omn", "vpr", "cga", "cgs", "bps", "c6", "src", "odr", "cdb", "lch"].includes(g)) return null;
+    if (!k || k[0] === "i" || ["jir", "bmx", "spz", "wkb", "irb", "ots", "bfb", "nby", "six", "mag", "tkd", "tim", "wdc", "ped", "hmb", "gsx", "wkl", "ykz", "asg", "smx", "aru", "hak", "dio", "ol2", "dgs", "grd", "b11", "dnd", "fen", "lmu", "clm", "omn", "vpr", "cga", "cgs", "bps", "c6", "src", "odr", "cdb", "lch"].includes(g)) return null;
     root.updateMatrixWorld(true);
     const inv = root.matrixWorld.clone().invert();
     const bbOf = (o) => {
@@ -56359,7 +56360,7 @@ void main(){ vec4 t = vI == 1 ? texture(uF, vU) : texture(uS, vU); if (t.a < .45
         hgl: { label: "HE GON' LET IT CLANK \u2014 heavy revolver", base: "pistol", bd: 1, rare: 1, cls: "hcannon", ltf: [-4e-4, 0.2701, -0.0491], pistolClass: 1, gcol: 4251903, anchor: [-401.9, -36], muzzle: [0, 0], sight: [-312.3, 57.1], auto: 0, flash: 0.5, mag: 6, rate: 0.5, mech: "none", parts: { Cylinder: "cylinder", Trigger: "trigger", Hammer: "aux" }, groups: { Upper: "upper", Frame: "upper", Optic: "upper", Cables: "upper", Decals: "upper", Shroud: "lower", Grip: "lower", Guard: "lower", Cylinder: "attach", Trigger: "attach", Hammer: "attach" }, hide: [] },
         hns: { label: "HARD N STIFF \u2014 energy pump shotgun", base: "shotgun", bd: 1, rare: 1, cls: "pump", gcol: 4251903, anchor: [-787.7, -63.2], lt: [-496.1, -62.1], muzzle: [0, 0], sight: [-733.2, 81.4], auto: 0, flash: 0.7, mag: 6, rate: 0.85, mech: "pump", parts: { Pump: "pump", Trigger: "trigger" }, groups: { Shroud: "upper", Receiver: "upper", Barrel: "upper", Emitter: "upper", Decals: "upper", Grip: "lower", Stock: "lower", Light: "lower", Pump: "attach", Trigger: "attach" }, hide: [] },
         hyl: { label: "HYLEX-676 \u2014 bullpup kinetic rifle", base: "rifle", bd: 1, rare: 1, cls: "ar", gcol: 4251903, anchor: [-568.8, -99.9], lt: [-312.9, -212.1], muzzle: [0, 0], sight: [-588.8, 114.2], auto: 0.09, flash: 0.35, mag: 30, rate: 0.09, mech: "none", parts: { Mag: "mag", Trigger: "trigger" }, groups: { Upper: "upper", Muzzle: "upper", Core: "upper", Cables: "upper", Decals: "upper", Lower: "lower", Grip: "lower", Stock: "lower", Mag: "attach", Trigger: "attach" }, hide: [] },
-        jir: { label: "JOHN'S IRON \u2014 rail-mount hand cannon", base: "pistol", bd: 1, rare: 1, cls: "hcannon", ltf: [-4e-4, 0.2701, -0.0491], pistolClass: 1, gcol: 4251903, anchor: [-350.6, -28.3], muzzle: [0, 0], sight: [-287.1, 59.4], auto: 0, flash: 0.45, mag: 6, rate: 0.45, mech: "none", parts: { Cylinder: "cylinder", Trigger: "trigger", Hammer: "aux" }, groups: { Upper: "upper", Frame: "upper", Optic: "upper", Cables: "upper", Decals: "upper", Shroud: "lower", Block: "lower", Grip: "lower", Guard: "lower", Cylinder: "attach", Trigger: "attach", Hammer: "attach" }, hide: [] },
+        jir: { label: "JOHN'S IRON \u2014 rail-mount hand cannon", base: "pistol", bd: 1, rare: 1, cls: "hcannon", ltf: [-4e-4, 0.2701, -0.0491], pistolClass: 1, gcol: 4251903, rcol: 4255976, anchor: [-394, -56], muzzle: [15, 0], sight: [-291.5, 55.9], auto: 0, flash: 0.45, mag: 6, rate: 0.45, mech: "none", parts: { Cylinder: "cylinder", Trigger: "trigger" }, groups: { Shroud: "upper", Top: "upper", Core: "upper", Fore: "lower", Rail: "lower", Grip: "lower", Frame: "attach", Trigger: "attach", Cylinder: "attach", Optic: "attach", OpticGlass: "attach", PlasmaCells: "attach", PlasmaLeds: "attach" }, carry: { PlasmaCells: "Cylinder" }, hide: [] },
         kbl: { label: "KABLEW \u2014 drum grenade launcher", base: "rifle", bd: 1, rare: 1, cls: "launcher", gcol: 4251903, anchor: [-538.1, -65.3], lt: [-168, -37.5], muzzle: [0, 0], sight: [-558.1, 154], auto: 0, flash: 0.9, mag: 6, rate: 0.8, mech: "none", magAx: [1, 0, 0], magW: 0.107, carry: { Ammo: "Drum", GlowSeams: "Drum" }, parts: { Drum: "mag", Trigger: "trigger" }, groups: { Barrel: "upper", Housing: "upper", Receiver: "upper", Mount: "upper", Strap: "upper", Decals: "upper", Stock: "lower", Grip: "lower", Foregrip: "lower", Drum: "attach", Ammo: "attach", Trigger: "attach" }, hide: [] },
         lot: { label: "LOT-73 \u2014 kinetic SMG", base: "rifle", bd: 1, rare: 1, cls: "smg", gcol: 4251903, anchor: [-371.9, -49.2], lt: [-253.5, -64.8], muzzle: [0, 0], sight: [-351.8, 75.4], auto: 0.065, flash: 0.25, mag: 32, rate: 0.065, mech: "none", parts: { Mag: "mag", Trigger: "trigger" }, groups: { Brake: "upper", Body: "upper", Mid: "upper", Optic: "upper", Decals: "upper", Stock: "lower", Foregrip: "lower", Grip: "lower", Mag: "attach", Gears: "attach", Trigger: "attach" }, hide: [] },
         ltm: { label: "LITTLE MAN \u2014 compact coil SMG", base: "rifle", bd: 1, rare: 1, cls: "smg", gcol: 4251903, anchor: [-412.5, -99.2], lt: [-312.1, -77.4], muzzle: [0, 0], sight: [-383.7, 73.1], auto: 0.06, flash: 0.22, mag: 28, rate: 0.06, mech: "none", parts: { Trigger: "trigger" }, groups: { Shroud: "upper", Upper: "upper", Optic: "upper", Cables: "upper", Decals: "upper", Frame: "lower", Stock: "lower", Grip: "lower", Foregrip: "lower", CellRods: "attach", Trigger: "attach" }, hide: [] },
@@ -57840,7 +57841,7 @@ void main(){ vec4 t = vI == 1 ? texture(uF, vU) : texture(uS, vU); if (t.a < .45
               const m = new MeshStandardMaterial({ map: (mats[cfg.groups[n]] || mats.upper).map });
               m.emissive = new Color(16777215);
               m.emissiveMap = m.map;
-              m.emissiveIntensity = name === "wkb" ? 0.42 : name === "hol" ? 0.3 : name === "bmx" ? 0.6 : 1.15;
+              m.emissiveIntensity = name === "wkb" ? 0.42 : name === "hol" ? 0.3 : name === "bmx" ? 0.6 : name === "jir" ? 0.55 : 1.15;
               m.metalness = 0;
               m.roughness = 0.35;
               m.metalnessMap = m.roughnessMap = null;
@@ -58019,7 +58020,7 @@ void main(){ vec4 t = vI == 1 ? texture(uF, vU) : texture(uS, vU); if (t.a < .45
         }
         GRIPS[name] = { L: L.toArray(), rootLocal: B.rootLocal, F: B.F };
       }
-      var GS = { response: 1, utr: 1, hxr: 1, hvr: 1, revolver: 1.59, ddn: 1.48, bal: 1.63, hmb: 1.57, wkb: 1.42, cyc: 1.22, hgl: 1.22, jir: 1.41, mna: 1.27, spz: 1.16, vgd: 1.13, vk3: 1.54, rew: 1.45, kgp: 1.15, gti: 1.26, gdn: 1.35, dgm: 1.63, art: 1.74, vov: 1.8, stn: 2.05, hol: 1.12, r3v: 1.37, icn: 1.47, bmx: 1.1 };
+      var GS = { response: 1, utr: 1, hxr: 1, hvr: 1, revolver: 1.59, ddn: 1.48, bal: 1.63, hmb: 1.57, wkb: 1.42, cyc: 1.22, hgl: 1.22, jir: 1, mna: 1.27, spz: 1.16, vgd: 1.13, vk3: 1.54, rew: 1.45, kgp: 1.15, gti: 1.26, gdn: 1.35, dgm: 1.63, art: 1.74, vov: 1.8, stn: 2.05, hol: 1.12, r3v: 1.37, icn: 1.47, bmx: 1.1 };
       function scaleGun(name, k) {
         const cfg = GUNS[name], A = ANCH[cfg.base || name] || [0, 0], r = bones[name + "_root"] || man.getObjectByName(name + "_root");
         if (!r || k === 1) return;
