@@ -47293,6 +47293,7 @@ void main(){ vec4 t = vI == 1 ? texture(uF, vU) : texture(uS, vU); if (t.a < .45
     "src/sights.js"() {
       init_scopes();
       STYLE = {
+        hol: "dot",
         // reticle per gun (default 'dot' when the gun has an optic, 'irons' when it has none)
         cga: "holo",
         reissue: "holo",
@@ -51015,7 +51016,7 @@ void main(){ vec4 t = vI == 1 ? texture(uF, vU) : texture(uS, vU); if (t.a < .45
     scopeEl.style.cssText = "position:fixed;inset:0;pointer-events:none;display:none;background:radial-gradient(circle at 50% 50%,transparent 0,transparent 31vmin,#000 31.5vmin);";
     scopeEl.innerHTML = '<div style="position:absolute;left:50%;top:19vmin;bottom:19vmin;width:1px;background:#000"></div><div style="position:absolute;top:50%;left:calc(50% - 31vmin);right:calc(50% - 31vmin);height:1px;background:#000"></div><div style="position:absolute;left:calc(50% - 2px);top:calc(50% - 2px);width:4px;height:4px;border-radius:50%;background:#e22"></div>';
     document.body.appendChild(scopeEl);
-    const NOTUN = /* @__PURE__ */ new Set(["spz", "wkb", "bfb", "ddn", "tkd", "tim", "wdc", "mag", "six", "cpk", "cga", "bps", "src", "odr", "cdb", "hmb", "bal", "ped"]);
+    const NOTUN = /* @__PURE__ */ new Set(["hol", "spz", "wkb", "bfb", "ddn", "tkd", "tim", "wdc", "mag", "six", "cpk", "cga", "bps", "src", "odr", "cdb", "hmb", "bal", "ped"]);
     const SIGHTS = createSights(three_module_exports), OPT = {};
     const TUN = { uTunR: { value: 0 }, uTunC: { value: new Vector2() } }, TUN_R = 0.11;
     let TUNG = null;
@@ -56493,7 +56494,7 @@ void main(){ vec4 t = vI == 1 ? texture(uF, vU) : texture(uS, vU); if (t.a < .45
         azz: { label: "AZAZEL \u2014 void heavy grenade launcher", base: "rifle", bd: 1, leg: 1, lfx: 1, cls: "launcher", gcol: 11553023, fcol: 11553023, anchor: [-883, -96], lt: [-654, -125], muzzle: [0, 0], sight: [-743, 92], auto: 0, flash: 1, mag: 12, rate: 0.75, mech: "none", magAx: [0, 0, -1], magH: 0.1, parts: { Drum: "mag", Trigger: "trigger" }, groups: { Muzzle: "upper", Shroud: "upper", Core: "upper", Receiver: "upper", Sight: "upper", Decals: "upper", Rail: "lower", Fore: "lower", Grip: "lower", Stock: "lower", Drum: "attach", Trigger: "attach" }, hide: [] },
         bel: { label: "BELIAL \u2014 energy-lattice pump shotgun", base: "shotgun", bd: 1, leg: 1, lfx: 1, cls: "pump", gcol: 16728256, fcol: 16728256, anchor: [-707, -80], lt: [-310, -110], muzzle: [0, 0], sight: [-358.9, 55.9], auto: 0, flash: 0.75, mag: 6, rate: 0.85, mech: "pump", parts: { Pump: "pump", Trigger: "trigger" }, groups: { Muzzle: "upper", Rail: "upper", Shroud: "upper", Core: "upper", Receiver: "upper", Decals: "upper", Bracket: "lower", Grip: "lower", Stock: "lower", Pump: "attach", Trigger: "attach" }, hide: [] },
         bls: { label: "DA BLASTOO \u2014 scrap-built box blaster", base: "rifle", bd: 1, leg: 1, lfx: 1, cls: "carbine", gcol: 4255968, fcol: 4255968, anchor: [-700, -130], lt: [-360, -120], muzzle: [0, 0], sight: [-535, 78], auto: 0.12, flash: 0.6, mag: 24, rate: 0.12, mech: "none", parts: { Mag: "mag", Trigger: "trigger" }, groups: { Body: "upper", Rope: "upper", Tags: "upper", Caps: "upper", Decals: "upper", Sight: "upper", Coil: "lower", Stock: "lower", Grip: "lower", Mag: "attach", Trigger: "attach" }, hide: [] },
-        hol: { label: "HAND OF THE LAW \u2014 HK-44 peacekeeper revolver", base: "pistol", bd: 1, leg: 1, lfx: 1, cls: "hcannon", ltf: [-4e-4, 0.2701, -0.0491], pistolClass: 1, gcol: 4249855, fcol: 4249855, gcol2: 16722474, anchor: [-339.5, -21.5], muzzle: [0, 0], sight: [-300, 49.2], auto: 0, flash: 0.5, mag: 6, rate: 0.5, mech: "none", parts: { Trigger: "trigger", Hammer: "aux", Cylinder: "cylinder" }, groups: { Shroud: "upper", Truss: "upper", Body: "upper", Frame: "upper", Decals: "upper", Grip: "lower", Guard: "lower", Butt: "lower", Trigger: "lower", Hammer: "lower", Cylinder: "attach", Sight: "attach" }, hide: [] },
+        hol: { label: "HAND OF THE LAW \u2014 HL-44 peacekeeper revolver", base: "pistol", bd: 1, leg: 1, lfx: 1, cls: "hcannon", ltf: [-4e-4, 0.2701, -0.0491], pistolClass: 1, gcol: 4249855, fcol: 4249855, gcol2: 16722474, anchor: [-350, -20], muzzle: [0, 0], sight: [-300, 55.6], auto: 0, flash: 0.5, mag: 6, rate: 0.5, mech: "none", parts: { Trigger: "trigger", Hammer: "aux", Cylinder: "cylinder" }, groups: { Cover: "upper", Body: "upper", Truss: "upper", Star: "upper", Frame: "lower", Grip: "lower", Trigger: "lower", Hammer: "lower", Crane: "attach", Cylinder: "attach", PlasmaLeds: "attach" }, hide: [] },
         ezm: { label: "EZMG-EXE \u2014 copper cell SMG", base: "rifle", bd: 1, leg: 1, lfx: 1, cls: "smg", gcol: 16747034, fcol: 16747034, anchor: [-446, -119], lt: [-157, -153], muzzle: [0, -58], sight: [-184, 99], auto: 0.07, flash: 0.35, mag: 45, rate: 0.07, mech: "none", parts: { Mag: "mag", Trigger: "trigger", Drum: "cylinder" }, groups: { Shroud: "upper", Cells: "upper", Receiver: "upper", Barrel: "upper", Decals: "upper", Frame: "lower", Well: "lower", Stock: "lower", Pipes: "lower", Mag: "attach", Trigger: "attach", Drum: "attach", Sight: "attach", Coil: "attach" }, hide: [] },
         crs: { label: "CRIME STOPPER \u2014 candy-blue bullpup rifle", base: "rifle", bd: 1, leg: 1, lfx: 1, cls: "ar", gcol: 16759040, fcol: 16759040, anchor: [-640, -90], lt: [-300, -70], muzzle: [0, 0], sight: [-499.2, 91], auto: 0.08, flash: 0.4, mag: 30, rate: 0.08, mech: "none", parts: { Mag: "mag", Trigger: "trigger" }, groups: { Barrel: "upper", Slide: "upper", Optic: "upper", Decals: "upper", Chassis: "lower", Stock: "lower", Mag: "attach", Trigger: "attach", Handle: "attach" }, hide: [] },
         cel: { label: "CELEBRATION OF WAR \u2014 arc trace rifle", base: "rifle", bd: 1, leg: 1, lfx: 1, cls: "ar", gcol: 16727256, fcol: 16727256, anchor: [-690, -95], lt: [-330, -50], muzzle: [0, 0], sight: [-480, 91], auto: 0.06, flash: 0.35, mag: 60, rate: 0.06, mech: "none", parts: { Mag: "mag", Trigger: "trigger" }, groups: { Prongs: "upper", Cowl: "upper", Receiver: "upper", Emblem: "upper", Decals: "upper", Stock: "lower", Mag: "attach", Trigger: "attach" }, hide: [] },
@@ -57821,7 +57822,7 @@ void main(){ vec4 t = vI == 1 ? texture(uF, vU) : texture(uS, vU); if (t.a < .45
               const m = new MeshStandardMaterial({ map: (mats[cfg.groups[n]] || mats.upper).map });
               m.emissive = new Color(16777215);
               m.emissiveMap = m.map;
-              m.emissiveIntensity = name === "wkb" ? 0.42 : 1.15;
+              m.emissiveIntensity = name === "wkb" ? 0.42 : name === "hol" ? 0.3 : 1.15;
               m.metalness = 0;
               m.roughness = 0.35;
               m.metalnessMap = m.roughnessMap = null;
@@ -58000,7 +58001,7 @@ void main(){ vec4 t = vI == 1 ? texture(uF, vU) : texture(uS, vU); if (t.a < .45
         }
         GRIPS[name] = { L: L.toArray(), rootLocal: B.rootLocal, F: B.F };
       }
-      var GS = { response: 1, utr: 1, hxr: 1, hvr: 1, revolver: 1.59, ddn: 1.48, bal: 1.63, hmb: 1.57, wkb: 1.42, cyc: 1.22, hgl: 1.22, jir: 1.41, mna: 1.27, spz: 1.16, vgd: 1.13, vk3: 1.54, rew: 1.45, kgp: 1.15, gti: 1.26, gdn: 1.35, dgm: 1.63, art: 1.74, vov: 1.8, stn: 2.05, hol: 1.41, r3v: 1.37, icn: 1.47, bmx: 1 };
+      var GS = { response: 1, utr: 1, hxr: 1, hvr: 1, revolver: 1.59, ddn: 1.48, bal: 1.63, hmb: 1.57, wkb: 1.42, cyc: 1.22, hgl: 1.22, jir: 1.41, mna: 1.27, spz: 1.16, vgd: 1.13, vk3: 1.54, rew: 1.45, kgp: 1.15, gti: 1.26, gdn: 1.35, dgm: 1.63, art: 1.74, vov: 1.8, stn: 2.05, hol: 1.12, r3v: 1.37, icn: 1.47, bmx: 1 };
       function scaleGun(name, k) {
         const cfg = GUNS[name], A = ANCH[cfg.base || name] || [0, 0], r = bones[name + "_root"] || man.getObjectByName(name + "_root");
         if (!r || k === 1) return;
