@@ -46125,7 +46125,7 @@ void main(){ vec4 t = vI == 1 ? texture(uF, vU) : texture(uS, vU); if (t.a < .45
     x.fillStyle = rg;
     x.beginPath();
     x.arc(ox, oy, R4 + rw * 1.2, 0, 7);
-    x.arc(ox, oy, R4, 0, 7, true);
+    x.arc(ox, oy, R4, 0, -7, true);
     x.fill("evenodd");
     ornament(x, sk, ox, oy, R4, rw);
     x.save();
@@ -46236,7 +46236,7 @@ void main(){ vec4 t = vI == 1 ? texture(uF, vU) : texture(uS, vU); if (t.a < .45
     x.beginPath();
     x.arc(tx, ty, R4, 0, 7);
     x.moveTo(tx + R4 * 0.93, ty);
-    x.arc(tx, ty, R4 * 0.93, 0, 7, true);
+    x.arc(tx, ty, R4 * 0.93, 0, -7, true);
     const eg = x.createLinearGradient(tx - R4, ty - R4, tx + R4, ty + R4);
     eg.addColorStop(0, rgba(sk.trim, 0.9));
     eg.addColorStop(1, rgba(sk.trim, 0.35));
@@ -51038,7 +51038,7 @@ void main(){ vec4 t = vI == 1 ? texture(uF, vU) : texture(uS, vU); if (t.a < .45
     scopeEl.style.cssText = "position:fixed;inset:0;pointer-events:none;display:none;background:radial-gradient(circle at 50% 50%,transparent 0,transparent 31vmin,#000 31.5vmin);";
     scopeEl.innerHTML = '<div style="position:absolute;left:50%;top:19vmin;bottom:19vmin;width:1px;background:#000"></div><div style="position:absolute;top:50%;left:calc(50% - 31vmin);right:calc(50% - 31vmin);height:1px;background:#000"></div><div style="position:absolute;left:calc(50% - 2px);top:calc(50% - 2px);width:4px;height:4px;border-radius:50%;background:#e22"></div>';
     document.body.appendChild(scopeEl);
-    const NOTUN = /* @__PURE__ */ new Set(["dom", "dog", "cyc", "cob", "bdg", "bby", "atm", "anr", "lot", "ltm", "icn", "dyb", "pat", "pain", "vgd", "crs", "bhn", "jir", "bmx", "hol", "spz", "wkb", "bfb", "ddn", "tkd", "tim", "wdc", "mag", "six", "cpk", "cga", "bps", "src", "odr", "cdb", "hmb", "bal", "ped"]);
+    const NOTUN = /* @__PURE__ */ new Set(["fal", "dom", "dog", "cyc", "cob", "bdg", "bby", "atm", "anr", "lot", "ltm", "icn", "dyb", "pat", "pain", "vgd", "crs", "bhn", "jir", "bmx", "hol", "spz", "wkb", "bfb", "ddn", "tkd", "tim", "wdc", "mag", "six", "cpk", "cga", "bps", "src", "odr", "cdb", "hmb", "bal", "ped"]);
     const SIGHTS = createSights(three_module_exports), OPT = {};
     const TUN = { uTunR: { value: 0 }, uTunC: { value: new Vector2() } }, TUN_R = 0.11;
     let TUNG = null;
@@ -55885,7 +55885,7 @@ void main(){ vec4 t = vI == 1 ? texture(uF, vU) : texture(uS, vU); if (t.a < .45
   }
   function upgradeOptic(THREE, g, root, gcol = 6349055, keep = SLAB_OPT.has(g) ? 0 : 1) {
     const k = OPTK[g];
-    if (!k || k[0] === "i" || ["dom", "dog", "cyc", "cob", "bdg", "bby", "atm", "anr", "lot", "ltm", "icn", "dyb", "pat", "pain", "vgd", "crs", "bhn", "jir", "bmx", "spz", "wkb", "irb", "ots", "bfb", "nby", "six", "mag", "tkd", "tim", "wdc", "ped", "hmb", "gsx", "wkl", "ykz", "asg", "smx", "aru", "hak", "dio", "ol2", "dgs", "grd", "b11", "dnd", "fen", "lmu", "clm", "omn", "vpr", "cga", "cgs", "bps", "c6", "src", "odr", "cdb", "lch"].includes(g)) return null;
+    if (!k || k[0] === "i" || ["fal", "dom", "dog", "cyc", "cob", "bdg", "bby", "atm", "anr", "lot", "ltm", "icn", "dyb", "pat", "pain", "vgd", "crs", "bhn", "jir", "bmx", "spz", "wkb", "irb", "ots", "bfb", "nby", "six", "mag", "tkd", "tim", "wdc", "ped", "hmb", "gsx", "wkl", "ykz", "asg", "smx", "aru", "hak", "dio", "ol2", "dgs", "grd", "b11", "dnd", "fen", "lmu", "clm", "omn", "vpr", "cga", "cgs", "bps", "c6", "src", "odr", "cdb", "lch"].includes(g)) return null;
     root.updateMatrixWorld(true);
     const inv = root.matrixWorld.clone().invert();
     const bbOf = (o) => {
@@ -56058,7 +56058,7 @@ void main(){ vec4 t = vI == 1 ? texture(uF, vU) : texture(uS, vU); if (t.a < .45
   var init_optics3d = __esm({
     "src/optics3d.js"() {
       init_scopes();
-      SLAB_OPT = /* @__PURE__ */ new Set(["bab", "bzg", "dlt", "fal", "gsx", "hgg", "lbs", "ltl", "mse", "mxs", "ofb", "snp", "vld"]);
+      SLAB_OPT = /* @__PURE__ */ new Set(["bab", "bzg", "dlt", "gsx", "hgg", "lbs", "ltl", "mse", "mxs", "ofb", "snp", "vld"]);
       OPTRE = /^(Optic|Scope|Sight)(?!s)/;
       GLASSRE = /Lens|Glass|Frost|Tint|Dot|Holo|Reticle/;
       WEAR2 = null;
@@ -56376,7 +56376,7 @@ void main(){ vec4 t = vI == 1 ? texture(uF, vU) : texture(uS, vU); if (t.a < .45
         cyc: { label: "CYCLONE \u2014 heavy revolver", base: "pistol", bd: 1, rare: 1, cls: "hcannon", ltf: [-4e-4, 0.235, -0.08], pistolClass: 1, anchor: [-389.5, -87.2], muzzle: [-2, 0], sight: [-247.4, 57.7], rcol: 16730672, auto: 0, flash: 0.45, mag: 6, rate: 0.45, mech: "none", parts: { Cylinder: "cylinder", Trigger: "trigger", Hammer: "aux" }, groups: { Shroud: "upper", Cover: "upper", Optic: "upper", OpticGlass: "upper", Frame: "lower", Cylinder: "lower", Trigger: "lower", Hammer: "lower", Guard: "lower", Tube: "attach", Gear: "attach", Grip: "attach" }, hide: [] },
         dog: { label: "DOGGYSHOT \u2014 coil SMG", base: "rifle", bd: 1, rare: 1, cls: "smg", gcol: 4251903, rcol: 8382719, anchor: [-385, -109], lt: [-176.5, -68], muzzle: [0, 0], sight: [-335, 87.7], auto: 0.07, flash: 0.25, mag: 32, rate: 0.07, mech: "none", parts: { Mag: "mag", Trigger: "trigger" }, groups: { Brake: "upper", Shell: "upper", Trim: "upper", Core: "upper", Optic: "upper", PlasmaRing: "upper", PlasmaRods: "upper", OpticGlass: "upper", Leg: "lower", Frame: "lower", Fore: "lower", Trigger: "lower", Stock: "attach", Mag: "attach" }, hide: [] },
         dom: { label: "DOMESTIC ASSAULTER \u2014 energy carbine", base: "rifle", bd: 1, rare: 1, cls: "carbine", gcol: 4251903, rcol: 8382719, anchor: [-695.7, -149.4], lt: [-310.4, -65.5], muzzle: [0, 0], sight: [-690, 69.5], auto: 0.1, flash: 0.3, mag: 30, rate: 0.1, mech: "none", parts: { Mag: "mag", Trigger: "trigger" }, groups: { Barrel: "upper", Block: "upper", Body: "upper", Lamp: "upper", Receiver: "upper", Optic: "upper", GlowCyan: "upper", OpticGlass: "upper", Fore: "lower", Cells: "lower", Frame: "lower", Trigger: "lower", GlassTubesCell: "lower", Stock: "attach", Mag: "attach" }, hide: [] },
-        fal: { label: "FALCON-56 \u2014 long-range sniper", base: "rifle", bd: 1, rare: 1, cls: "sniper", gcol: 4251903, anchor: [-1073.3, -20], lt: [-650.4, -46.1], muzzle: [0, 0], sight: [-783.8, 107.2], auto: 0, flash: 0.75, mag: 5, rate: 1.1, mech: "none", parts: { Mag: "mag", Trigger: "trigger" }, groups: { Handguard: "upper", Receiver: "upper", Barrel: "upper", Scope: "upper", Decals: "upper", Stock: "lower", Grip: "lower", Bipod: "lower", Mag: "attach", Trigger: "attach", Battery: "attach" }, hide: [] },
+        fal: { label: "FALCON-56 \u2014 long-range sniper", base: "rifle", bd: 1, rare: 1, cls: "sniper", gcol: 4251903, rcol: 8382719, anchor: [-1126.9, -134.1], lt: [-725.5, -62.9], muzzle: [0, 0], sight: [-1083, 100], auto: 0, flash: 0.75, mag: 5, rate: 1.1, mech: "none", parts: { Mag: "mag", Trigger: "trigger" }, groups: { Brake: "upper", Hand: "upper", Side: "upper", Scope: "upper", GlowCyan: "upper", OpticFrostHolo: "upper", OpticGlass: "upper", PlasmaPanel: "upper", Receiver: "lower", Fore: "lower", Frame: "lower", Trigger: "lower", Tube: "lower", Stock: "attach", Mag: "attach", Bipod: "attach" }, hide: [] },
         fng: { label: "FINE N GORY \u2014 drum LMG", base: "rifle", bd: 1, rare: 1, cls: "lmg", gcol: 4251903, anchor: [-734.8, -51], lt: [-404.2, -48], muzzle: [0, 0], sight: [-630.8, 82.4], auto: 0.08, flash: 0.4, mag: 75, rate: 0.08, mech: "none", parts: { Mag: "mag", Trigger: "trigger" }, groups: { Upper: "upper", Barrel: "upper", Scope: "upper", Pipes: "upper", Decals: "upper", Lower: "lower", Stock: "lower", Bipod: "lower", Mag: "attach", Trigger: "attach" }, hide: [] },
         hgl: { label: "HE GON' LET IT CLANK \u2014 heavy revolver", base: "pistol", bd: 1, rare: 1, cls: "hcannon", ltf: [-4e-4, 0.2701, -0.0491], pistolClass: 1, gcol: 4251903, anchor: [-401.9, -36], muzzle: [0, 0], sight: [-312.3, 57.1], auto: 0, flash: 0.5, mag: 6, rate: 0.5, mech: "none", parts: { Cylinder: "cylinder", Trigger: "trigger", Hammer: "aux" }, groups: { Upper: "upper", Frame: "upper", Optic: "upper", Cables: "upper", Decals: "upper", Shroud: "lower", Grip: "lower", Guard: "lower", Cylinder: "attach", Trigger: "attach", Hammer: "attach" }, hide: [] },
         hns: { label: "HARD N STIFF \u2014 energy pump shotgun", base: "shotgun", bd: 1, rare: 1, cls: "pump", gcol: 4251903, anchor: [-787.7, -63.2], lt: [-496.1, -62.1], muzzle: [0, 0], sight: [-733.2, 81.4], auto: 0, flash: 0.7, mag: 6, rate: 0.85, mech: "pump", parts: { Pump: "pump", Trigger: "trigger" }, groups: { Shroud: "upper", Receiver: "upper", Barrel: "upper", Emitter: "upper", Decals: "upper", Grip: "lower", Stock: "lower", Light: "lower", Pump: "attach", Trigger: "attach" }, hide: [] },
@@ -57869,7 +57869,8 @@ void main(){ vec4 t = vI == 1 ? texture(uF, vU) : texture(uS, vU); if (t.a < .45
               m.emissiveMap = m.map;
               m.emissiveIntensity = name === "dog" ? 0.75 : name === "atm" ? 0.62 : name === "dyb" ? 0.6 : name === "wkb" ? 0.42 : name === "hol" ? 0.3 : name === "bmx" ? 0.6 : name === "bhn" ? 0.5 : name === "crs" ? 0.8 : name === "jir" ? 0.55 : 1.15;
               m.metalness = 0;
-              m.roughness = 0.35;
+              m.roughness = name === "fal" ? 0.8 : 0.35;
+              if (name === "fal") m.envMapIntensity = 0.25;
               m.metalnessMap = m.roughnessMap = null;
               o.material = m;
               o.castShadow = false;
