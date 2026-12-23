@@ -51038,7 +51038,7 @@ void main(){ vec4 t = vI == 1 ? texture(uF, vU) : texture(uS, vU); if (t.a < .45
     scopeEl.style.cssText = "position:fixed;inset:0;pointer-events:none;display:none;background:radial-gradient(circle at 50% 50%,transparent 0,transparent 31vmin,#000 31.5vmin);";
     scopeEl.innerHTML = '<div style="position:absolute;left:50%;top:19vmin;bottom:19vmin;width:1px;background:#000"></div><div style="position:absolute;top:50%;left:calc(50% - 31vmin);right:calc(50% - 31vmin);height:1px;background:#000"></div><div style="position:absolute;left:calc(50% - 2px);top:calc(50% - 2px);width:4px;height:4px;border-radius:50%;background:#e22"></div>';
     document.body.appendChild(scopeEl);
-    const NOTUN = /* @__PURE__ */ new Set(["dyb", "pat", "pain", "vgd", "crs", "bhn", "jir", "bmx", "hol", "spz", "wkb", "bfb", "ddn", "tkd", "tim", "wdc", "mag", "six", "cpk", "cga", "bps", "src", "odr", "cdb", "hmb", "bal", "ped"]);
+    const NOTUN = /* @__PURE__ */ new Set(["icn", "dyb", "pat", "pain", "vgd", "crs", "bhn", "jir", "bmx", "hol", "spz", "wkb", "bfb", "ddn", "tkd", "tim", "wdc", "mag", "six", "cpk", "cga", "bps", "src", "odr", "cdb", "hmb", "bal", "ped"]);
     const SIGHTS = createSights(three_module_exports), OPT = {};
     const TUN = { uTunR: { value: 0 }, uTunC: { value: new Vector2() } }, TUN_R = 0.11;
     let TUNG = null;
@@ -55885,7 +55885,7 @@ void main(){ vec4 t = vI == 1 ? texture(uF, vU) : texture(uS, vU); if (t.a < .45
   }
   function upgradeOptic(THREE, g, root, gcol = 6349055, keep = SLAB_OPT.has(g) ? 0 : 1) {
     const k = OPTK[g];
-    if (!k || k[0] === "i" || ["dyb", "pat", "pain", "vgd", "crs", "bhn", "jir", "bmx", "spz", "wkb", "irb", "ots", "bfb", "nby", "six", "mag", "tkd", "tim", "wdc", "ped", "hmb", "gsx", "wkl", "ykz", "asg", "smx", "aru", "hak", "dio", "ol2", "dgs", "grd", "b11", "dnd", "fen", "lmu", "clm", "omn", "vpr", "cga", "cgs", "bps", "c6", "src", "odr", "cdb", "lch"].includes(g)) return null;
+    if (!k || k[0] === "i" || ["icn", "dyb", "pat", "pain", "vgd", "crs", "bhn", "jir", "bmx", "spz", "wkb", "irb", "ots", "bfb", "nby", "six", "mag", "tkd", "tim", "wdc", "ped", "hmb", "gsx", "wkl", "ykz", "asg", "smx", "aru", "hak", "dio", "ol2", "dgs", "grd", "b11", "dnd", "fen", "lmu", "clm", "omn", "vpr", "cga", "cgs", "bps", "c6", "src", "odr", "cdb", "lch"].includes(g)) return null;
     root.updateMatrixWorld(true);
     const inv = root.matrixWorld.clone().invert();
     const bbOf = (o) => {
@@ -56551,7 +56551,7 @@ void main(){ vec4 t = vI == 1 ? texture(uF, vU) : texture(uS, vU); if (t.a < .45
         lbs: { label: "LIL BESSIE \u2014 Old Gatler rope-wrapped heavy MG", base: "rifle", bd: 1, leg: 1, lfx: 1, cls: "ar", gcol: 16742954, fcol: 16742954, anchor: [-917.2, -90.4], lt: [-514.1, -73.1], muzzle: [0, 0], sight: [-821, 110], auto: 0.075, flash: 0.55, mag: 100, rate: 0.075, mech: "none", parts: { Trigger: "trigger", Mag: "mag" }, groups: { Jacket: "upper", Receiver: "upper", Rope: "upper", Flag: "upper", Sight: "upper", Decals: "upper", Handguard: "lower", Stock: "lower", Grip: "lower", Guard: "lower", Trigger: "lower", Mag: "attach" }, hide: [] },
         knm: { label: "KNIGHTMARE \u2014 Thunderhawk turbine rocket launcher", base: "rifle", bd: 1, leg: 1, lfx: 1, cls: "launcher", gcol: 4253951, fcol: 4253951, gcol2: 8378623, anchor: [-510.3, -77.4], lt: [-210.3, -145.4], muzzle: [0, 0], sight: [-474, 100], auto: 0, flash: 1, mag: 4, rate: 0.9, mech: "none", parts: { Trigger: "trigger" }, groups: { Frame: "upper", Hull: "upper", Core: "upper", Skid: "upper", Optic: "upper", Mech: "upper", Decals: "upper", Lower: "lower", Guard: "lower", Grip: "lower", Stock: "lower", Foregrip: "lower", Trigger: "lower", Spine: "lower", Tube: "attach", Bell: "attach" }, hide: [] },
         irbk: { label: "I-RIFLE BLACK \u2014 I-Rifle Pro smart carbine", base: "rifle", bd: 1, leg: 1, lfx: 1, cls: "ar", gcol: 3994367, fcol: 3994367, anchor: [-585, -71.2], lt: [-241.2, -33], muzzle: [0, 0], sight: [-562, 80], auto: 0.09, flash: 0.35, mag: 30, rate: 0.09, mech: "none", parts: { Trigger: "trigger", Mag: "mag" }, groups: { Body: "upper", Housing: "upper", Barrel: "upper", Cover: "upper", Rail: "upper", Pods: "upper", Rod: "upper", Irons: "upper", HoloGlass: "upper", Decals: "upper", Lower: "lower", Handguard: "lower", Grip: "lower", Trigger: "lower", Stock: "lower", Pad: "lower", Mag: "attach" }, hide: [] },
-        icn: { label: "I-CANNON \u2014 I-Volver Pro translucent smart revolver", base: "pistol", bd: 1, leg: 1, lfx: 1, cls: "hcannon", ltf: [-4e-4, 0.2701, -0.0491], pistolClass: 1, gcol: 3207392, fcol: 3207392, gcol2: 4652940, anchor: [-324.3, -37.4], muzzle: [0, 0], sight: [-276.2, 29], auto: 0, flash: 0.5, mag: 6, rate: 0.5, mech: "none", parts: { Trigger: "trigger", Hammer: "aux", Cylinder: "cylinder" }, groups: { Slide: "upper", Rail: "upper", Module: "upper", Shroud: "upper", Strap: "upper", Decals: "upper", Frame: "lower", Pcb: "lower", Guard: "lower", Grip: "lower", Trigger: "lower", Hammer: "lower", Latch: "lower", Cylinder: "attach" }, hide: [] },
+        icn: { label: "I-CANNON \u2014 I-Volver Pro translucent smart revolver", base: "pistol", bd: 1, leg: 1, lfx: 1, cls: "hcannon", ltf: [-4e-4, 0.2701, -0.0491], pistolClass: 1, gcol: 3207392, fcol: 3207392, gcol2: 7128319, steady2: 1, anchor: [-318, -12], muzzle: [0, 0], sight: [-232, 49.6], auto: 0, flash: 0.5, mag: 8, rate: 0.5, mech: "revolver", chambers: 8, parts: { Trigger: "trigger", Hammer: "aux", Cylinder: "cylinder" }, groups: { Barrel: "upper", Cylinder: "upper", Hammer: "upper", Frame: "lower", Guard: "lower", Trigger: "lower", Marks: "lower", GlowCyan: "lower", GlowBlue: "lower", GlowSegA: "lower", GlowSegB: "lower", GlowSegC: "lower", GlowSegD: "lower", GlowSegE: "lower", GlowSegF: "lower", GlowSegG: "lower", FrostShroud: "attach", FrostFrame: "attach", FrostGrip: "attach" }, hide: [] },
         // LEG-END
         ran: { label: "RUSTY AZZ NUKE \u2014 scrap rocket launcher", base: "rifle", bd: 1, anchor: [-679, -122], lt: [-409, -122], muzzle: [0, 0], sight: [-739.1, 142.5], auto: 0, flash: 0.9, mag: 1, fcol: 16752704, rate: 1.2, mech: "none", parts: { Mag: "mag", Trigger: "trigger" }, groups: { Tube: "upper", Casing: "upper", Armour: "upper", Decals: "upper", Lower: "lower", Grip: "lower", Fore: "lower", Truss: "lower", Straps: "attach" }, hide: [] }
       };
@@ -57872,6 +57872,19 @@ void main(){ vec4 t = vI == 1 ? texture(uF, vU) : texture(uS, vU); if (t.a < .45
               m.roughness = 0.35;
               m.metalnessMap = m.roughnessMap = null;
               o.material = m;
+              o.castShadow = false;
+            } else if (n.startsWith("Frost")) {
+              const b = mats[cfg.groups[n]] || mats.attach, m = b.clone();
+              m.transparent = true;
+              m.depthWrite = true;
+              m.envMapIntensity = 1.5;
+              m.normalScale = b.normalScale.clone();
+              m.onBeforeCompile = (sh) => {
+                sh.fragmentShader = sh.fragmentShader.replace("#include <opaque_fragment>", "  { float fz = 1.0 - abs(dot(normalize(normal), normalize(vViewPosition))); diffuseColor.a = mix(0.36, 0.94, smoothstep(0.15, 1.0, fz)); }\n#include <opaque_fragment>");
+              };
+              m.customProgramCacheKey = () => "gunfrost";
+              o.material = m;
+              o.renderOrder = 2;
               o.castShadow = false;
             } else if (n.startsWith("GlassTubes")) {
               o.material = new MeshStandardMaterial({ color: name === "asg" ? 15921910 : 10476799, emissive: cfg.gcol || 6349055, emissiveIntensity: 0.18, roughness: 0.08, metalness: 0, transparent: true, opacity: 0.24, depthWrite: false });
