@@ -51015,6 +51015,7 @@ void main(){ vec4 t = vI == 1 ? texture(uF, vU) : texture(uS, vU); if (t.a < .45
     scopeEl.style.cssText = "position:fixed;inset:0;pointer-events:none;display:none;background:radial-gradient(circle at 50% 50%,transparent 0,transparent 31vmin,#000 31.5vmin);";
     scopeEl.innerHTML = '<div style="position:absolute;left:50%;top:19vmin;bottom:19vmin;width:1px;background:#000"></div><div style="position:absolute;top:50%;left:calc(50% - 31vmin);right:calc(50% - 31vmin);height:1px;background:#000"></div><div style="position:absolute;left:calc(50% - 2px);top:calc(50% - 2px);width:4px;height:4px;border-radius:50%;background:#e22"></div>';
     document.body.appendChild(scopeEl);
+    const NOTUN = /* @__PURE__ */ new Set(["spz", "wkb", "bfb", "ddn", "tkd", "tim", "wdc", "mag", "six", "cpk", "cga", "bps", "src", "odr", "cdb", "hmb", "bal", "ped"]);
     const SIGHTS = createSights(three_module_exports), OPT = {};
     const TUN = { uTunR: { value: 0 }, uTunC: { value: new Vector2() } }, TUN_R = 0.11;
     let TUNG = null;
@@ -51043,7 +51044,8 @@ void main(){ vec4 t = vI == 1 ? texture(uF, vU) : texture(uS, vU); if (t.a < .45
         if (/^(Optic|OpticLens|OpticDot|Scope)$/.test(o.name)) opt = true;
       }));
       const cf = C.GUNS[g] || {}, col = cf.rcol ? cf.rcol : g === "harrow" ? 16754712 : g === "src" ? 3203264 : cf.purple ? 11563263 : cf.energy && cf.fcol ? cf.fcol : 16726568;
-      OPT[g] = { lenses, dots, om, style: sightStyle(g, opt, !!FPG[g].scope), col };
+      const sty = sightStyle(g, opt, !!FPG[g].scope);
+      OPT[g] = { lenses, dots, om, style: sty === "win" && NOTUN.has(g) ? "holo" : sty, col };
     }
     function eul(p, y, r) {
       return new Quaternion().setFromEuler(new Euler(p, y, r, "YXZ"));
@@ -51567,7 +51569,7 @@ void main(){ vec4 t = vI == 1 ? texture(uF, vU) : texture(uS, vU); if (t.a < .45
           tR = Math.min(0.3 * innerHeight, Math.max(tR, m * 1.06));
           window.__TUNM = m / innerHeight;
         }
-        const tr = out.scoped() || P.rsight || g === "wkb" || g === "bfb" || g === "ddn" || g === "tkd" || g === "tim" || g === "wdc" || g === "mag" || g === "six" || g === "cpk" || g === "cga" || g === "bps" || g === "src" || g === "odr" || g === "cdb" || g === "hmb" || g === "bal" || g === "ped" ? 0 : Math.max(0, Math.min(1, (F.ads - 0.6) / 0.3)) * tR, pr = renderer.getPixelRatio();
+        const tr = out.scoped() || P.rsight || NOTUN.has(g) ? 0 : Math.max(0, Math.min(1, (F.ads - 0.6) / 0.3)) * tR, pr = renderer.getPixelRatio();
         TUN.uTunR.value = tr * pr;
         TUN.uTunC.value.set((sp.x * 0.5 + 0.5) * innerWidth * pr, (sp.y * 0.5 + 0.5) * innerHeight * pr);
         if (tr > 0 && !(TUNG = TUNG || /* @__PURE__ */ new Set()).has(g)) {
@@ -55860,7 +55862,7 @@ void main(){ vec4 t = vI == 1 ? texture(uF, vU) : texture(uS, vU); if (t.a < .45
   }
   function upgradeOptic(THREE, g, root, gcol = 6349055, keep = SLAB_OPT.has(g) ? 0 : 1) {
     const k = OPTK[g];
-    if (!k || k[0] === "i" || ["wkb", "irb", "ots", "bfb", "nby", "six", "mag", "tkd", "tim", "wdc", "ped", "hmb", "gsx", "wkl", "ykz", "asg", "smx", "aru", "hak", "dio", "ol2", "dgs", "grd", "b11", "dnd", "fen", "lmu", "clm", "omn", "vpr", "cga", "cgs", "bps", "c6", "src", "odr", "cdb", "lch"].includes(g)) return null;
+    if (!k || k[0] === "i" || ["spz", "wkb", "irb", "ots", "bfb", "nby", "six", "mag", "tkd", "tim", "wdc", "ped", "hmb", "gsx", "wkl", "ykz", "asg", "smx", "aru", "hak", "dio", "ol2", "dgs", "grd", "b11", "dnd", "fen", "lmu", "clm", "omn", "vpr", "cga", "cgs", "bps", "c6", "src", "odr", "cdb", "lch"].includes(g)) return null;
     root.updateMatrixWorld(true);
     const inv = root.matrixWorld.clone().invert();
     const bbOf = (o) => {
@@ -56352,7 +56354,7 @@ void main(){ vec4 t = vI == 1 ? texture(uF, vU) : texture(uS, vU); if (t.a < .45
         rbz: { label: "RICK BLASCHEZ \u2014 slab-shroud shotgun", base: "shotgun", bd: 1, rare: 1, cls: "pump", gcol: 4251903, anchor: [-807.1, -86.7], lt: [-456, -92.2], muzzle: [0, 0], sight: [-796.1, 93.1], auto: 0, flash: 0.7, mag: 6, rate: 0.85, mech: "pump", parts: { Pump: "pump", Trigger: "trigger" }, groups: { Shroud: "upper", Brake: "upper", Receiver: "upper", Sight: "upper", Decals: "upper", Pump: "lower", Grip: "lower", Stock: "lower", Trigger: "lower", Fins: "attach", MagTube: "attach", SightGlass: "attach" }, hide: [] },
         rwb: { label: "REFINED WARBEAST \u2014 cable pump shotgun", base: "shotgun", bd: 1, rare: 1, cls: "pump", gcol: 4251903, anchor: [-766.1, -108.5], lt: [-438.4, -84.8], muzzle: [0, 0], sight: [-677.7, 83.3], auto: 0, flash: 0.7, mag: 6, rate: 0.85, mech: "pump", parts: { Pump: "pump", Trigger: "trigger" }, groups: { Shroud: "upper", Brake: "upper", Receiver: "upper", Sight: "upper", Decals: "upper", Chin: "lower", Pump: "lower", Grip: "lower", Stock: "lower", Trigger: "lower", Cables: "attach", MagTube: "attach", SightGlass: "attach" }, hide: [] },
         shi: { label: "SHOT IT \u2014 skeleton marksman rifle", base: "rifle", bd: 1, rare: 1, cls: "marksman", gcol: 4251903, anchor: [-612.3, -108], lt: [-336.8, -68.6], muzzle: [0, 0], sight: [-513.4, 78.3], auto: 0, flash: 0.45, mag: 12, rate: 0.28, mech: "none", parts: { Trigger: "trigger" }, groups: { Barrel: "upper", Upper: "upper", Sight: "upper", Decals: "upper", Lower: "lower", Frame: "lower", Body: "lower", Grip: "lower", Trigger: "lower", Cables: "attach", Strip: "attach", SightGlass: "attach" }, hide: [] },
-        spz: { label: "SPLATTERHOUZE \u2014 gear revolver", base: "pistol", bd: 1, rare: 1, cls: "hcannon", ltf: [-4e-4, 0.2701, -0.0491], pistolClass: 1, gcol: 4251903, anchor: [-390.6, 30.2], muzzle: [0, 0], sight: [-309.1, 116.3], auto: 0, flash: 0.5, mag: 6, rate: 0.5, mech: "none", parts: { Trigger: "trigger", Hammer: "aux", Cylinder: "cylinder" }, groups: { Shroud: "upper", Brake: "upper", Frame: "upper", Sight: "upper", Decals: "upper", Under: "lower", Grip: "lower", Trigger: "lower", Hammer: "lower", Cylinder: "attach", Gears: "attach", Cable: "attach", SightGlass: "attach" }, hide: [] },
+        spz: { label: "SPLATTERHOUZE \u2014 gear revolver", base: "pistol", bd: 1, rare: 1, cls: "hcannon", ltf: [-4e-4, 0.2701, -0.0491], pistolClass: 1, gcol: 4251903, anchor: [-338, -60], muzzle: [0, 0], sight: [-262, 39.5], auto: 0, flash: 0.5, mag: 6, rate: 0.5, mech: "none", parts: { Trigger: "trigger", Hammer: "aux", Cylinder: "cylinder" }, groups: { Shroud: "upper", Brake: "upper", Fore: "upper", Frame: "lower", Grip: "lower", Trigger: "lower", Hammer: "lower", Mech: "attach", Cylinder: "attach", Optic: "attach", OpticGlass: "attach" }, hide: [] },
         thc: { label: "THUNDERCATS \u2014 beast-head grenade launcher", base: "rifle", bd: 1, rare: 1, cls: "launcher", gcol: 4251903, anchor: [-601.3, -97.2], lt: [-345.2, -124.4], muzzle: [0, 0], sight: [-385, 205], auto: 0, flash: 0.8, mag: 6, rate: 0.75, mech: "none", magAx: [0, 0, -1], magH: 0.127, carry: { GlowDrum: "Drum", DecalsDrum: "Drum" }, parts: { Drum: "mag", Trigger: "trigger" }, groups: { Head: "upper", Body: "upper", Sight: "upper", Decals: "upper", Foregrip: "lower", Grip: "lower", Stock: "lower", Trigger: "lower", DecalsDrum: "upper", Drum: "attach", Bore: "attach", Rails: "attach", Ring: "attach" }, hide: [] },
         tmk: { label: "TEAMAKER \u2014 bipod battle rifle", base: "rifle", bd: 1, rare: 1, cls: "battle", gcol: 4251903, anchor: [-603.6, -89.3], lt: [-332, -120], muzzle: [0, 0], sight: [-700.6, 120.7], auto: 0, flash: 0.45, mag: 20, rate: 0.2, mech: "none", parts: { Mag: "mag", Trigger: "trigger", Bolt: "bolt" }, groups: { Muzzle: "upper", Shroud: "upper", Receiver: "upper", Optic: "upper", Decals: "upper", Launcher: "lower", Frame: "lower", Mag: "lower", Trigger: "lower", Bipod: "lower", Wires: "attach", Bolt: "attach", OpticGlass: "attach" }, hide: [] },
         vgd: { label: "VANGUARD \u2014 honeycomb revolver", base: "pistol", bd: 1, rare: 1, cls: "hcannon", ltf: [-4e-4, 0.2701, -0.0491], pistolClass: 1, gcol: 4251903, anchor: [-433.4, -38.6], muzzle: [0, 0], sight: [-325.8, 72.4], auto: 0, flash: 0.5, mag: 6, rate: 0.5, mech: "none", parts: { Trigger: "trigger", Hammer: "aux", Cylinder: "cylinder" }, groups: { Shroud: "upper", Frame: "upper", Sight: "upper", Decals: "upper", Rail: "upper", Comb: "lower", TFrame: "lower", Grip: "lower", Trigger: "lower", Hammer: "lower", Cylinder: "attach", Core: "attach", Rod: "attach", SightGlass: "attach" }, hide: [] },
@@ -57998,7 +58000,7 @@ void main(){ vec4 t = vI == 1 ? texture(uF, vU) : texture(uS, vU); if (t.a < .45
         }
         GRIPS[name] = { L: L.toArray(), rootLocal: B.rootLocal, F: B.F };
       }
-      var GS = { response: 1, utr: 1, hxr: 1, hvr: 1, revolver: 1.59, ddn: 1.48, bal: 1.63, hmb: 1.57, wkb: 1.42, cyc: 1.22, hgl: 1.22, jir: 1.41, mna: 1.27, spz: 1.23, vgd: 1.13, vk3: 1.54, rew: 1.45, kgp: 1.15, gti: 1.26, gdn: 1.35, dgm: 1.63, art: 1.74, vov: 1.8, stn: 2.05, hol: 1.41, r3v: 1.37, icn: 1.47, bmx: 1 };
+      var GS = { response: 1, utr: 1, hxr: 1, hvr: 1, revolver: 1.59, ddn: 1.48, bal: 1.63, hmb: 1.57, wkb: 1.42, cyc: 1.22, hgl: 1.22, jir: 1.41, mna: 1.27, spz: 1.16, vgd: 1.13, vk3: 1.54, rew: 1.45, kgp: 1.15, gti: 1.26, gdn: 1.35, dgm: 1.63, art: 1.74, vov: 1.8, stn: 2.05, hol: 1.41, r3v: 1.37, icn: 1.47, bmx: 1 };
       function scaleGun(name, k) {
         const cfg = GUNS[name], A = ANCH[cfg.base || name] || [0, 0], r = bones[name + "_root"] || man.getObjectByName(name + "_root");
         if (!r || k === 1) return;
