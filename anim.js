@@ -47310,6 +47310,7 @@ void main(){ vec4 t = vI == 1 ? texture(uF, vU) : texture(uS, vU); if (t.a < .45
     "src/sights.js"() {
       init_scopes();
       STYLE = {
+        crs: "holo",
         bhn: "holo",
         jir: "holo",
         bmx: "skull",
@@ -51036,7 +51037,7 @@ void main(){ vec4 t = vI == 1 ? texture(uF, vU) : texture(uS, vU); if (t.a < .45
     scopeEl.style.cssText = "position:fixed;inset:0;pointer-events:none;display:none;background:radial-gradient(circle at 50% 50%,transparent 0,transparent 31vmin,#000 31.5vmin);";
     scopeEl.innerHTML = '<div style="position:absolute;left:50%;top:19vmin;bottom:19vmin;width:1px;background:#000"></div><div style="position:absolute;top:50%;left:calc(50% - 31vmin);right:calc(50% - 31vmin);height:1px;background:#000"></div><div style="position:absolute;left:calc(50% - 2px);top:calc(50% - 2px);width:4px;height:4px;border-radius:50%;background:#e22"></div>';
     document.body.appendChild(scopeEl);
-    const NOTUN = /* @__PURE__ */ new Set(["bhn", "jir", "bmx", "hol", "spz", "wkb", "bfb", "ddn", "tkd", "tim", "wdc", "mag", "six", "cpk", "cga", "bps", "src", "odr", "cdb", "hmb", "bal", "ped"]);
+    const NOTUN = /* @__PURE__ */ new Set(["crs", "bhn", "jir", "bmx", "hol", "spz", "wkb", "bfb", "ddn", "tkd", "tim", "wdc", "mag", "six", "cpk", "cga", "bps", "src", "odr", "cdb", "hmb", "bal", "ped"]);
     const SIGHTS = createSights(three_module_exports), OPT = {};
     const TUN = { uTunR: { value: 0 }, uTunC: { value: new Vector2() } }, TUN_R = 0.11;
     let TUNG = null;
@@ -55883,7 +55884,7 @@ void main(){ vec4 t = vI == 1 ? texture(uF, vU) : texture(uS, vU); if (t.a < .45
   }
   function upgradeOptic(THREE, g, root, gcol = 6349055, keep = SLAB_OPT.has(g) ? 0 : 1) {
     const k = OPTK[g];
-    if (!k || k[0] === "i" || ["bhn", "jir", "bmx", "spz", "wkb", "irb", "ots", "bfb", "nby", "six", "mag", "tkd", "tim", "wdc", "ped", "hmb", "gsx", "wkl", "ykz", "asg", "smx", "aru", "hak", "dio", "ol2", "dgs", "grd", "b11", "dnd", "fen", "lmu", "clm", "omn", "vpr", "cga", "cgs", "bps", "c6", "src", "odr", "cdb", "lch"].includes(g)) return null;
+    if (!k || k[0] === "i" || ["crs", "bhn", "jir", "bmx", "spz", "wkb", "irb", "ots", "bfb", "nby", "six", "mag", "tkd", "tim", "wdc", "ped", "hmb", "gsx", "wkl", "ykz", "asg", "smx", "aru", "hak", "dio", "ol2", "dgs", "grd", "b11", "dnd", "fen", "lmu", "clm", "omn", "vpr", "cga", "cgs", "bps", "c6", "src", "odr", "cdb", "lch"].includes(g)) return null;
     root.updateMatrixWorld(true);
     const inv = root.matrixWorld.clone().invert();
     const bbOf = (o) => {
@@ -56190,6 +56191,24 @@ void main(){ vec4 t = vI == 1 ? texture(uF, vU) : texture(uS, vU); if (t.a < .45
       init_RoomEnvironment();
       var fp = null;
       var BUILD = typeof __BUILD__ !== "undefined" ? __BUILD__ : document.currentScript && (/v=(\w+)/.exec(document.currentScript.src) || [])[1] || Date.now();
+      function frontOnly(g) {
+        if (!g.index) return;
+        const p = g.attributes.position, ix = g.index.array, A = new Vector3(), B = new Vector3(), C = new Vector3(), N = [], sum = new Vector3();
+        for (let i = 0; i < ix.length; i += 3) {
+          A.fromBufferAttribute(p, ix[i]);
+          B.fromBufferAttribute(p, ix[i + 1]).sub(A);
+          C.fromBufferAttribute(p, ix[i + 2]).sub(A);
+          const n = B.cross(C).clone();
+          N.push(n);
+          sum.add(n);
+        }
+        sum.normalize();
+        const keep = [];
+        N.forEach((n, k) => {
+          if (n.lengthSq() && n.normalize().dot(sum) > 0.9) keep.push(ix[k * 3], ix[k * 3 + 1], ix[k * 3 + 2]);
+        });
+        g.setIndex(keep);
+      }
       var GUNS = {
         rifle: { label: "MILITARY \u2014 assault rifle", auto: 0.095, additiveFire: true, flash: 0.35, reload: ["rifle_reload_tactical", "rifle_reload_empty"], mag: 20, groups: { Receiver: "upper", Handguard: "upper", Stock: "lower", Grip: "lower", Magazine: "lower", Trigger: "lower", Selector: "lower" }, hide: ["Case"] },
         shotgun: { label: "KNOCK 'EM DEAD \u2014 pump shotgun", auto: 0, flash: 0.55, reload: "shells", mag: 5, groups: { Receiver: "upper", Safety: "upper", Stock: "lower", Riser: "lower", Forend: "lower", Trigger: "lower" }, hide: ["Shell"] },
@@ -56516,7 +56535,7 @@ void main(){ vec4 t = vI == 1 ? texture(uF, vU) : texture(uS, vU); if (t.a < .45
         bls: { label: "DA BLASTOO \u2014 scrap-built box blaster", base: "rifle", bd: 1, leg: 1, lfx: 1, cls: "carbine", gcol: 4255968, fcol: 4255968, anchor: [-700, -130], lt: [-360, -120], muzzle: [0, 0], sight: [-535, 78], auto: 0.12, flash: 0.6, mag: 24, rate: 0.12, mech: "none", parts: { Mag: "mag", Trigger: "trigger" }, groups: { Body: "upper", Rope: "upper", Tags: "upper", Caps: "upper", Decals: "upper", Sight: "upper", Coil: "lower", Stock: "lower", Grip: "lower", Mag: "attach", Trigger: "attach" }, hide: [] },
         hol: { label: "HAND OF THE LAW \u2014 HL-44 peacekeeper revolver", base: "pistol", bd: 1, leg: 1, lfx: 1, cls: "hcannon", ltf: [-4e-4, 0.2701, -0.0491], pistolClass: 1, gcol: 4249855, fcol: 4249855, gcol2: 16722474, anchor: [-350, -20], muzzle: [0, 0], sight: [-300, 55.6], auto: 0, flash: 0.5, mag: 6, rate: 0.5, mech: "none", parts: { Trigger: "trigger", Hammer: "aux", Cylinder: "cylinder" }, groups: { Cover: "upper", Body: "upper", Truss: "upper", Star: "upper", Frame: "lower", Grip: "lower", Trigger: "lower", Hammer: "lower", Crane: "attach", Cylinder: "attach", PlasmaLeds: "attach" }, hide: [] },
         ezm: { label: "EZMG-EXE \u2014 copper cell SMG", base: "rifle", bd: 1, leg: 1, lfx: 1, cls: "smg", gcol: 16747034, fcol: 16747034, anchor: [-446, -119], lt: [-157, -153], muzzle: [0, -58], sight: [-184, 99], auto: 0.07, flash: 0.35, mag: 45, rate: 0.07, mech: "none", parts: { Mag: "mag", Trigger: "trigger", Drum: "cylinder" }, groups: { Shroud: "upper", Cells: "upper", Receiver: "upper", Barrel: "upper", Decals: "upper", Frame: "lower", Well: "lower", Stock: "lower", Pipes: "lower", Mag: "attach", Trigger: "attach", Drum: "attach", Sight: "attach", Coil: "attach" }, hide: [] },
-        crs: { label: "CRIME STOPPER \u2014 candy-blue bullpup rifle", base: "rifle", bd: 1, leg: 1, lfx: 1, cls: "ar", gcol: 16759040, fcol: 16759040, anchor: [-640, -90], lt: [-300, -70], muzzle: [0, 0], sight: [-499.2, 91], auto: 0.08, flash: 0.4, mag: 30, rate: 0.08, mech: "none", parts: { Mag: "mag", Trigger: "trigger" }, groups: { Barrel: "upper", Slide: "upper", Optic: "upper", Decals: "upper", Chassis: "lower", Stock: "lower", Mag: "attach", Trigger: "attach", Handle: "attach" }, hide: [] },
+        crs: { label: "CRIME STOPPER \u2014 candy-blue bullpup rifle", base: "rifle", bd: 1, leg: 1, lfx: 1, cls: "ar", gcol: 16759040, fcol: 16759040, anchor: [-562.5, -76.6], lt: [-352, -46], muzzle: [-3, 0], sight: [-579.4, 88.8], rcol: 16756768, auto: 0.08, flash: 0.4, mag: 30, rate: 0.08, mech: "none", parts: { Mag: "mag", Trigger: "trigger" }, groups: { Barrel: "upper", Slide: "upper", Optic: "upper", OpticGlass: "upper", Frame: "lower", Chassis: "lower", Grip: "lower", Trigger: "lower", Fairing: "attach", Stock: "attach", Handle: "attach", Mag: "attach", Catch: "attach", PlasmaLeds: "attach", PlasmaScreen: "attach" }, hide: [] },
         cel: { label: "CELEBRATION OF WAR \u2014 arc trace rifle", base: "rifle", bd: 1, leg: 1, lfx: 1, cls: "ar", gcol: 16727256, fcol: 16727256, anchor: [-690, -95], lt: [-330, -50], muzzle: [0, 0], sight: [-480, 91], auto: 0.06, flash: 0.35, mag: 60, rate: 0.06, mech: "none", parts: { Mag: "mag", Trigger: "trigger" }, groups: { Prongs: "upper", Cowl: "upper", Receiver: "upper", Emblem: "upper", Decals: "upper", Stock: "lower", Mag: "attach", Trigger: "attach" }, hide: [] },
         asm: { label: "ASMODEUS \u2014 pressure-canister sniper", base: "rifle", bd: 1, leg: 1, lfx: 1, cls: "sniper", gcol: 8191866, fcol: 8191866, anchor: [-1028, -34], lt: [-640, -38], muzzle: [0, 0], sight: [-922, 64], auto: 0, flash: 0.85, mag: 5, rate: 1.15, mech: "none", parts: { Mag: "mag", Trigger: "trigger" }, groups: { Shroud: "upper", Barrel: "upper", Handguard: "upper", Receiver: "upper", Scope: "upper", Decals: "upper", Canister: "lower", Lower: "lower", Stock: "lower", Mag: "attach", Trigger: "attach" }, hide: [] },
         hpt: { label: "HAPPY TIMES \u2014 LOT-49 fusion rifle", base: "rifle", bd: 1, leg: 1, lfx: 1, cls: "fusion", gcol: 16728288, fcol: 16728288, gcol2: 5213439, fireAt: 30, burst: [5, 0.045], anchor: [-503.3, -75.7], lt: [-190, -92], muzzle: [0, 0], sight: [-449, 112.5], auto: 0, flash: 0.6, mag: 25, rate: 0.9, mech: "none", parts: { Battery: "mag", Trigger: "trigger" }, groups: { Shroud: "upper", Muzzle: "upper", Handle: "upper", Receiver: "upper", Crest: "upper", Decals: "upper", RearBlock: "upper", Lower: "lower", Stock: "lower", LowerBar: "lower", Grip: "lower", Guard: "lower", Tubes: "lower", Battery: "attach", Trigger: "attach" }, hide: [] },
@@ -56832,6 +56851,7 @@ void main(){ vec4 t = vI == 1 ? texture(uF, vU) : texture(uS, vU); if (t.a < .45
             G.dispose();
             for (const k in F.attributes) G.setAttribute(k, F.attributes[k]);
             G.setIndex(F.index);
+            if (G.userData.screen) frontOnly(G);
             if (cfg.base && F.attributes.uv && F.index) G.setAttribute("tangent", await tangentsOf(F));
           }
           const im = await ims;
@@ -57839,10 +57859,14 @@ void main(){ vec4 t = vI == 1 ? texture(uF, vU) : texture(uS, vU); if (t.a < .45
               o.material = L.seg[k] || (L.seg[k] = new MeshBasicMaterial({ color: cfg.gcol, toneMapped: false }));
               o.castShadow = false;
             } else if (n.startsWith("Plasma")) {
+              if (n === "PlasmaScreen") {
+                o.geometry.userData.screen = true;
+                frontOnly(o.geometry);
+              }
               const m = new MeshStandardMaterial({ map: (mats[cfg.groups[n]] || mats.upper).map });
               m.emissive = new Color(16777215);
               m.emissiveMap = m.map;
-              m.emissiveIntensity = name === "wkb" ? 0.42 : name === "hol" ? 0.3 : name === "bmx" ? 0.6 : name === "bhn" ? 0.5 : name === "jir" ? 0.55 : 1.15;
+              m.emissiveIntensity = name === "wkb" ? 0.42 : name === "hol" ? 0.3 : name === "bmx" ? 0.6 : name === "bhn" ? 0.5 : name === "crs" ? 0.8 : name === "jir" ? 0.55 : 1.15;
               m.metalness = 0;
               m.roughness = 0.35;
               m.metalnessMap = m.roughnessMap = null;
