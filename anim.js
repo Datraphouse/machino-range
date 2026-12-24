@@ -47310,6 +47310,7 @@ void main(){ vec4 t = vI == 1 ? texture(uF, vU) : texture(uS, vU); if (t.a < .45
     "src/sights.js"() {
       init_scopes();
       STYLE = {
+        fcb: "irons",
         cnb: "irons",
         brb: "irons",
         bdl: "irons",
@@ -51052,7 +51053,7 @@ void main(){ vec4 t = vI == 1 ? texture(uF, vU) : texture(uS, vU); if (t.a < .45
     scopeEl.style.cssText = "position:fixed;inset:0;pointer-events:none;display:none;background:radial-gradient(circle at 50% 50%,transparent 0,transparent 31vmin,#000 31.5vmin);";
     scopeEl.innerHTML = '<div style="position:absolute;left:50%;top:19vmin;bottom:19vmin;width:1px;background:#000"></div><div style="position:absolute;top:50%;left:calc(50% - 31vmin);right:calc(50% - 31vmin);height:1px;background:#000"></div><div style="position:absolute;left:calc(50% - 2px);top:calc(50% - 2px);width:4px;height:4px;border-radius:50%;background:#e22"></div>';
     document.body.appendChild(scopeEl);
-    const NOTUN = /* @__PURE__ */ new Set(["cnb", "brb", "bdl", "bls", "bkc", "bab", "bel", "bcb", "azz", "asm", "art", "ana", "abd", "asr", "wdm", "wke", "vsp", "thc", "tmk", "shi", "rbz", "rwb", "pnk", "ops", "mna", "mse", "mam", "lzb", "kbl", "hyl", "hgl", "hns", "fng", "fal", "dom", "dog", "cyc", "cob", "bdg", "bby", "atm", "anr", "lot", "ltm", "icn", "dyb", "pat", "pain", "vgd", "crs", "bhn", "jir", "bmx", "hol", "spz", "wkb", "bfb", "ddn", "tkd", "tim", "wdc", "mag", "six", "cpk", "cga", "bps", "src", "odr", "cdb", "hmb", "bal", "ped"]);
+    const NOTUN = /* @__PURE__ */ new Set(["fcb", "cnb", "brb", "bdl", "bls", "bkc", "bab", "bel", "bcb", "azz", "asm", "art", "ana", "abd", "asr", "wdm", "wke", "vsp", "thc", "tmk", "shi", "rbz", "rwb", "pnk", "ops", "mna", "mse", "mam", "lzb", "kbl", "hyl", "hgl", "hns", "fng", "fal", "dom", "dog", "cyc", "cob", "bdg", "bby", "atm", "anr", "lot", "ltm", "icn", "dyb", "pat", "pain", "vgd", "crs", "bhn", "jir", "bmx", "hol", "spz", "wkb", "bfb", "ddn", "tkd", "tim", "wdc", "mag", "six", "cpk", "cga", "bps", "src", "odr", "cdb", "hmb", "bal", "ped"]);
     const SIGHTS = createSights(three_module_exports), OPT = {};
     const TUN = { uTunR: { value: 0 }, uTunC: { value: new Vector2() } }, TUN_R = 0.11;
     let TUNG = null;
@@ -51550,7 +51551,7 @@ void main(){ vec4 t = vI == 1 ? texture(uF, vU) : texture(uS, vU); if (t.a < .45
         }
       } else for (const n in G.fingers) if (n.includes("LeftHand")) {
         vb[n].quaternion.copy(G.fingers[n]);
-        if (!n.includes("Thumb")) flex(n, -0.35 * lw * (1 - F.hold) + 0.6 * F.fist);
+        if (!n.includes("Thumb")) flex(n, -0.35 * lw * (1 - F.hold) + 0.6 * F.fist + (window.__curl ?? P.curl ?? 0) * (1 - lw));
       }
       if (RL && RL.gesture) gesture(RL.gesture, RL.gw, RL.handQ);
       LOADER.visible = false;
@@ -52732,6 +52733,7 @@ void main(){ vec4 t = vI == 1 ? texture(uF, vU) : texture(uS, vU); if (t.a < .45
       for (const g of ["pistol", "revolver", "response", "hvr", "cba", "ae9", "utr", "hxr"]) if (FPG[g]) Object.assign(FPG[g], { oneHand: 1, draw: "flip" });
       if (FPG.bel) Object.assign(FPG.bel, { near: 0.042 });
       if (FPG.bps) Object.assign(FPG.bps, { adsZ: 0.17, zoom: 1.45 });
+      if (FPG.fcb) Object.assign(FPG.fcb, { adsZ: 0.19, near: 0.03, zoom: 1.4, curl: 0.4 });
       if (FPG.cnb) Object.assign(FPG.cnb, { adsZ: 0.2, near: 0.03, zoom: 1.4 });
       if (FPG.brb) Object.assign(FPG.brb, { adsZ: 0.18, near: 0.03, zoom: 1.4 });
       if (FPG.bzg) Object.assign(FPG.bzg, { hip: [0.39, -0.52, -0.54], adsZ: 0.38, mass: 1.7, draw: "heavy" });
@@ -56690,7 +56692,7 @@ measured ${marks[0].distanceTo(marks[1]).toFixed(2)} m` : "") + "\n\n" + gunStat
   }
   function upgradeOptic(THREE, g, root, gcol = 6349055, keep = SLAB_OPT.has(g) ? 0 : 1) {
     const k = OPTK[g];
-    if (!k || k[0] === "i" || ["cnb", "brb", "bdl", "bls", "bkc", "bab", "bel", "bcb", "azz", "asm", "art", "ana", "abd", "asr", "wdm", "wke", "vsp", "thc", "tmk", "shi", "rbz", "rwb", "pnk", "ops", "mna", "mse", "mam", "lzb", "kbl", "hyl", "hgl", "hns", "fng", "fal", "dom", "dog", "cyc", "cob", "bdg", "bby", "atm", "anr", "lot", "ltm", "icn", "dyb", "pat", "pain", "vgd", "crs", "bhn", "jir", "bmx", "spz", "wkb", "irb", "ots", "bfb", "nby", "six", "mag", "tkd", "tim", "wdc", "ped", "hmb", "gsx", "wkl", "ykz", "asg", "smx", "aru", "hak", "dio", "ol2", "dgs", "grd", "b11", "dnd", "fen", "lmu", "clm", "omn", "vpr", "cga", "cgs", "bps", "c6", "src", "odr", "cdb", "lch"].includes(g)) return null;
+    if (!k || k[0] === "i" || ["fcb", "cnb", "brb", "bdl", "bls", "bkc", "bab", "bel", "bcb", "azz", "asm", "art", "ana", "abd", "asr", "wdm", "wke", "vsp", "thc", "tmk", "shi", "rbz", "rwb", "pnk", "ops", "mna", "mse", "mam", "lzb", "kbl", "hyl", "hgl", "hns", "fng", "fal", "dom", "dog", "cyc", "cob", "bdg", "bby", "atm", "anr", "lot", "ltm", "icn", "dyb", "pat", "pain", "vgd", "crs", "bhn", "jir", "bmx", "spz", "wkb", "irb", "ots", "bfb", "nby", "six", "mag", "tkd", "tim", "wdc", "ped", "hmb", "gsx", "wkl", "ykz", "asg", "smx", "aru", "hak", "dio", "ol2", "dgs", "grd", "b11", "dnd", "fen", "lmu", "clm", "omn", "vpr", "cga", "cgs", "bps", "c6", "src", "odr", "cdb", "lch"].includes(g)) return null;
     root.updateMatrixWorld(true);
     const inv = root.matrixWorld.clone().invert();
     const bbOf = (o) => {
@@ -57390,7 +57392,7 @@ measured ${marks[0].distanceTo(marks[1]).toFixed(2)} m` : "") + "\n\n" + gunStat
         gdn: { label: "GENEROUS DONATOR \u2014 violet & gold void hand cannon", base: "pistol", bd: 1, leg: 1, lfx: 1, cls: "hcannon", ltf: [-4e-4, 0.2701, -0.0491], pistolClass: 1, gcol: 10502399, fcol: 10502399, gcol2: 13148240, anchor: [-359.3, -21.8], muzzle: [0, 0], sight: [-268, 57], auto: 0, flash: 1.4, mag: 6, rate: 0.45, mech: "none", parts: { Trigger: "trigger", Hammer: "aux", Cylinder: "cylinder" }, groups: { Barrel: "upper", Shroud: "upper", Optic: "upper", Frame: "lower", Grip: "lower", Trigger: "lower", Hammer: "lower", Cylinder: "attach" }, hide: [] },
         fou: { label: "FINEST OF USES \u2014 pearl & rose-gold energy rifle", base: "rifle", bd: 1, leg: 1, lfx: 1, cls: "ar", gcol: 4255999, fcol: 4255999, gcol2: 13145738, anchor: [-654, -81.9], lt: [-289.7, -46.6], muzzle: [0, 0], sight: [-531, 92], auto: 1, flash: 1.2, mag: 30, rate: 0.09, mech: "none", parts: { Trigger: "trigger" }, groups: { Body: "upper", Optic: "upper", Grip: "lower", Magazine: "lower", Trigger: "lower", Handguard: "lower", Stock: "attach", Cap: "attach" }, hide: [] },
         ftl: { label: "FINE TOOLED \u2014 engraved teal & brass SMG", base: "rifle", bd: 1, leg: 1, lfx: 1, cls: "smg", gcol: 3207423, fcol: 3207423, gcol2: 13148762, anchor: [-324.9, -57.8], lt: [-160.5, -87.1], muzzle: [0, 0], sight: [-244, 101], auto: 1, flash: 1, mag: 32, rate: 0.07, mech: "none", parts: { Trigger: "trigger" }, groups: { Shroud: "upper", Receiver: "upper", Optic: "upper", Grip: "lower", Magazine: "lower", Trigger: "lower", Foregrip: "lower", Stock: "attach", Muzzle: "attach" }, hide: [] },
-        fcb: { label: "FACE BLASTER \u2014 plasma pump shotgun", base: "shotgun", bd: 1, leg: 1, lfx: 1, cls: "pump", gcol: 10109183, fcol: 10109183, gcol2: 16752688, anchor: [-743.6, -84], lt: [-258.8, -67.7], muzzle: [0, 0], sight: [-680, 40], auto: 0, flash: 2.2, mag: 6, rate: 1, mech: "pump", parts: { Pump: "pump", Trigger: "trigger" }, groups: { Shroud: "upper", Receiver: "upper", Pump: "lower", Tube: "lower", Grip: "lower", Trigger: "lower", Stock: "attach" }, hide: [] },
+        fcb: { label: "FACE BLASTER \u2014 plasma pump shotgun", base: "shotgun", bd: 1, leg: 1, lfx: 1, env: 0.6, cls: "pump", gcol: 8006911, fcol: 10109183, gcol2: 15380735, gcol3: 16752688, anchor: [-655, -115], lt: [-190, -86], muzzle: [2, 0], sight: [-596, 39.8], auto: 0, flash: 2.4, mag: 6, rate: 1, mech: "pump", pumpT: 0.05, parts: { Trigger: "trigger", Pump: "pump" }, groups: { Shroud: "upper", Barrel: "upper", Upper: "upper", Sight: "upper", GlowCyan: "upper", Glow2: "upper", Glow3: "upper", Lower: "lower", Bolt: "lower", Grip: "lower", Trigger: "lower", Pump: "lower", MagTube: "lower", Collar: "attach", Stock: "attach" }, hide: [] },
         dkh: { label: "DUCK HUNTA \u2014 rope-lashed twin-bore hunting rifle", base: "rifle", bd: 1, leg: 1, lfx: 1, cls: "sniper", gcol: 16728096, fcol: 16728096, gcol2: 16752736, anchor: [-1081.9, -72.4], lt: [-595.1, -82.8], muzzle: [0, 0], sight: [-958, 120], auto: 0, flash: 1.6, mag: 5, rate: 1.1, mech: "none", parts: { Trigger: "trigger", Bolt: "bolt" }, groups: { Barrels: "upper", Planks: "upper", Scope: "upper", Decals: "upper", Receiver: "lower", Grip: "lower", Trigger: "lower", Magazine: "lower", Stock: "attach", Wraps: "attach", Trinkets: "attach", Bolt: "attach" }, hide: [] },
         ddo: { label: "DIDDLY DOO \u2014 violet-coil bullpup plasma rifle", base: "rifle", bd: 1, leg: 1, lfx: 1, cls: "ar", gcol: 10502399, fcol: 10502399, gcol2: 13140223, anchor: [-661.4, -78], lt: [-300, -51.3], muzzle: [0, 0], sight: [-725, 110], auto: 1, flash: 1.2, mag: 30, rate: 0.095, mech: "none", parts: { Trigger: "trigger" }, groups: { Muzzle: "upper", Handguard: "upper", Sight: "upper", Decals: "upper", Receiver: "lower", Grip: "lower", Trigger: "lower", Coil: "lower", Stock: "attach" }, hide: [] },
         dgm: { label: "DAD GUM \u2014 pearl & bronze plasma hand cannon", base: "pistol", bd: 1, leg: 1, lfx: 1, cls: "hcannon", ltf: [-4e-4, 0.2701, -0.0491], pistolClass: 1, gcol: 10502399, fcol: 10502399, gcol2: 12611839, anchor: [-298.4, -32.4], muzzle: [0, 0], sight: [-239, 37], auto: 0, flash: 2.2, mag: 6, rate: 0.42, mech: "none", parts: { Trigger: "trigger", Cylinder: "cylinder", Hammer: "aux" }, groups: { Shroud: "upper", Rib: "upper", Sights: "upper", Decals: "upper", Frame: "lower", Grip: "lower", Trigger: "lower", Lug: "lower", Cylinder: "attach", Hammer: "attach" }, hide: [] },
@@ -58799,7 +58801,10 @@ measured ${marks[0].distanceTo(marks[1]).toFixed(2)} m` : "") + "\n\n" + gunStat
               o.castShadow = false;
             } else if (n === "OpticDot") o.material = cfg.purple ? glow : dot;
             else if (n.startsWith("OpticLed") || n.startsWith("OpticGauge")) o.material = led;
-            else if (n.startsWith("Glow") && cfg.lfx) {
+            else if (/^Glow3/.test(n) && cfg.gcol3) {
+              o.material = lfxMat(name, "glow3", cfg.gcol3);
+              o.castShadow = false;
+            } else if (n.startsWith("Glow") && cfg.lfx) {
               const alt = /^Glow(Alt|Blue)/.test(n) && !cfg.steady2, g2 = /^Glow2/.test(n) || !!cfg.steady2 && /^GlowBlue/.test(n);
               o.material = lfxMat(name, /^GlowArc/.test(n) ? "arc" : alt ? "alt" : g2 ? "glow2" : "glow", alt || g2 ? cfg.gcol2 || 16722474 : cfg.gcol);
               LFX[name].c = cfg.gcol;
