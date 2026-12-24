@@ -47310,6 +47310,7 @@ void main(){ vec4 t = vI == 1 ? texture(uF, vU) : texture(uS, vU); if (t.a < .45
     "src/sights.js"() {
       init_scopes();
       STYLE = {
+        bdl: "irons",
         vgd: "holo",
         crs: "holo",
         bhn: "holo",
@@ -51049,7 +51050,7 @@ void main(){ vec4 t = vI == 1 ? texture(uF, vU) : texture(uS, vU); if (t.a < .45
     scopeEl.style.cssText = "position:fixed;inset:0;pointer-events:none;display:none;background:radial-gradient(circle at 50% 50%,transparent 0,transparent 31vmin,#000 31.5vmin);";
     scopeEl.innerHTML = '<div style="position:absolute;left:50%;top:19vmin;bottom:19vmin;width:1px;background:#000"></div><div style="position:absolute;top:50%;left:calc(50% - 31vmin);right:calc(50% - 31vmin);height:1px;background:#000"></div><div style="position:absolute;left:calc(50% - 2px);top:calc(50% - 2px);width:4px;height:4px;border-radius:50%;background:#e22"></div>';
     document.body.appendChild(scopeEl);
-    const NOTUN = /* @__PURE__ */ new Set(["bls", "bkc", "bab", "bel", "bcb", "azz", "asm", "art", "ana", "abd", "asr", "wdm", "wke", "vsp", "thc", "tmk", "shi", "rbz", "rwb", "pnk", "ops", "mna", "mse", "mam", "lzb", "kbl", "hyl", "hgl", "hns", "fng", "fal", "dom", "dog", "cyc", "cob", "bdg", "bby", "atm", "anr", "lot", "ltm", "icn", "dyb", "pat", "pain", "vgd", "crs", "bhn", "jir", "bmx", "hol", "spz", "wkb", "bfb", "ddn", "tkd", "tim", "wdc", "mag", "six", "cpk", "cga", "bps", "src", "odr", "cdb", "hmb", "bal", "ped"]);
+    const NOTUN = /* @__PURE__ */ new Set(["bdl", "bls", "bkc", "bab", "bel", "bcb", "azz", "asm", "art", "ana", "abd", "asr", "wdm", "wke", "vsp", "thc", "tmk", "shi", "rbz", "rwb", "pnk", "ops", "mna", "mse", "mam", "lzb", "kbl", "hyl", "hgl", "hns", "fng", "fal", "dom", "dog", "cyc", "cob", "bdg", "bby", "atm", "anr", "lot", "ltm", "icn", "dyb", "pat", "pain", "vgd", "crs", "bhn", "jir", "bmx", "hol", "spz", "wkb", "bfb", "ddn", "tkd", "tim", "wdc", "mag", "six", "cpk", "cga", "bps", "src", "odr", "cdb", "hmb", "bal", "ped"]);
     const SIGHTS = createSights(three_module_exports), OPT = {};
     const TUN = { uTunR: { value: 0 }, uTunC: { value: new Vector2() } }, TUN_R = 0.11;
     let TUNG = null;
@@ -52710,7 +52711,7 @@ void main(){ vec4 t = vI == 1 ? texture(uF, vU) : texture(uS, vU); if (t.a < .45
       SHOULDER = ["thc", "lch", "wkl", "ran", "mse", "ops", "pnk", "ryu"];
       SHOULDER_HIP = [0.4, 0.16, -0.27];
       for (const g of SHOULDER) if (FPG[g]) Object.assign(FPG[g], { hip: SHOULDER_HIP.slice(), shoulder: 1, draw: "heavy" });
-      RLS_GUNS = ["sep", "pbl", "msd", "xrr", "bdx", "fbe", "fsk", "lch", "ryu", "wkl", "mse", "ops", "pnk", "ran", "ttr", "tok", "skm", "rk3", "pru", "bdl", "bab", "knm", "bnm"];
+      RLS_GUNS = ["sep", "pbl", "msd", "xrr", "bdx", "fbe", "fsk", "lch", "ryu", "wkl", "mse", "ops", "pnk", "ran", "ttr", "tok", "skm", "rk3", "pru", "bab", "knm", "bnm"];
       if (FPG.asm) FPG.asm.pip = { r: 0.0132, zoom: 5.5, col: 8191866 };
       if (FPG.abd) FPG.abd.pip = { r: 0.0112, zoom: 5.5, col: 13593855 };
       if (FPG.gsx) Object.assign(FPG.gsx, { scope: true, fov: 18, vfov: 40, zoom: 5.5, avf: 30, adsZ: 0.32, mass: 1.6, pip: { r: 0.034, zoom: 6, col: 6222079 } });
@@ -56685,7 +56686,7 @@ measured ${marks[0].distanceTo(marks[1]).toFixed(2)} m` : "") + "\n\n" + gunStat
   }
   function upgradeOptic(THREE, g, root, gcol = 6349055, keep = SLAB_OPT.has(g) ? 0 : 1) {
     const k = OPTK[g];
-    if (!k || k[0] === "i" || ["bls", "bkc", "bab", "bel", "bcb", "azz", "asm", "art", "ana", "abd", "asr", "wdm", "wke", "vsp", "thc", "tmk", "shi", "rbz", "rwb", "pnk", "ops", "mna", "mse", "mam", "lzb", "kbl", "hyl", "hgl", "hns", "fng", "fal", "dom", "dog", "cyc", "cob", "bdg", "bby", "atm", "anr", "lot", "ltm", "icn", "dyb", "pat", "pain", "vgd", "crs", "bhn", "jir", "bmx", "spz", "wkb", "irb", "ots", "bfb", "nby", "six", "mag", "tkd", "tim", "wdc", "ped", "hmb", "gsx", "wkl", "ykz", "asg", "smx", "aru", "hak", "dio", "ol2", "dgs", "grd", "b11", "dnd", "fen", "lmu", "clm", "omn", "vpr", "cga", "cgs", "bps", "c6", "src", "odr", "cdb", "lch"].includes(g)) return null;
+    if (!k || k[0] === "i" || ["bdl", "bls", "bkc", "bab", "bel", "bcb", "azz", "asm", "art", "ana", "abd", "asr", "wdm", "wke", "vsp", "thc", "tmk", "shi", "rbz", "rwb", "pnk", "ops", "mna", "mse", "mam", "lzb", "kbl", "hyl", "hgl", "hns", "fng", "fal", "dom", "dog", "cyc", "cob", "bdg", "bby", "atm", "anr", "lot", "ltm", "icn", "dyb", "pat", "pain", "vgd", "crs", "bhn", "jir", "bmx", "spz", "wkb", "irb", "ots", "bfb", "nby", "six", "mag", "tkd", "tim", "wdc", "ped", "hmb", "gsx", "wkl", "ykz", "asg", "smx", "aru", "hak", "dio", "ol2", "dgs", "grd", "b11", "dnd", "fen", "lmu", "clm", "omn", "vpr", "cga", "cgs", "bps", "c6", "src", "odr", "cdb", "lch"].includes(g)) return null;
     root.updateMatrixWorld(true);
     const inv = root.matrixWorld.clone().invert();
     const bbOf = (o) => {
@@ -57391,7 +57392,7 @@ measured ${marks[0].distanceTo(marks[1]).toFixed(2)} m` : "") + "\n\n" + gunStat
         dgm: { label: "DAD GUM \u2014 pearl & bronze plasma hand cannon", base: "pistol", bd: 1, leg: 1, lfx: 1, cls: "hcannon", ltf: [-4e-4, 0.2701, -0.0491], pistolClass: 1, gcol: 10502399, fcol: 10502399, gcol2: 12611839, anchor: [-298.4, -32.4], muzzle: [0, 0], sight: [-239, 37], auto: 0, flash: 2.2, mag: 6, rate: 0.42, mech: "none", parts: { Trigger: "trigger", Cylinder: "cylinder", Hammer: "aux" }, groups: { Shroud: "upper", Rib: "upper", Sights: "upper", Decals: "upper", Frame: "lower", Grip: "lower", Trigger: "lower", Lug: "lower", Cylinder: "attach", Hammer: "attach" }, hide: [] },
         cnb: { label: "CANNONBLASTER \u2014 violet-gold coil shotgun", base: "shotgun", bd: 1, leg: 1, lfx: 1, cls: "pump", gcol: 3207400, fcol: 3207400, gcol2: 6356960, anchor: [-720.5, -71.5], lt: [-440.8, -102], muzzle: [0, 0], sight: [-644, 82], auto: 0, flash: 2.8, mag: 6, rate: 1.2, mech: "pump", parts: { Trigger: "trigger", Pump: "pump" }, groups: { Body: "upper", Plates: "upper", Decals: "upper", Receiver: "lower", Grip: "lower", Trigger: "lower", Pump: "lower", Stock: "attach", Chamber: "attach", Jaw: "attach" }, hide: [] },
         brb: { label: "BREACHER BLASTER \u2014 violet-core engraved pump shotgun", base: "shotgun", bd: 1, leg: 1, lfx: 1, cls: "pump", gcol: 11555071, fcol: 11555071, gcol2: 13664511, anchor: [-837.1, -56], lt: [-298.5, -30], muzzle: [0, 0], sight: [-620, 48], auto: 0, flash: 2.6, mag: 8, rate: 1, mech: "pump", parts: { Trigger: "trigger", Pump: "pump" }, groups: { Barrel: "upper", Shield: "upper", Sights: "upper", Decals: "upper", Receiver: "lower", Grip: "lower", Trigger: "lower", Pump: "lower", Stock: "attach", MagTube: "attach" }, hide: [] },
-        bdl: { label: "BOOMDILE \u2014 croc-jaw scrap rocket launcher", base: "rifle", bd: 1, leg: 1, lfx: 1, cls: "launcher", gcol: 16742944, fcol: 16742944, gcol2: 8060752, anchor: [-698.5, -97.8], lt: [-212.8, -77], muzzle: [0, 0], sight: [-860, 222], auto: 0, flash: 2.6, mag: 1, rate: 1, mech: "none", parts: { Trigger: "trigger", Drum: "cylinder" }, groups: { Tube: "upper", Jaw: "upper", Sight: "upper", Decals: "upper", Receiver: "lower", Grip: "lower", Trigger: "lower", Foregrip: "lower", Stock: "attach", Trinkets: "attach", Drum: "attach" }, hide: [] },
+        bdl: { label: "BOOMDILE \u2014 croc-jaw scrap grenade launcher", base: "rifle", bd: 1, leg: 1, lfx: 1, cls: "launcher", gcol: 16742944, fcol: 16742944, gcol2: 8060752, env: 0.5, magAx: [0, 0, -1], magH: 0.117, anchor: [-746, -128], lt: [-262, -150], muzzle: [22, 0], sight: [-636, 142], auto: 0, flash: 0.9, mag: 7, rate: 0.75, mech: "none", parts: { Trigger: "trigger", Drum: "mag" }, groups: { Muzzle: "upper", Body: "upper", Shroud: "upper", GlowCyan: "upper", GlowAlt: "upper", Rope: "lower", Straps: "lower", Tags: "lower", Caps: "lower", Forend: "lower", Grip: "lower", Trigger: "lower", Drum: "attach", Rear: "attach", Stock: "attach", Sight: "attach", OpticGlass: "attach" }, hide: [] },
         bkc: { label: "BLACK CLANKER \u2014 cyan-drum combat shotgun", base: "shotgun", bd: 1, leg: 1, lfx: 1, cls: "pump", gcol: 3207392, fcol: 3207392, gcol2: 4249855, env: 0.7, rk: "shells", anchor: [-657.3, -126.7], lt: [-328.9, -85], muzzle: [0, 0], sight: [-583, 54], auto: 0, flash: 1, mag: 12, rate: 1.1, mech: "pump", parts: { Trigger: "trigger", Pump: "pump", Drum: "cylinder" }, carry: { GlowAlt: "Drum", GlassTubes: "Drum" }, groups: { Shroud: "upper", Barrel: "upper", Cowl: "upper", FSight: "upper", GlowCyan: "upper", GlowAlt: "upper", Tube: "lower", Pump: "lower", Receiver: "lower", Drum: "lower", Trigger: "lower", Optic: "attach", Grip: "attach", Stock: "attach", OpticGlass: "attach", GlassTubes: "attach" }, hide: [] },
         bab: { label: "BIG AZZ BUSTA! \u2014 engraved royal-blue rocket launcher", base: "rifle", bd: 1, leg: 1, lfx: 1, cls: "launcher", gcol: 16751152, fcol: 16751152, gcol2: 16738848, anchor: [-585.3, -156.7], lt: [-317, -135], muzzle: [0, 0], sight: [-455, 70], auto: 0, flash: 1, mag: 1, rate: 0.9, mech: "none", parts: { Trigger: "trigger" }, groups: { Muzzle: "upper", Tube: "upper", Sleeve: "upper", Handle: "upper", GlowCyan: "upper", GlowAlt: "upper", Scope: "lower", Rail: "lower", Receiver: "lower", Grip: "lower", Trigger: "lower", Foregrip: "lower", Breech: "attach" }, hide: [] },
         bcb: { label: "BEARCAT BLOWER \u2014 panther-head grenade launcher", base: "rifle", bd: 1, leg: 1, lfx: 1, cls: "launcher", gcol: 16756784, fcol: 16756784, gcol2: 16769136, rcol: 16761416, anchor: [-581.2, -108.2], magAx: [0, 0, -1], magH: 0.12, lt: [-197.8, -130], muzzle: [29, 0], sight: [-208, 98], auto: 0, flash: 1, mag: 4, rate: 0.75, mech: "none", parts: { Drum: "mag", Trigger: "trigger" }, groups: { Head: "upper", Jaw: "upper", Muzzle: "upper", Wings: "upper", Hood: "upper", GlowCyan: "upper", GlowAlt: "upper", Body: "lower", Core: "lower", Bar: "lower", Rail: "lower", Rolls: "lower", Sight: "lower", OpticGlass: "lower", Drum: "attach", Latch: "attach", Receiver: "attach", Fore: "attach", Stock: "attach", Grip: "attach", Trigger: "attach" }, hide: [] },
@@ -60867,7 +60868,7 @@ measured ${marks[0].distanceTo(marks[1]).toFixed(2)} m` : "") + "\n\n" + gunStat
           }
         }
       }
-      var GL_IDS = ["c45", "bby", "kbl", "thc"];
+      var GL_IDS = ["c45", "bby", "kbl", "thc", "bdl"];
       var SOLAR = { fwk: [16756768, 16734736, 16773280, 16722490] };
       var solars = window.__solars = [];
       var solarCore = (() => {
@@ -61050,7 +61051,7 @@ measured ${marks[0].distanceTo(marks[1]).toFixed(2)} m` : "") + "\n\n" + gunStat
         rockets.push({ g, k, grp, fl, a: a.clone(), end: end.clone(), d: end.clone().sub(a).normalize(), dist: a.distanceTo(end), s: 0, v: 18, puffT: 0 });
       }
       function lob(g, end) {
-        const a = beamStart(g, new Vector3()), big = g === "thc" || g === "kbl", gc = GUNS[g].gcol;
+        const a = beamStart(g, new Vector3()), big = g === "thc" || g === "kbl" || g === "bdl", gc = GUNS[g].gcol;
         const m = new Mesh(new CapsuleGeometry(big ? 0.028 : 0.022, 0.04, 4, 10), new MeshStandardMaterial({ color: g === "thc" ? 2767432 : 6185024, metalness: 0.5, roughness: 0.45, emissive: gc || 0, emissiveIntensity: gc ? 0.6 : 0 }));
         m.castShadow = false;
         scene.add(m);
