@@ -50664,7 +50664,7 @@ void main(){ vec4 t = vI == 1 ? texture(uF, vU) : texture(uS, vU); if (t.a < .45
     else if (hand) ev.push([sp.h1, "rack"]);
     return { st, D: sp.D[empty ? 1 : 0], ev, hand };
   }
-  function studioEnv(renderer) {
+  function studioEnv(renderer, lux = false) {
     const sc = new Scene(), box = new BoxGeometry(1, 1, 1);
     const room = new Mesh(new SphereGeometry(20, 32, 16), new ShaderMaterial({
       side: BackSide,
@@ -50685,7 +50685,17 @@ void main(){ vec4 t = vI == 1 ? texture(uF, vU) : texture(uS, vU); if (t.a < .45
     strip(7, 3, 2, 0.5, 5, 2, 3, 14477567);
     strip(0, 2, 9, 6, 2, 0.5, 2.2);
     strip(0, -6, 0, 20, 0.5, 20, 0.7, 6969928);
-    const t = new PMREMGenerator(renderer).fromScene(sc, 0.02).texture;
+    if (lux) {
+      room.material.fragmentShader = "varying vec3 p; void main(){ float h = normalize(p).y; vec3 c = mix(vec3(0.10,0.08,0.06), vec3(0.24,0.23,0.22), smoothstep(-0.35,0.02,h)); c = mix(c, vec3(0.07,0.08,0.10), smoothstep(0.02,0.3,h)); c = mix(c, vec3(0.34,0.38,0.46), smoothstep(0.45,1.0,h)); gl_FragColor = vec4(c,1.0); }";
+      room.material.needsUpdate = true;
+      for (let i = 0; i < 10; i++) {
+        const a = (i + 0.5) / 10 * Math.PI * 2;
+        strip(9 * Math.cos(a), 1.6, 9 * Math.sin(a), i % 2 ? 0.7 : 1.5, 7.5, 0.3, i % 2 ? 4.2 : 2.4, i % 2 ? 16774370 : 15266047);
+      }
+      strip(3.4, 8.6, 0, 0.4, 0.4, 16, 5);
+      strip(-3.4, 8.6, 0, 0.4, 0.4, 16, 5, 16773852);
+    }
+    const t = new PMREMGenerator(renderer).fromScene(sc, lux ? 8e-3 : 0.02).texture;
     return t;
   }
   function createFP(C) {
@@ -51559,6 +51569,7 @@ void main(){ vec4 t = vI == 1 ? texture(uF, vU) : texture(uS, vU); if (t.a < .45
       key.position.copy(sd.multiplyScalar(5));
       vmScene.environmentRotation.setFromQuaternion(mainCam.quaternion, "YXZ");
       vmScene.environmentRotation.z = 0;
+      if (C.lux) C.lux.rot.copy(vmScene.environmentRotation);
       vmCam.fov = lerp2(54, P.avf, F.ads);
       vmCam.near = lerp2(0.05, P.near || 0.11, F.ads);
       vmCam.updateProjectionMatrix();
@@ -56228,6 +56239,9 @@ void main(){ vec4 t = vI == 1 ? texture(uF, vU) : texture(uS, vU); if (t.a < .45
         });
         g.setIndex(keep);
       }
+      var LUX = { map: null, rot: new Euler() };
+      var SHINE = { value: 1 };
+      window.__shine = SHINE;
       var GUNS = {
         rifle: { label: "MILITARY \u2014 assault rifle", auto: 0.095, additiveFire: true, flash: 0.35, reload: ["rifle_reload_tactical", "rifle_reload_empty"], mag: 20, groups: { Receiver: "upper", Handguard: "upper", Stock: "lower", Grip: "lower", Magazine: "lower", Trigger: "lower", Selector: "lower" }, hide: ["Case"] },
         shotgun: { label: "KNOCK 'EM DEAD \u2014 pump shotgun", auto: 0, flash: 0.55, reload: "shells", mag: 5, groups: { Receiver: "upper", Safety: "upper", Stock: "lower", Riser: "lower", Forend: "lower", Trigger: "lower" }, hide: ["Shell"] },
@@ -57841,6 +57855,19 @@ void main(){ vec4 t = vI == 1 ? texture(uF, vU) : texture(uS, vU); if (t.a < .45
               );
             };
             mats[part2].customProgramCacheKey = () => "gunmetal";
+            if (cfg.leg && !/Mythic/.test(cfg.label)) {
+              mats[part2].envMapIntensity = 1.35;
+              mats[part2].envMap = LUX.map || (LUX.map = studioEnv(renderer, true));
+              mats[part2].envMapRotation = LUX.rot;
+              mats[part2].onBeforeCompile = (sh) => {
+                sh.uniforms.uShine = SHINE;
+                sh.fragmentShader = "uniform float uShine;\n" + sh.fragmentShader.replace("#include <metalnessmap_fragment>", `#include <metalnessmap_fragment>
+  { float m0 = metalnessFactor, r0 = roughnessFactor, soft = smoothstep(0.62, 0.8, r0) * (1.0 - smoothstep(0.1, 0.3, m0));
+    float mS = mix(max(m0, 0.74 + 0.26 * m0), m0, soft), rS = mix(clamp(r0 * 0.42, 0.08, 0.26), r0, soft);
+    roughnessFactor = mix(r0, rS, uShine); metalnessFactor = mix(m0, mS, uShine); diffuseColor.rgb = mix(diffuseColor.rgb, min(diffuseColor.rgb * 1.3 + 0.01, vec3(1.0)), uShine * (1.0 - soft)); }`);
+              };
+              mats[part2].customProgramCacheKey = () => "legshine";
+            }
           }
           gg.scene.traverse((o) => {
             if (cfg.hide.includes(o.name)) o.visible = false;
@@ -61197,7 +61224,7 @@ void main(){ vec4 t = vI == 1 ? texture(uF, vU) : texture(uS, vU); if (t.a < .45
       }
       init().then(async () => {
         fixMuzzles();
-        fp = createFP({ studio: STUDIO, man, mainBones: bones, GRIP, S, renderer, scene, sun, clips, ORDER, K, sfx: sfx2, GUNS, flashTex });
+        fp = createFP({ studio: STUDIO, lux: LUX, man, mainBones: bones, GRIP, S, renderer, scene, sun, clips, ORDER, K, sfx: sfx2, GUNS, flashTex });
         setTimeout(() => {
           PARKON = true;
           for (const n of ORDER) if (gunRoots[n] && !gunRoots[n].root.visible) parkGun(n, true);
