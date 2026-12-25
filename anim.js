@@ -47328,6 +47328,39 @@ void main(){ vec4 t = vI == 1 ? texture(uF, vU) : texture(uS, vU); if (t.a < .45
       const a = Math.max(0, Math.min(1, (st.ads - 0.45) / 0.4));
       if (a <= 0) return;
       const poly = st.lenses && st.lenses.length ? lensPoly(st.lenses, st.cam) : null;
+      if (st.style === "plate") {
+        if (!poly) return;
+        const xs = poly.map((p) => p[0]), ys = poly.map((p) => p[1]), x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys), W = x1 - x0, col = st.gcol || 9237759;
+        if (W < 4) return;
+        x.save();
+        x.globalAlpha = a;
+        x.beginPath();
+        x.roundRect(x0, y0, W, y1 - y0, W / 2);
+        x.fillStyle = "rgba(190,232,255,0.10)";
+        x.fill();
+        x.lineWidth = 3.2 * s;
+        x.strokeStyle = "rgba(20,28,34,0.55)";
+        x.stroke();
+        x.lineWidth = 1.5 * s;
+        x.strokeStyle = "rgba(232,248,255,0.95)";
+        x.stroke();
+        x.clip();
+        const cx = Math.round(w / 2) + 0.5, cy = Math.round(h / 2) + 0.5, r = W * 0.3;
+        glowStroke(col, 1, 1.4 * s, (halo) => {
+          circ(cx, cy, r);
+          x.stroke();
+          circ(cx, cy, (halo ? 3.4 : 1.7) * s);
+          x.fill();
+          for (const d of [-1, 1]) {
+            x.beginPath();
+            x.moveTo(cx, cy + d * r);
+            x.lineTo(cx, cy + d * r * 1.5);
+            x.stroke();
+          }
+        });
+        x.restore();
+        return;
+      }
       x.save();
       if (poly) {
         x.beginPath();
@@ -47393,7 +47426,7 @@ void main(){ vec4 t = vI == 1 ? texture(uF, vU) : texture(uS, vU); if (t.a < .45
         trusted: "holo",
         peb: "holo",
         pain: "holo",
-        irbk: "holo",
+        irbk: "plate",
         knm: "holo",
         krk: "holo",
         mgm: "holo",
@@ -51124,7 +51157,7 @@ void main(){ vec4 t = vI == 1 ? texture(uF, vU) : texture(uS, vU); if (t.a < .45
     scopeEl.style.cssText = "position:fixed;inset:0;pointer-events:none;display:none;background:radial-gradient(circle at 50% 50%,transparent 0,transparent 31vmin,#000 31.5vmin);";
     scopeEl.innerHTML = '<div style="position:absolute;left:50%;top:19vmin;bottom:19vmin;width:1px;background:#000"></div><div style="position:absolute;top:50%;left:calc(50% - 31vmin);right:calc(50% - 31vmin);height:1px;background:#000"></div><div style="position:absolute;left:calc(50% - 2px);top:calc(50% - 2px);width:4px;height:4px;border-radius:50%;background:#e22"></div>';
     document.body.appendChild(scopeEl);
-    const NOTUN = /* @__PURE__ */ new Set(["nmg", "mmv", "mtd", "mgj", "mgm", "lcf", "lhu", "lbs", "lkc", "lbt", "krk", "knm", "kgp", "jsm", "jkg", "imc", "hgg", "gti", "gdn", "fou", "ftl", "ezm", "dkh", "ddo", "dgm", "nob", "fcb", "cnb", "brb", "bdl", "bls", "bkc", "bab", "bel", "bcb", "azz", "asm", "art", "ana", "abd", "asr", "wdm", "wke", "vsp", "thc", "tmk", "shi", "rbz", "rwb", "pnk", "ops", "mna", "mse", "mam", "lzb", "kbl", "hyl", "hgl", "hns", "fng", "fal", "dom", "dog", "cyc", "cob", "bdg", "bby", "atm", "anr", "lot", "ltm", "icn", "dyb", "pat", "pain", "vgd", "crs", "bhn", "jir", "bmx", "hol", "spz", "wkb", "bfb", "ddn", "tkd", "tim", "wdc", "mag", "six", "cpk", "cga", "bps", "src", "odr", "cdb", "hmb", "bal", "ped"]);
+    const NOTUN = /* @__PURE__ */ new Set(["irbk", "nmg", "mmv", "mtd", "mgj", "mgm", "lcf", "lhu", "lbs", "lkc", "lbt", "krk", "knm", "kgp", "jsm", "jkg", "imc", "hgg", "gti", "gdn", "fou", "ftl", "ezm", "dkh", "ddo", "dgm", "nob", "fcb", "cnb", "brb", "bdl", "bls", "bkc", "bab", "bel", "bcb", "azz", "asm", "art", "ana", "abd", "asr", "wdm", "wke", "vsp", "thc", "tmk", "shi", "rbz", "rwb", "pnk", "ops", "mna", "mse", "mam", "lzb", "kbl", "hyl", "hgl", "hns", "fng", "fal", "dom", "dog", "cyc", "cob", "bdg", "bby", "atm", "anr", "lot", "ltm", "icn", "dyb", "pat", "pain", "vgd", "crs", "bhn", "jir", "bmx", "hol", "spz", "wkb", "bfb", "ddn", "tkd", "tim", "wdc", "mag", "six", "cpk", "cga", "bps", "src", "odr", "cdb", "hmb", "bal", "ped"]);
     const SIGHTS = createSights(three_module_exports), OPT = {};
     const TUN = { uTunR: { value: 0 }, uTunC: { value: new Vector2() } }, TUN_R = 0.11;
     let TUNG = null;
@@ -51148,7 +51181,7 @@ void main(){ vec4 t = vI == 1 ? texture(uF, vU) : texture(uS, vU); if (t.a < .45
       sock[g].forEach((s) => s && s.traverse((o) => {
         if (!o.isMesh) return;
         if (/^(Optic|Scope|Sight)(?!s)/.test(o.name) && !/Dot/.test(o.name)) om.push(o);
-        if (/^OpticLens/.test(o.name)) lenses.push(o);
+        if (/^OpticLens/.test(o.name) || g === "irbk" && o.name === "OpticGlass") lenses.push(o);
         if (o.name === "OpticDot") dots.push(o);
         if (/^(Optic|OpticLens|OpticDot|Scope)$/.test(o.name)) opt = true;
       }));
@@ -52818,6 +52851,7 @@ void main(){ vec4 t = vI == 1 ? texture(uF, vU) : texture(uS, vU); if (t.a < .45
       if (FPG.mgj) Object.assign(FPG.mgj, { near: 0.03 });
       if (FPG.mtd) Object.assign(FPG.mtd, { near: 0.03 });
       if (FPG.nmg) Object.assign(FPG.nmg, { near: 0.03 });
+      if (FPG.irbk) Object.assign(FPG.irbk, { near: 0.03 });
       if (FPG.mmv) Object.assign(FPG.mmv, { near: 0.03, adsZ: 0.12, pipAds: 1, pip: { r: 96e-4, zoom: 4, gain: 1.7, col: 10510591 } });
       if (FPG.lkc) Object.assign(FPG.lkc, { near: 0.03 });
       if (FPG.lbt) Object.assign(FPG.lbt, { near: 0.03 });
@@ -56813,7 +56847,7 @@ measured ${marks[0].distanceTo(marks[1]).toFixed(2)} m` : "") + "\n\n" + gunStat
   }
   function upgradeOptic(THREE, g, root, gcol = 6349055, keep = SLAB_OPT.has(g) ? 0 : 1) {
     const k = OPTK[g];
-    if (!k || k[0] === "i" || ["nmg", "mmv", "mtd", "mgj", "mgm", "lcf", "lhu", "lbs", "lkc", "lbt", "krk", "knm", "kgp", "jsm", "jkg", "imc", "hgg", "gti", "gdn", "fou", "ftl", "ezm", "dkh", "ddo", "dgm", "nob", "fcb", "cnb", "brb", "bdl", "bls", "bkc", "bab", "bel", "bcb", "azz", "asm", "art", "ana", "abd", "asr", "wdm", "wke", "vsp", "thc", "tmk", "shi", "rbz", "rwb", "pnk", "ops", "mna", "mse", "mam", "lzb", "kbl", "hyl", "hgl", "hns", "fng", "fal", "dom", "dog", "cyc", "cob", "bdg", "bby", "atm", "anr", "lot", "ltm", "icn", "dyb", "pat", "pain", "vgd", "crs", "bhn", "jir", "bmx", "spz", "wkb", "irb", "ots", "bfb", "nby", "six", "mag", "tkd", "tim", "wdc", "ped", "hmb", "gsx", "wkl", "ykz", "asg", "smx", "aru", "hak", "dio", "ol2", "dgs", "grd", "b11", "dnd", "fen", "lmu", "clm", "omn", "vpr", "cga", "cgs", "bps", "c6", "src", "odr", "cdb", "lch"].includes(g)) return null;
+    if (!k || k[0] === "i" || ["irbk", "nmg", "mmv", "mtd", "mgj", "mgm", "lcf", "lhu", "lbs", "lkc", "lbt", "krk", "knm", "kgp", "jsm", "jkg", "imc", "hgg", "gti", "gdn", "fou", "ftl", "ezm", "dkh", "ddo", "dgm", "nob", "fcb", "cnb", "brb", "bdl", "bls", "bkc", "bab", "bel", "bcb", "azz", "asm", "art", "ana", "abd", "asr", "wdm", "wke", "vsp", "thc", "tmk", "shi", "rbz", "rwb", "pnk", "ops", "mna", "mse", "mam", "lzb", "kbl", "hyl", "hgl", "hns", "fng", "fal", "dom", "dog", "cyc", "cob", "bdg", "bby", "atm", "anr", "lot", "ltm", "icn", "dyb", "pat", "pain", "vgd", "crs", "bhn", "jir", "bmx", "spz", "wkb", "irb", "ots", "bfb", "nby", "six", "mag", "tkd", "tim", "wdc", "ped", "hmb", "gsx", "wkl", "ykz", "asg", "smx", "aru", "hak", "dio", "ol2", "dgs", "grd", "b11", "dnd", "fen", "lmu", "clm", "omn", "vpr", "cga", "cgs", "bps", "c6", "src", "odr", "cdb", "lch"].includes(g)) return null;
     root.updateMatrixWorld(true);
     const inv = root.matrixWorld.clone().invert();
     const bbOf = (o) => {
@@ -57684,7 +57718,7 @@ measured ${marks[0].distanceTo(marks[1]).toFixed(2)} m` : "") + "\n\n" + gunStat
         },
         knm: { label: "KNIGHTMARE \u2014 Thunderhawk turbine rocket launcher", base: "rifle", bd: 1, leg: 1, lfx: 1, env: 1, cls: "launcher", gcol: 4253951, fcol: 4253951, gcol2: 8378623, anchor: [-366, -137], lt: [-86, -182], muzzle: [0, 0], sight: [-320, 56], auto: 0, flash: 1, mag: 4, rate: 0.9, mech: "none", parts: { Trigger: "trigger", Magazine: "mag" }, groups: { Shell: "upper", Barrel: "upper", Rails: "upper", Bracket: "upper", Sight: "upper", Mech: "upper", GlowCyan: "upper", Glow2: "upper", Lower: "lower", Magazine: "lower", Trigger: "lower", Grip: "lower", Stock: "lower", Neck: "attach", Body: "attach", Turbine: "attach" }, hide: [] },
         krk: { label: "KRAKATOA \u2014 Volcanic Longblast rocket launcher", base: "rifle", bd: 1, leg: 1, lfx: 1, env: 1, cls: "launcher", gcol: 16742940, fcol: 16738836, gcol2: 16728080, anchor: [-638, -122], lt: [-345, -128], muzzle: [-10, 0], sight: [-519, 82], auto: 0, flash: 2, mag: 1, rate: 1.1, mech: "none", parts: { Trigger: "trigger" }, groups: { Tube: "upper", Wrap: "upper", GlowCyan: "upper", Glow2: "upper", Tray: "lower", Keel: "lower", Receiver: "lower", Trigger: "lower", Grip: "lower", Foregrip: "lower", Cheek: "lower", Yoke: "attach", Hood: "attach", Scopes: "attach" }, hide: [] },
-        irbk: { label: "I-RIFLE BLACK \u2014 I-Rifle Pro smart carbine", base: "rifle", bd: 1, leg: 1, lfx: 1, cls: "ar", gcol: 3994367, fcol: 3994367, anchor: [-585, -71.2], lt: [-241.2, -33], muzzle: [0, 0], sight: [-562, 80], auto: 0.09, flash: 0.35, mag: 30, rate: 0.09, mech: "none", parts: { Trigger: "trigger", Mag: "mag" }, groups: { Body: "upper", Housing: "upper", Barrel: "upper", Cover: "upper", Rail: "upper", Pods: "upper", Rod: "upper", Irons: "upper", HoloGlass: "upper", Decals: "upper", Lower: "lower", Handguard: "lower", Grip: "lower", Trigger: "lower", Stock: "lower", Pad: "lower", Mag: "attach" }, hide: [] },
+        irbk: { label: "I-RIFLE BLACK \u2014 I-Rifle Pro smart carbine", base: "rifle", bd: 1, leg: 1, lfx: 1, env: 0.8, cls: "ar", gcol: 9237759, fcol: 3994367, anchor: [-572, -75], lt: [-240, -60], muzzle: [0, 0], sight: [-561, 84], auto: 0.09, flash: 0.35, mag: 30, rate: 0.09, mech: "none", parts: { Mag: "mag", Trigger: "trigger" }, groups: { Barrel: "upper", Cover: "upper", Body: "upper", Trim: "upper", Rail: "upper", OpticGlass: "upper", Receiver: "lower", Pod: "lower", Guard: "lower", Cone: "lower", Trigger: "lower", GlowCyan: "lower", Lower: "attach", Grip: "attach", Mag: "attach", Stock: "attach" }, hide: [] },
         icn: { label: "I-CANNON \u2014 I-Volver Pro translucent smart revolver", base: "pistol", bd: 1, leg: 1, lfx: 1, cls: "hcannon", ltf: [-4e-4, 0.2701, -0.0491], pistolClass: 1, gcol: 3207392, fcol: 3207392, gcol2: 7128319, steady2: 1, anchor: [-318, -12], muzzle: [0, 0], sight: [-232, 49.6], auto: 0, flash: 0.5, mag: 8, rate: 0.5, mech: "revolver", chambers: 8, parts: { Trigger: "trigger", Hammer: "aux", Cylinder: "cylinder" }, groups: { Barrel: "upper", Cylinder: "upper", Hammer: "upper", Frame: "lower", Guard: "lower", Trigger: "lower", Marks: "lower", GlowCyan: "lower", GlowBlue: "lower", GlowSegA: "lower", GlowSegB: "lower", GlowSegC: "lower", GlowSegD: "lower", GlowSegE: "lower", GlowSegF: "lower", GlowSegG: "lower", FrostShroud: "attach", FrostFrame: "attach", FrostGrip: "attach" }, hide: [] },
         // LEG-END
         ran: { label: "RUSTY AZZ NUKE \u2014 scrap rocket launcher", base: "rifle", bd: 1, anchor: [-679, -122], lt: [-409, -122], muzzle: [0, 0], sight: [-739.1, 142.5], auto: 0, flash: 0.9, mag: 1, fcol: 16752704, rate: 1.2, mech: "none", parts: { Mag: "mag", Trigger: "trigger" }, groups: { Tube: "upper", Casing: "upper", Armour: "upper", Decals: "upper", Lower: "lower", Grip: "lower", Fore: "lower", Truss: "lower", Straps: "attach" }, hide: [] }
