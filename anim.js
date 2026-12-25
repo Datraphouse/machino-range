@@ -47310,6 +47310,7 @@ void main(){ vec4 t = vI == 1 ? texture(uF, vU) : texture(uS, vU); if (t.a < .45
     "src/sights.js"() {
       init_scopes();
       STYLE = {
+        ftl: "scope",
         ezm: "irons",
         dkh: "scope",
         ddo: "irons",
@@ -51058,7 +51059,7 @@ void main(){ vec4 t = vI == 1 ? texture(uF, vU) : texture(uS, vU); if (t.a < .45
     scopeEl.style.cssText = "position:fixed;inset:0;pointer-events:none;display:none;background:radial-gradient(circle at 50% 50%,transparent 0,transparent 31vmin,#000 31.5vmin);";
     scopeEl.innerHTML = '<div style="position:absolute;left:50%;top:19vmin;bottom:19vmin;width:1px;background:#000"></div><div style="position:absolute;top:50%;left:calc(50% - 31vmin);right:calc(50% - 31vmin);height:1px;background:#000"></div><div style="position:absolute;left:calc(50% - 2px);top:calc(50% - 2px);width:4px;height:4px;border-radius:50%;background:#e22"></div>';
     document.body.appendChild(scopeEl);
-    const NOTUN = /* @__PURE__ */ new Set(["ezm", "dkh", "ddo", "dgm", "nob", "fcb", "cnb", "brb", "bdl", "bls", "bkc", "bab", "bel", "bcb", "azz", "asm", "art", "ana", "abd", "asr", "wdm", "wke", "vsp", "thc", "tmk", "shi", "rbz", "rwb", "pnk", "ops", "mna", "mse", "mam", "lzb", "kbl", "hyl", "hgl", "hns", "fng", "fal", "dom", "dog", "cyc", "cob", "bdg", "bby", "atm", "anr", "lot", "ltm", "icn", "dyb", "pat", "pain", "vgd", "crs", "bhn", "jir", "bmx", "hol", "spz", "wkb", "bfb", "ddn", "tkd", "tim", "wdc", "mag", "six", "cpk", "cga", "bps", "src", "odr", "cdb", "hmb", "bal", "ped"]);
+    const NOTUN = /* @__PURE__ */ new Set(["ftl", "ezm", "dkh", "ddo", "dgm", "nob", "fcb", "cnb", "brb", "bdl", "bls", "bkc", "bab", "bel", "bcb", "azz", "asm", "art", "ana", "abd", "asr", "wdm", "wke", "vsp", "thc", "tmk", "shi", "rbz", "rwb", "pnk", "ops", "mna", "mse", "mam", "lzb", "kbl", "hyl", "hgl", "hns", "fng", "fal", "dom", "dog", "cyc", "cob", "bdg", "bby", "atm", "anr", "lot", "ltm", "icn", "dyb", "pat", "pain", "vgd", "crs", "bhn", "jir", "bmx", "hol", "spz", "wkb", "bfb", "ddn", "tkd", "tim", "wdc", "mag", "six", "cpk", "cga", "bps", "src", "odr", "cdb", "hmb", "bal", "ped"]);
     const SIGHTS = createSights(three_module_exports), OPT = {};
     const TUN = { uTunR: { value: 0 }, uTunC: { value: new Vector2() } }, TUN_R = 0.11;
     let TUNG = null;
@@ -51632,15 +51633,15 @@ void main(){ vec4 t = vI == 1 ? texture(uF, vU) : texture(uS, vU); if (t.a < .45
     };
     const PIP = { rt: new WebGLRenderTarget(320, 320), cam: new PerspectiveCamera(5, 1, 0.1, 3e3), lens: {} };
     PIP.rt.texture.colorSpace = SRGBColorSpace;
-    const pipMat = (col) => new ShaderMaterial({
-      uniforms: { tMap: { value: PIP.rt.texture }, uOff: { value: new Vector2() }, uCol: { value: new Color(col) } },
+    const pipMat = (col, gain = 1) => new ShaderMaterial({
+      uniforms: { tMap: { value: PIP.rt.texture }, uOff: { value: new Vector2() }, uCol: { value: new Color(col) }, uGain: { value: gain } },
       toneMapped: false,
       vertexShader: "varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }",
-      fragmentShader: `uniform sampler2D tMap; uniform vec2 uOff; uniform vec3 uCol; varying vec2 vUv;
+      fragmentShader: `uniform sampler2D tMap; uniform vec2 uOff; uniform vec3 uCol; uniform float uGain; varying vec2 vUv;
       void main(){ vec2 p = vUv * 2.0 - 1.0; float r = length(p); if (r > 1.0) discard;
         vec2 q = p * (0.62 + 0.38 * r * r);                                  // fisheye: centre magnified, rim compressed
         vec3 c; c.r = texture2D(tMap, q * 1.000 * 0.5 + 0.5).r; c.g = texture2D(tMap, q * 0.985 * 0.5 + 0.5).g; c.b = texture2D(tMap, q * 0.970 * 0.5 + 0.5).b;
-        c *= mix(vec3(0.9, 0.96, 1.05), vec3(1.0), 0.6);                       // cool coated-glass tint
+        c *= mix(vec3(0.9, 0.96, 1.05), vec3(1.0), 0.6) * uGain;                       // cool coated-glass tint
         float eb = 0.85 * smoothstep(0.6, 1.15, length(p - uOff));                    // eye-box shadow (off-axis eye -> crescent of black)
         c *= (1.0 - eb) * smoothstep(1.0, 0.82, r);
         float ln = step(abs(p.x), 0.012) * step(0.1, abs(p.y)) + step(abs(p.y), 0.012) * step(0.1, abs(p.x)); ln = min(ln, 1.0) * step(r, 0.9);
@@ -51653,7 +51654,7 @@ void main(){ vec4 t = vI == 1 ? texture(uF, vU) : texture(uS, vU); if (t.a < .45
       const Pg = FPG[g];
       if (Pg && !Pg.pip && (Pg.scope || LEG[g] && LEG[g][1] === "sniper") && !Pg.rsight && g !== "wkl") Pg.pip = { r: 0.024, zoom: Pg.zoom || 5.5, col: C.GUNS[g] && C.GUNS[g].gcol || 16726568 };
       if (!Pg || !Pg.pip) return PIP.lens[g] = null;
-      const m = new Mesh(new CircleGeometry(Pg.pip.r, 40), pipMat(Pg.pip.col || 6222079));
+      const m = new Mesh(new CircleGeometry(Pg.pip.r, 40), pipMat(Pg.pip.col || 6222079, Pg.pip.gain || 1));
       m.rotation.set(-Math.PI / 2, 0, Math.PI);
       m.position.copy(SIGHT[g]).add(V(0, 4e-3, 0));
       {
@@ -51677,7 +51678,7 @@ void main(){ vec4 t = vI == 1 ? texture(uF, vU) : texture(uS, vU); if (t.a < .45
       const m = pipLens(g);
       if (!m || out.scoped()) return;
       const P2 = FPG[g];
-      if (!P2.scope && F.ads > 0.6) return;
+      if (!P2.scope && !P2.pipAds && F.ads > 0.6) return;
       m.visible = true;
       PIP.cam.position.copy(mainCam.position);
       PIP.cam.quaternion.copy(mainCam.quaternion);
@@ -52738,6 +52739,7 @@ void main(){ vec4 t = vI == 1 ? texture(uF, vU) : texture(uS, vU); if (t.a < .45
       for (const g of ["pistol", "revolver", "response", "hvr", "cba", "ae9", "utr", "hxr"]) if (FPG[g]) Object.assign(FPG[g], { oneHand: 1, draw: "flip" });
       if (FPG.bel) Object.assign(FPG.bel, { near: 0.042 });
       if (FPG.bps) Object.assign(FPG.bps, { adsZ: 0.17, zoom: 1.45 });
+      if (FPG.ftl) Object.assign(FPG.ftl, { near: 0.03, adsZ: 0.2, pipAds: 1, pip: { r: 0.0172, zoom: 3, gain: 1.7, col: 4255976 } });
       if (FPG.ezm) Object.assign(FPG.ezm, { near: 0.03, adsZ: 0.2, zoom: 1.3 });
       if (FPG.dkh) Object.assign(FPG.dkh, { near: 0.03 });
       if (FPG.ddo) Object.assign(FPG.ddo, { near: 0.03, adsZ: 0.2, zoom: 1.4 });
@@ -56702,7 +56704,7 @@ measured ${marks[0].distanceTo(marks[1]).toFixed(2)} m` : "") + "\n\n" + gunStat
   }
   function upgradeOptic(THREE, g, root, gcol = 6349055, keep = SLAB_OPT.has(g) ? 0 : 1) {
     const k = OPTK[g];
-    if (!k || k[0] === "i" || ["ezm", "dkh", "ddo", "dgm", "nob", "fcb", "cnb", "brb", "bdl", "bls", "bkc", "bab", "bel", "bcb", "azz", "asm", "art", "ana", "abd", "asr", "wdm", "wke", "vsp", "thc", "tmk", "shi", "rbz", "rwb", "pnk", "ops", "mna", "mse", "mam", "lzb", "kbl", "hyl", "hgl", "hns", "fng", "fal", "dom", "dog", "cyc", "cob", "bdg", "bby", "atm", "anr", "lot", "ltm", "icn", "dyb", "pat", "pain", "vgd", "crs", "bhn", "jir", "bmx", "spz", "wkb", "irb", "ots", "bfb", "nby", "six", "mag", "tkd", "tim", "wdc", "ped", "hmb", "gsx", "wkl", "ykz", "asg", "smx", "aru", "hak", "dio", "ol2", "dgs", "grd", "b11", "dnd", "fen", "lmu", "clm", "omn", "vpr", "cga", "cgs", "bps", "c6", "src", "odr", "cdb", "lch"].includes(g)) return null;
+    if (!k || k[0] === "i" || ["ftl", "ezm", "dkh", "ddo", "dgm", "nob", "fcb", "cnb", "brb", "bdl", "bls", "bkc", "bab", "bel", "bcb", "azz", "asm", "art", "ana", "abd", "asr", "wdm", "wke", "vsp", "thc", "tmk", "shi", "rbz", "rwb", "pnk", "ops", "mna", "mse", "mam", "lzb", "kbl", "hyl", "hgl", "hns", "fng", "fal", "dom", "dog", "cyc", "cob", "bdg", "bby", "atm", "anr", "lot", "ltm", "icn", "dyb", "pat", "pain", "vgd", "crs", "bhn", "jir", "bmx", "spz", "wkb", "irb", "ots", "bfb", "nby", "six", "mag", "tkd", "tim", "wdc", "ped", "hmb", "gsx", "wkl", "ykz", "asg", "smx", "aru", "hak", "dio", "ol2", "dgs", "grd", "b11", "dnd", "fen", "lmu", "clm", "omn", "vpr", "cga", "cgs", "bps", "c6", "src", "odr", "cdb", "lch"].includes(g)) return null;
     root.updateMatrixWorld(true);
     const inv = root.matrixWorld.clone().invert();
     const bbOf = (o) => {
@@ -57401,7 +57403,7 @@ measured ${marks[0].distanceTo(marks[1]).toFixed(2)} m` : "") + "\n\n" + gunStat
         gti: { label: "GIGANTIC IRON \u2014 blued long hand cannon", base: "pistol", bd: 1, leg: 1, lfx: 1, cls: "hcannon", ltf: [-4e-4, 0.2701, -0.0491], pistolClass: 1, gcol: 3207392, fcol: 3207392, gcol2: 12094042, anchor: [-384.9, -15.6], muzzle: [0, 0], sight: [-299, 61], auto: 0, flash: 1.5, mag: 6, rate: 0.5, mech: "none", parts: { Trigger: "trigger", Hammer: "aux", Cylinder: "cylinder" }, groups: { Barrel: "upper", Optic: "upper", Frame: "lower", Grip: "lower", Trigger: "lower", Hammer: "lower", Cylinder: "attach" }, hide: [] },
         gdn: { label: "GENEROUS DONATOR \u2014 violet & gold void hand cannon", base: "pistol", bd: 1, leg: 1, lfx: 1, cls: "hcannon", ltf: [-4e-4, 0.2701, -0.0491], pistolClass: 1, gcol: 10502399, fcol: 10502399, gcol2: 13148240, anchor: [-359.3, -21.8], muzzle: [0, 0], sight: [-268, 57], auto: 0, flash: 1.4, mag: 6, rate: 0.45, mech: "none", parts: { Trigger: "trigger", Hammer: "aux", Cylinder: "cylinder" }, groups: { Barrel: "upper", Shroud: "upper", Optic: "upper", Frame: "lower", Grip: "lower", Trigger: "lower", Hammer: "lower", Cylinder: "attach" }, hide: [] },
         fou: { label: "FINEST OF USES \u2014 pearl & rose-gold energy rifle", base: "rifle", bd: 1, leg: 1, lfx: 1, cls: "ar", gcol: 4255999, fcol: 4255999, gcol2: 13145738, anchor: [-654, -81.9], lt: [-289.7, -46.6], muzzle: [0, 0], sight: [-531, 92], auto: 1, flash: 1.2, mag: 30, rate: 0.09, mech: "none", parts: { Trigger: "trigger" }, groups: { Body: "upper", Optic: "upper", Grip: "lower", Magazine: "lower", Trigger: "lower", Handguard: "lower", Stock: "attach", Cap: "attach" }, hide: [] },
-        ftl: { label: "FINE TOOLED \u2014 engraved teal & brass SMG", base: "rifle", bd: 1, leg: 1, lfx: 1, cls: "smg", gcol: 3207423, fcol: 3207423, gcol2: 13148762, anchor: [-324.9, -57.8], lt: [-160.5, -87.1], muzzle: [0, 0], sight: [-244, 101], auto: 1, flash: 1, mag: 32, rate: 0.07, mech: "none", parts: { Trigger: "trigger" }, groups: { Shroud: "upper", Receiver: "upper", Optic: "upper", Grip: "lower", Magazine: "lower", Trigger: "lower", Foregrip: "lower", Stock: "attach", Muzzle: "attach" }, hide: [] },
+        ftl: { label: "FINE TOOLED \u2014 engraved teal & brass SMG", base: "rifle", bd: 1, leg: 1, lfx: 1, env: 0.95, cls: "smg", gcol: 4255976, fcol: 3207423, gcol2: 8454112, shell: 10479844, shellA: 0.2, ltf: [-0.01, 0, 0], anchor: [-342, -120], lt: [-172, -112], muzzle: [0, 0], sight: [-272, 90.8], auto: 1, flash: 0.5, mag: 32, rate: 0.07, mech: "none", parts: { Mag: "mag", Trigger: "trigger" }, groups: { Barrel: "upper", Shroud: "upper", Rail: "upper", Receiver: "upper", GlowCyan: "upper", Glow2: "upper", OpticGlass: "upper", GlassTubes: "upper", Pod: "lower", Scope: "lower", Foregrip: "lower", Trigger: "lower", Guard: "lower", Grip: "attach", Mag: "attach", Stock: "attach", Strap: "attach" }, hide: [] },
         fcb: { label: "FACE BLASTER \u2014 plasma pump shotgun", base: "shotgun", bd: 1, leg: 1, lfx: 1, env: 0.6, cls: "pump", gcol: 8006911, fcol: 10109183, gcol2: 15380735, gcol3: 16752688, anchor: [-655, -115], lt: [-190, -86], muzzle: [2, 0], sight: [-596, 39.8], auto: 0, flash: 2.4, mag: 6, rate: 1, mech: "pump", pumpT: 0.05, parts: { Trigger: "trigger", Pump: "pump" }, groups: { Shroud: "upper", Barrel: "upper", Upper: "upper", Sight: "upper", GlowCyan: "upper", Glow2: "upper", Glow3: "upper", Lower: "lower", Bolt: "lower", Grip: "lower", Trigger: "lower", Pump: "lower", MagTube: "lower", Collar: "attach", Stock: "attach" }, hide: [] },
         dkh: { label: "DUCK HUNTA \u2014 rope-lashed twin-bore hunting rifle", base: "rifle", bd: 1, leg: 1, lfx: 1, env: 0.7, cls: "sniper", gcol: 16728096, fcol: 16728096, gcol2: 16752736, anchor: [-1112, -96], lt: [-770, -70], muzzle: [0, 0], sight: [-1048, 106.6], auto: 0, flash: 1.6, mag: 5, rate: 1.1, mech: "none", parts: { Trigger: "trigger", Bolt: "bolt", Mag: "mag" }, groups: { Barrel: "upper", Wood: "upper", Trinkets: "upper", Scope: "upper", GlowCyan: "upper", Receiver: "lower", Bolt: "lower", Trigger: "lower", Grip: "lower", Mag: "lower", Wraps: "attach", Stock: "attach" }, hide: [] },
         ddo: { label: "DIDDLY DOO \u2014 violet-coil bullpup plasma rifle", base: "rifle", bd: 1, leg: 1, lfx: 1, env: 0.6, cls: "ar", gcol: 9056511, fcol: 10502399, gcol2: 14723327, anchor: [-645, -112], lt: [-300, -41], muzzle: [1, 0], sight: [-625, 89], auto: 1, flash: 1.2, mag: 30, rate: 0.095, mech: "none", parts: { Trigger: "trigger", Mag: "mag" }, groups: { Barrel: "upper", Shell: "upper", Reactor: "upper", Sight: "upper", GlowCyan: "upper", Glow2: "upper", Receiver: "lower", Coil: "lower", Foregrip: "lower", Guard: "lower", Trigger: "lower", Grip: "lower", Carbon: "attach", Mag: "attach", Stock: "attach" }, hide: [] },
