@@ -47334,6 +47334,7 @@ void main(){ vec4 t = vI == 1 ? texture(uF, vU) : texture(uS, vU); if (t.a < .45
     "src/sights.js"() {
       init_scopes();
       STYLE = {
+        lhu: "irons",
         lbs: "irons",
         lkc: "irons",
         lbt: "irons",
@@ -51096,7 +51097,7 @@ void main(){ vec4 t = vI == 1 ? texture(uF, vU) : texture(uS, vU); if (t.a < .45
     scopeEl.style.cssText = "position:fixed;inset:0;pointer-events:none;display:none;background:radial-gradient(circle at 50% 50%,transparent 0,transparent 31vmin,#000 31.5vmin);";
     scopeEl.innerHTML = '<div style="position:absolute;left:50%;top:19vmin;bottom:19vmin;width:1px;background:#000"></div><div style="position:absolute;top:50%;left:calc(50% - 31vmin);right:calc(50% - 31vmin);height:1px;background:#000"></div><div style="position:absolute;left:calc(50% - 2px);top:calc(50% - 2px);width:4px;height:4px;border-radius:50%;background:#e22"></div>';
     document.body.appendChild(scopeEl);
-    const NOTUN = /* @__PURE__ */ new Set(["lbs", "lkc", "lbt", "krk", "knm", "kgp", "jsm", "jkg", "imc", "hgg", "gti", "gdn", "fou", "ftl", "ezm", "dkh", "ddo", "dgm", "nob", "fcb", "cnb", "brb", "bdl", "bls", "bkc", "bab", "bel", "bcb", "azz", "asm", "art", "ana", "abd", "asr", "wdm", "wke", "vsp", "thc", "tmk", "shi", "rbz", "rwb", "pnk", "ops", "mna", "mse", "mam", "lzb", "kbl", "hyl", "hgl", "hns", "fng", "fal", "dom", "dog", "cyc", "cob", "bdg", "bby", "atm", "anr", "lot", "ltm", "icn", "dyb", "pat", "pain", "vgd", "crs", "bhn", "jir", "bmx", "hol", "spz", "wkb", "bfb", "ddn", "tkd", "tim", "wdc", "mag", "six", "cpk", "cga", "bps", "src", "odr", "cdb", "hmb", "bal", "ped"]);
+    const NOTUN = /* @__PURE__ */ new Set(["lhu", "lbs", "lkc", "lbt", "krk", "knm", "kgp", "jsm", "jkg", "imc", "hgg", "gti", "gdn", "fou", "ftl", "ezm", "dkh", "ddo", "dgm", "nob", "fcb", "cnb", "brb", "bdl", "bls", "bkc", "bab", "bel", "bcb", "azz", "asm", "art", "ana", "abd", "asr", "wdm", "wke", "vsp", "thc", "tmk", "shi", "rbz", "rwb", "pnk", "ops", "mna", "mse", "mam", "lzb", "kbl", "hyl", "hgl", "hns", "fng", "fal", "dom", "dog", "cyc", "cob", "bdg", "bby", "atm", "anr", "lot", "ltm", "icn", "dyb", "pat", "pain", "vgd", "crs", "bhn", "jir", "bmx", "hol", "spz", "wkb", "bfb", "ddn", "tkd", "tim", "wdc", "mag", "six", "cpk", "cga", "bps", "src", "odr", "cdb", "hmb", "bal", "ped"]);
     const SIGHTS = createSights(three_module_exports), OPT = {};
     const TUN = { uTunR: { value: 0 }, uTunC: { value: new Vector2() } }, TUN_R = 0.11;
     let TUNG = null;
@@ -52785,6 +52786,7 @@ void main(){ vec4 t = vI == 1 ? texture(uF, vU) : texture(uS, vU); if (t.a < .45
       if (FPG.jkg) Object.assign(FPG.jkg, { near: 0.03 });
       if (FPG.jsm) Object.assign(FPG.jsm, { near: 0.03 });
       if (FPG.lbs) Object.assign(FPG.lbs, { near: 0.03 });
+      if (FPG.lhu) Object.assign(FPG.lhu, { near: 0.02 });
       if (FPG.lkc) Object.assign(FPG.lkc, { near: 0.03 });
       if (FPG.lbt) Object.assign(FPG.lbt, { near: 0.03 });
       if (FPG.krk) Object.assign(FPG.krk, { near: 0.03 });
@@ -56779,7 +56781,7 @@ measured ${marks[0].distanceTo(marks[1]).toFixed(2)} m` : "") + "\n\n" + gunStat
   }
   function upgradeOptic(THREE, g, root, gcol = 6349055, keep = SLAB_OPT.has(g) ? 0 : 1) {
     const k = OPTK[g];
-    if (!k || k[0] === "i" || ["lbs", "lkc", "lbt", "krk", "knm", "kgp", "jsm", "jkg", "imc", "hgg", "gti", "gdn", "fou", "ftl", "ezm", "dkh", "ddo", "dgm", "nob", "fcb", "cnb", "brb", "bdl", "bls", "bkc", "bab", "bel", "bcb", "azz", "asm", "art", "ana", "abd", "asr", "wdm", "wke", "vsp", "thc", "tmk", "shi", "rbz", "rwb", "pnk", "ops", "mna", "mse", "mam", "lzb", "kbl", "hyl", "hgl", "hns", "fng", "fal", "dom", "dog", "cyc", "cob", "bdg", "bby", "atm", "anr", "lot", "ltm", "icn", "dyb", "pat", "pain", "vgd", "crs", "bhn", "jir", "bmx", "spz", "wkb", "irb", "ots", "bfb", "nby", "six", "mag", "tkd", "tim", "wdc", "ped", "hmb", "gsx", "wkl", "ykz", "asg", "smx", "aru", "hak", "dio", "ol2", "dgs", "grd", "b11", "dnd", "fen", "lmu", "clm", "omn", "vpr", "cga", "cgs", "bps", "c6", "src", "odr", "cdb", "lch"].includes(g)) return null;
+    if (!k || k[0] === "i" || ["lhu", "lbs", "lkc", "lbt", "krk", "knm", "kgp", "jsm", "jkg", "imc", "hgg", "gti", "gdn", "fou", "ftl", "ezm", "dkh", "ddo", "dgm", "nob", "fcb", "cnb", "brb", "bdl", "bls", "bkc", "bab", "bel", "bcb", "azz", "asm", "art", "ana", "abd", "asr", "wdm", "wke", "vsp", "thc", "tmk", "shi", "rbz", "rwb", "pnk", "ops", "mna", "mse", "mam", "lzb", "kbl", "hyl", "hgl", "hns", "fng", "fal", "dom", "dog", "cyc", "cob", "bdg", "bby", "atm", "anr", "lot", "ltm", "icn", "dyb", "pat", "pain", "vgd", "crs", "bhn", "jir", "bmx", "spz", "wkb", "irb", "ots", "bfb", "nby", "six", "mag", "tkd", "tim", "wdc", "ped", "hmb", "gsx", "wkl", "ykz", "asg", "smx", "aru", "hak", "dio", "ol2", "dgs", "grd", "b11", "dnd", "fen", "lmu", "clm", "omn", "vpr", "cga", "cgs", "bps", "c6", "src", "odr", "cdb", "lch"].includes(g)) return null;
     root.updateMatrixWorld(true);
     const inv = root.matrixWorld.clone().invert();
     const bbOf = (o) => {
@@ -57622,7 +57624,7 @@ measured ${marks[0].distanceTo(marks[1]).toFixed(2)} m` : "") + "\n\n" + gunStat
         r3v: { label: "R3V0LV3R \u2014 HAMMR-EXE copper-core revolver", base: "pistol", bd: 1, leg: 1, lfx: 1, cls: "hcannon", ltf: [-4e-4, 0.2701, -0.0491], pistolClass: 1, gcol: 16752688, fcol: 16752688, gcol2: 16760896, anchor: [-346.8, 2.1], muzzle: [0, 0], sight: [-226.9, 56], auto: 0, flash: 0.5, mag: 6, rate: 0.5, mech: "none", parts: { Trigger: "trigger", Cylinder: "cylinder" }, groups: { Shroud: "upper", Strap: "upper", Cells: "upper", Decals: "upper", Frame: "lower", Grip: "lower", Trigger: "lower", Rail: "lower", Cylinder: "attach", Lines: "attach" }, hide: [] },
         pcm: { label: "PEACEMAKER \u2014 navy SWAT badge assault rifle", base: "rifle", bd: 1, leg: 1, lfx: 1, cls: "ar", gcol: 4253951, fcol: 4253951, gcol2: 16722474, anchor: [-581.7, -71.6], lt: [-319.9, -110.4], muzzle: [0, 0], sight: [-509, 46], auto: 0.09, flash: 0.45, mag: 30, rate: 0.09, mech: "none", parts: { Trigger: "trigger", Mag: "mag" }, groups: { Barrel: "upper", Guard: "upper", Receiver: "upper", Optic: "upper", Rear: "upper", Decals: "upper", Lower: "lower", Grip: "lower", Trigger: "lower", Mag: "lower", Stock: "attach" }, hide: [] },
         pkh: { label: "PACKIN HEAT \u2014 navy filigree canister energy pistol", base: "pistol", bd: 1, leg: 1, lfx: 1, cls: "carbine", ltf: [-4e-4, 0.2701, -0.0491], pistolClass: 1, gcol: 2810072, fcol: 2810072, gcol2: 16722474, anchor: [-194.9, -52.2], muzzle: [0, 0], sight: [-207, 32], auto: 0, flash: 0.45, mag: 14, rate: 0.2, mech: "none", parts: { Trigger: "trigger" }, groups: { Shroud: "upper", Receiver: "upper", Rear: "upper", Sight: "upper", Decals: "upper", Frame: "lower", Grip: "lower", Trigger: "lower", Canister: "attach" }, hide: [] },
-        lhu: { label: "LIL HUSTLA \u2014 candy-blue lowrider pistol", base: "pistol", bd: 1, leg: 1, lfx: 1, cls: "carbine", ltf: [-4e-4, 0.2701, -0.0491], pistolClass: 1, gcol: 16758858, fcol: 16758858, gcol2: 16742938, anchor: [-174, -39], muzzle: [0, 0], sight: [-187, 17.6], auto: 0, flash: 0.4, mag: 17, rate: 0.16, mech: "none", parts: { Trigger: "trigger", Mag: "mag" }, groups: { Slide: "upper", Sights: "upper", Decals: "upper", Frame: "lower", Grip: "lower", Trigger: "lower", Controls: "lower", Mag: "attach" }, hide: [] },
+        lhu: { label: "LIL HUSTLA \u2014 candy-blue lowrider pistol", base: "pistol", bd: 1, leg: 1, lfx: 1, env: 0.6, cls: "carbine", ltf: [-4e-4, 0.2701, -0.0491], pistolClass: 1, gcol: 16758858, fcol: 16758858, gcol2: 11564062, anchor: [-174, -39], muzzle: [2, 0], sight: [-196, 18], auto: 0, flash: 0.4, mag: 17, rate: 0.16, mech: "slide", parts: { Slide: "slide", Trigger: "trigger", Mag: "mag" }, carry: { Ribs: "Slide", Sights: "Slide", Pins: "Slide", GlowSlide: "Slide", Glow2Slide: "Slide" }, groups: { Slide: "upper", Ribs: "upper", Barrel: "upper", Sights: "upper", Pins: "upper", GlowSlide: "upper", Glow2Slide: "upper", Frame: "lower", Light: "lower", Controls: "lower", Trigger: "lower", GlowCyan: "lower", Glow2: "lower", Grips: "attach", Mag: "attach" }, hide: [] },
         lbs: {
           label: "LIL BESSIE \u2014 Old Gatler belt-fed heavy MG",
           base: "rifle",
