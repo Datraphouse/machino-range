@@ -47387,6 +47387,7 @@ void main(){ vec4 t = vI == 1 ? texture(uF, vU) : texture(uS, vU); if (t.a < .45
     "src/sights.js"() {
       init_scopes();
       STYLE = {
+        otb: "dot",
         nmg: "irons",
         mmv: "scope",
         mtd: "irons",
@@ -51157,7 +51158,7 @@ void main(){ vec4 t = vI == 1 ? texture(uF, vU) : texture(uS, vU); if (t.a < .45
     scopeEl.style.cssText = "position:fixed;inset:0;pointer-events:none;display:none;background:radial-gradient(circle at 50% 50%,transparent 0,transparent 31vmin,#000 31.5vmin);";
     scopeEl.innerHTML = '<div style="position:absolute;left:50%;top:19vmin;bottom:19vmin;width:1px;background:#000"></div><div style="position:absolute;top:50%;left:calc(50% - 31vmin);right:calc(50% - 31vmin);height:1px;background:#000"></div><div style="position:absolute;left:calc(50% - 2px);top:calc(50% - 2px);width:4px;height:4px;border-radius:50%;background:#e22"></div>';
     document.body.appendChild(scopeEl);
-    const NOTUN = /* @__PURE__ */ new Set(["irbk", "nmg", "mmv", "mtd", "mgj", "mgm", "lcf", "lhu", "lbs", "lkc", "lbt", "krk", "knm", "kgp", "jsm", "jkg", "imc", "hgg", "gti", "gdn", "fou", "ftl", "ezm", "dkh", "ddo", "dgm", "nob", "fcb", "cnb", "brb", "bdl", "bls", "bkc", "bab", "bel", "bcb", "azz", "asm", "art", "ana", "abd", "asr", "wdm", "wke", "vsp", "thc", "tmk", "shi", "rbz", "rwb", "pnk", "ops", "mna", "mse", "mam", "lzb", "kbl", "hyl", "hgl", "hns", "fng", "fal", "dom", "dog", "cyc", "cob", "bdg", "bby", "atm", "anr", "lot", "ltm", "icn", "dyb", "pat", "pain", "vgd", "crs", "bhn", "jir", "bmx", "hol", "spz", "wkb", "bfb", "ddn", "tkd", "tim", "wdc", "mag", "six", "cpk", "cga", "bps", "src", "odr", "cdb", "hmb", "bal", "ped"]);
+    const NOTUN = /* @__PURE__ */ new Set(["otb", "irbk", "nmg", "mmv", "mtd", "mgj", "mgm", "lcf", "lhu", "lbs", "lkc", "lbt", "krk", "knm", "kgp", "jsm", "jkg", "imc", "hgg", "gti", "gdn", "fou", "ftl", "ezm", "dkh", "ddo", "dgm", "nob", "fcb", "cnb", "brb", "bdl", "bls", "bkc", "bab", "bel", "bcb", "azz", "asm", "art", "ana", "abd", "asr", "wdm", "wke", "vsp", "thc", "tmk", "shi", "rbz", "rwb", "pnk", "ops", "mna", "mse", "mam", "lzb", "kbl", "hyl", "hgl", "hns", "fng", "fal", "dom", "dog", "cyc", "cob", "bdg", "bby", "atm", "anr", "lot", "ltm", "icn", "dyb", "pat", "pain", "vgd", "crs", "bhn", "jir", "bmx", "hol", "spz", "wkb", "bfb", "ddn", "tkd", "tim", "wdc", "mag", "six", "cpk", "cga", "bps", "src", "odr", "cdb", "hmb", "bal", "ped"]);
     const SIGHTS = createSights(three_module_exports), OPT = {};
     const TUN = { uTunR: { value: 0 }, uTunC: { value: new Vector2() } }, TUN_R = 0.11;
     let TUNG = null;
@@ -51176,18 +51177,19 @@ void main(){ vec4 t = vI == 1 ? texture(uF, vU) : texture(uS, vU); if (t.a < .45
       mt.needsUpdate = true;
     };
     for (const g of ORDER) {
-      const lenses = [], dots = [], om = [];
+      const lenses = [], dots = [], om = [], holo = [];
       let opt = false;
       sock[g].forEach((s) => s && s.traverse((o) => {
         if (!o.isMesh) return;
         if (/^(Optic|Scope|Sight)(?!s)/.test(o.name) && !/Dot/.test(o.name)) om.push(o);
-        if (/^OpticLens/.test(o.name) || g === "irbk" && o.name === "OpticGlass") lenses.push(o);
+        if (/^OpticLens/.test(o.name) || (g === "irbk" || g === "otb") && o.name === "OpticGlass") lenses.push(o);
+        if (g === "otb" && /^(Glow2|GlowAlt)/.test(o.name)) holo.push(o);
         if (o.name === "OpticDot") dots.push(o);
         if (/^(Optic|OpticLens|OpticDot|Scope)$/.test(o.name)) opt = true;
       }));
       const cf = C.GUNS[g] || {}, col = cf.rcol ? cf.rcol : g === "harrow" ? 16754712 : g === "src" ? 3203264 : cf.purple ? 11563263 : cf.energy && cf.fcol ? cf.fcol : 16726568;
       const sty = sightStyle(g, opt, !!FPG[g].scope);
-      OPT[g] = { lenses, dots, om, style: sty === "win" && NOTUN.has(g) ? "holo" : sty, col };
+      OPT[g] = { lenses, dots, om, holo, style: sty === "win" && NOTUN.has(g) ? "holo" : sty, col };
     }
     function eul(p, y, r) {
       return new Quaternion().setFromEuler(new Euler(p, y, r, "YXZ"));
@@ -51721,6 +51723,7 @@ void main(){ vec4 t = vI == 1 ? texture(uF, vU) : texture(uS, vU); if (t.a < .45
             if (m.isMesh) for (const mt of [].concat(m.material)) tunPatch(mt);
           }));
         }
+        if (o.holo && o.holo.length) for (const m of o.holo) m.visible = F.ads < 0.55;
         SIGHTS.update({ g, cls: LEG[g] && LEG[g][1] || "", zoom: P.zoom, ammo: S.ammo[g], mag: C.GUNS[g].mag, label: C.GUNS[g].label, gcol: C.GUNS[g].gcol, gcol2: C.GUNS[g].gcol2, rs: !!P.rsight, style: o.style, ads: F.ads, col: o.col, lenses: o.lenses, cam: vmCam, scoped: out.scoped(), off: [sp.x * innerWidth / 2, -sp.y * innerHeight / 2], tun: tr, tc: [(sp.x * 0.5 + 0.5) * innerWidth, (0.5 - sp.y * 0.5) * innerHeight] });
       }
       pipStep(g, mainCam);
@@ -52852,6 +52855,7 @@ void main(){ vec4 t = vI == 1 ? texture(uF, vU) : texture(uS, vU); if (t.a < .45
       if (FPG.mtd) Object.assign(FPG.mtd, { near: 0.03 });
       if (FPG.nmg) Object.assign(FPG.nmg, { near: 0.03 });
       if (FPG.irbk) Object.assign(FPG.irbk, { near: 0.03 });
+      if (FPG.otb) Object.assign(FPG.otb, { near: 0.03 });
       if (FPG.mmv) Object.assign(FPG.mmv, { near: 0.03, adsZ: 0.12, pipAds: 1, pip: { r: 96e-4, zoom: 4, gain: 1.7, col: 10510591 } });
       if (FPG.lkc) Object.assign(FPG.lkc, { near: 0.03 });
       if (FPG.lbt) Object.assign(FPG.lbt, { near: 0.03 });
@@ -56847,7 +56851,7 @@ measured ${marks[0].distanceTo(marks[1]).toFixed(2)} m` : "") + "\n\n" + gunStat
   }
   function upgradeOptic(THREE, g, root, gcol = 6349055, keep = SLAB_OPT.has(g) ? 0 : 1) {
     const k = OPTK[g];
-    if (!k || k[0] === "i" || ["irbk", "nmg", "mmv", "mtd", "mgj", "mgm", "lcf", "lhu", "lbs", "lkc", "lbt", "krk", "knm", "kgp", "jsm", "jkg", "imc", "hgg", "gti", "gdn", "fou", "ftl", "ezm", "dkh", "ddo", "dgm", "nob", "fcb", "cnb", "brb", "bdl", "bls", "bkc", "bab", "bel", "bcb", "azz", "asm", "art", "ana", "abd", "asr", "wdm", "wke", "vsp", "thc", "tmk", "shi", "rbz", "rwb", "pnk", "ops", "mna", "mse", "mam", "lzb", "kbl", "hyl", "hgl", "hns", "fng", "fal", "dom", "dog", "cyc", "cob", "bdg", "bby", "atm", "anr", "lot", "ltm", "icn", "dyb", "pat", "pain", "vgd", "crs", "bhn", "jir", "bmx", "spz", "wkb", "irb", "ots", "bfb", "nby", "six", "mag", "tkd", "tim", "wdc", "ped", "hmb", "gsx", "wkl", "ykz", "asg", "smx", "aru", "hak", "dio", "ol2", "dgs", "grd", "b11", "dnd", "fen", "lmu", "clm", "omn", "vpr", "cga", "cgs", "bps", "c6", "src", "odr", "cdb", "lch"].includes(g)) return null;
+    if (!k || k[0] === "i" || ["otb", "irbk", "nmg", "mmv", "mtd", "mgj", "mgm", "lcf", "lhu", "lbs", "lkc", "lbt", "krk", "knm", "kgp", "jsm", "jkg", "imc", "hgg", "gti", "gdn", "fou", "ftl", "ezm", "dkh", "ddo", "dgm", "nob", "fcb", "cnb", "brb", "bdl", "bls", "bkc", "bab", "bel", "bcb", "azz", "asm", "art", "ana", "abd", "asr", "wdm", "wke", "vsp", "thc", "tmk", "shi", "rbz", "rwb", "pnk", "ops", "mna", "mse", "mam", "lzb", "kbl", "hyl", "hgl", "hns", "fng", "fal", "dom", "dog", "cyc", "cob", "bdg", "bby", "atm", "anr", "lot", "ltm", "icn", "dyb", "pat", "pain", "vgd", "crs", "bhn", "jir", "bmx", "spz", "wkb", "irb", "ots", "bfb", "nby", "six", "mag", "tkd", "tim", "wdc", "ped", "hmb", "gsx", "wkl", "ykz", "asg", "smx", "aru", "hak", "dio", "ol2", "dgs", "grd", "b11", "dnd", "fen", "lmu", "clm", "omn", "vpr", "cga", "cgs", "bps", "c6", "src", "odr", "cdb", "lch"].includes(g)) return null;
     root.updateMatrixWorld(true);
     const inv = root.matrixWorld.clone().invert();
     const bbOf = (o) => {
@@ -57637,7 +57641,7 @@ measured ${marks[0].distanceTo(marks[1]).toFixed(2)} m` : "") + "\n\n" + gunStat
         ptb: { label: "POINT BLANK \u2014 Crimson Vanguard pump", base: "shotgun", bd: 1, leg: 1, lfx: 1, cls: "pump", gcol: 3207392, fcol: 3207392, gcol2: 13148248, anchor: [-684.7, -147.6], lt: [-303.8, -118.6], muzzle: [0, 0], sight: [-683, 34], auto: 0, flash: 1.8, mag: 6, rate: 1.4, mech: "pump", parts: { Pump: "pump", Trigger: "trigger" }, groups: { Body: "upper", Barrel: "upper", Optic: "upper", MagTube: "lower", Pump: "lower", Trigger: "lower", Stock: "attach", Grip: "attach" }, hide: [] },
         ptl: { label: "PLATINUM LASER \u2014 Voidstrider bullpup laser", base: "rifle", bd: 1, leg: 1, lfx: 1, cls: "ar", gcol: 10506495, fcol: 10506495, gcol2: 13150304, anchor: [-617.3, -148.9], lt: [-339.5, -238.9], muzzle: [0, 0], sight: [-606, 77], auto: 1, flash: 1.6, mag: 30, rate: 9, mech: "none", parts: { Trigger: "trigger" }, groups: { Nose: "upper", Tubes: "upper", Frame: "upper", Optic: "upper", Grip: "lower", Magazine: "lower", Trigger: "lower", Stock: "attach" }, hide: [] },
         pkp: { label: "PACKIN PISTUL \u2014 winged energy pistol", base: "pistol", bd: 1, leg: 1, lfx: 1, cls: "hcannon", ltf: [-4e-4, 0.2701, -0.0491], pistolClass: 1, gcol: 3207392, fcol: 3207392, gcol2: 13152384, anchor: [-238, -26.3], muzzle: [0, 0], sight: [-246, 52], auto: 0, flash: 0.9, mag: 12, rate: 3, mech: "none", parts: { Trigger: "trigger" }, groups: { Slide: "upper", Emitter: "upper", Shroud: "upper", Frame: "lower", Trigger: "lower", Grip: "attach" }, hide: [] },
-        otb: { label: "ONE OF THE BEST \u2014 void pump shotgun", base: "shotgun", bd: 1, leg: 1, lfx: 1, cls: "pump", gcol: 11559167, fcol: 11559167, gcol2: 13148240, anchor: [-733.7, -67], lt: [-375, -63.2], muzzle: [0, 0], sight: [-621, 66], auto: 0, flash: 1.8, mag: 8, rate: 1.4, mech: "pump", parts: { Pump: "pump", Trigger: "trigger" }, groups: { Shield: "upper", Barrel: "upper", Receiver: "upper", Optic: "upper", MagTube: "lower", Pump: "lower", Trigger: "lower", Grip: "attach" }, hide: [] },
+        otb: { label: "ONE OF THE BEST \u2014 void pump shotgun", base: "shotgun", bd: 1, leg: 1, lfx: 1, env: 0.85, cls: "pump", gcol: 10503423, fcol: 11559167, gcol2: 5305592, anchor: [-640, -110], lt: [-230, -95], muzzle: [0, 0], sight: [-525, 55], auto: 0, flash: 1.8, mag: 8, rate: 1.4, mech: "pump", parts: { Pump: "pump", Trigger: "trigger" }, groups: { Barrel: "upper", Shroud: "upper", Rib: "upper", Cover: "upper", OpticGlass: "upper", Magtube: "lower", Collar: "lower", Receiver: "lower", Lower: "lower", Trigger: "lower", Optic: "lower", GlowCyan: "lower", Glow2: "lower", Pump: "attach", Grip: "attach" }, hide: [] },
         nmg: { label: "NO MANS GUN \u2014 gryphon PDW", base: "rifle", bd: 1, leg: 1, lfx: 1, env: 0.85, cls: "smg", gcol: 3207392, fcol: 3207392, gcol2: 13150312, anchor: [-413, -108], lt: [-116, -48], muzzle: [0, 0], sight: [-362, 83.8], auto: 1, flash: 1, mag: 36, rate: 12, mech: "none", parts: { Mag: "mag", Trigger: "trigger" }, groups: { Barrel: "upper", Rail: "upper", Block: "upper", Upper: "upper", Sights: "upper", Panel: "lower", Nose: "lower", Frame: "lower", Trigger: "lower", Rear: "lower", GlowCyan: "lower", Hinge: "attach", Stock: "attach", Grip: "attach", Mag: "attach" }, hide: [] },
         nob: { label: "NIGHT OPS BLASTER RIFLE \u2014 JR-03 bullpup blaster", base: "rifle", bd: 1, leg: 1, lfx: 1, env: 0.6, cls: "ar", gcol: 3188991, fcol: 4765951, gcol2: 4259696, gcol3: 16756768, shell: 2067711, shellA: 0.26, anchor: [-577, -172], lt: [-255, -94], muzzle: [1, 0], sight: [-565, 74], auto: 0.09, flash: 0.9, mag: 30, rate: 0.09, mech: "none", parts: { Trigger: "trigger", Magazine: "mag" }, groups: { Shroud: "upper", Barrel: "upper", Cover: "upper", Gearbox: "upper", Sight: "upper", GlowCyan: "upper", Glow2: "upper", Glow3: "upper", GlassTubes: "upper", OpticGlass: "upper", Frame: "lower", Foregrip: "lower", Grip: "lower", Trigger: "lower", Magazine: "lower", Housing: "attach", Tube: "attach", Stock: "attach" }, hide: [] },
         mmv: { label: "MARKSMAN'S MOST VALUABLE \u2014 crimson DMR", base: "rifle", bd: 1, leg: 1, lfx: 1, env: 1.1, cls: "marksman", gcol: 10510591, fcol: 10510591, gcol2: 3205360, anchor: [-828, -82], lt: [-560, -50], muzzle: [0, 0], sight: [-787, 86], auto: 0, flash: 2, mag: 10, rate: 4, mech: "none", parts: { Mag: "mag", Trigger: "trigger" }, carry: { Glow2: "Mag", GlassTubes: "Mag" }, groups: { Suppressor: "upper", Barrel: "upper", Shroud: "upper", Rail: "upper", Scope: "upper", OpticGlass: "upper", Chassis: "lower", Receiver: "lower", Action: "lower", Lines: "lower", Guard: "lower", Trigger: "lower", GlowCyan: "lower", GlowAlt: "lower", Glow2: "lower", GlassTubes: "lower", Stock: "attach", Grip: "attach", Mag: "attach" }, hide: [] },
