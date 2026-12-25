@@ -46011,12 +46011,12 @@ void main(){ vec4 t = vI == 1 ? texture(uF, vU) : texture(uS, vU); if (t.a < .45
     const n = sk.ticks, tr = sk.trim, gl = sk.glow;
     x.save();
     x.lineCap = "round";
-    const at = (a, r) => [cx + r * Math.cos(a), cy + r * Math.sin(a)];
+    const at2 = (a, r) => [cx + r * Math.cos(a), cy + r * Math.sin(a)];
     if (sk.orn === "turret" || sk.orn === "hud") {
       x.strokeStyle = rgba(tr, 0.7);
       x.lineWidth = 2;
       for (let i = 0; i < n; i++) {
-        const a = i / n * Math.PI * 2, [x0, y0] = at(a, R4 + w * 0.15), [x1, y1] = at(a, R4 + w * (i % 3 ? 0.3 : 0.5));
+        const a = i / n * Math.PI * 2, [x0, y0] = at2(a, R4 + w * 0.15), [x1, y1] = at2(a, R4 + w * (i % 3 ? 0.3 : 0.5));
         x.beginPath();
         x.moveTo(x0, y0);
         x.lineTo(x1, y1);
@@ -46035,7 +46035,7 @@ void main(){ vec4 t = vI == 1 ? texture(uF, vU) : texture(uS, vU); if (t.a < .45
       x.strokeStyle = rgba(tr, 0.75);
       x.lineWidth = 2;
       for (let i = 0; i < n; i++) {
-        const a = i / n * Math.PI * 2, [px2, py2] = at(a, R4 + w * 0.42);
+        const a = i / n * Math.PI * 2, [px2, py2] = at2(a, R4 + w * 0.42);
         x.beginPath();
         if (sk.orn === "scroll") x.arc(px2, py2, w * 0.12, a, a + Math.PI * 1.5);
         else x.arc(px2, py2, w * 0.16, a + Math.PI * 0.2, a + Math.PI * 0.8);
@@ -46052,11 +46052,11 @@ void main(){ vec4 t = vI == 1 ? texture(uF, vU) : texture(uS, vU); if (t.a < .45
       x.fillStyle = sk.orn === "flames" ? rgba(gl, 0.5) : rgba(tr, 0.8);
       for (let i = 0; i < n; i++) {
         const a = i / n * Math.PI * 2, hw = Math.PI / n * 0.7, len = w * (sk.orn === "flames" ? 0.35 + 0.2 * Math.sin(i * 2.3 + sk.seed) : sk.orn === "drips" ? 0.5 : 0.25);
-        const tip = sk.orn === "drips" ? at(a, R4 + len) : at(a, R4 - len * 0.55);
+        const tip = sk.orn === "drips" ? at2(a, R4 + len) : at2(a, R4 - len * 0.55);
         x.beginPath();
-        x.moveTo(...at(a - hw, R4 + w * 0.04));
+        x.moveTo(...at2(a - hw, R4 + w * 0.04));
         x.lineTo(...tip);
-        x.lineTo(...at(a + hw, R4 + w * 0.04));
+        x.lineTo(...at2(a + hw, R4 + w * 0.04));
         x.closePath();
         x.fill();
       }
@@ -46067,7 +46067,7 @@ void main(){ vec4 t = vI == 1 ? texture(uF, vU) : texture(uS, vU); if (t.a < .45
       x.lineWidth = 1.6;
       let q = sk.seed;
       for (let i = 0; i < n; i++) {
-        const a = i / n * Math.PI * 2, [px2, py2] = at(a, R4 + w * 0.42), s2 = w * 0.16;
+        const a = i / n * Math.PI * 2, [px2, py2] = at2(a, R4 + w * 0.42), s2 = w * 0.16;
         x.beginPath();
         for (let k = 0; k < 3; k++) {
           q = q * 1103515245 + 12345 >>> 0;
@@ -46084,21 +46084,21 @@ void main(){ vec4 t = vI == 1 ? texture(uF, vU) : texture(uS, vU); if (t.a < .45
       x.shadowBlur = 6;
       x.beginPath();
       for (let i = 0; i <= n * 2; i++) {
-        const a = i / (n * 2) * Math.PI * 2, [px2, py2] = at(a, R4 + w * (i % 2 ? 0.25 : 0.55));
+        const a = i / (n * 2) * Math.PI * 2, [px2, py2] = at2(a, R4 + w * (i % 2 ? 0.25 : 0.55));
         x[i ? "lineTo" : "moveTo"](px2, py2);
       }
       x.stroke();
     } else if (sk.orn === "stars") {
       x.fillStyle = rgba(gl, 0.8);
       for (let i = 0; i < n; i++) {
-        const a = i / n * Math.PI * 2 + sk.seed % 7, [px2, py2] = at(a, R4 + w * (0.3 + 0.35 * ((i * 7 + sk.seed) % 5) / 5));
+        const a = i / n * Math.PI * 2 + sk.seed % 7, [px2, py2] = at2(a, R4 + w * (0.3 + 0.35 * ((i * 7 + sk.seed) % 5) / 5));
         x.beginPath();
         x.arc(px2, py2, 1 + i % 3, 0, 7);
         x.fill();
       }
     } else if (sk.orn === "smoke") {
       for (let i = 0; i < n; i++) {
-        const a = i / n * Math.PI * 2, [px2, py2] = at(a, R4 + w * 0.3);
+        const a = i / n * Math.PI * 2, [px2, py2] = at2(a, R4 + w * 0.3);
         const g = x.createRadialGradient(px2, py2, 0, px2, py2, w * 0.4);
         g.addColorStop(0, rgba(sk.trim, 0.35));
         g.addColorStop(1, rgba(sk.trim, 0));
@@ -47334,6 +47334,7 @@ void main(){ vec4 t = vI == 1 ? texture(uF, vU) : texture(uS, vU); if (t.a < .45
     "src/sights.js"() {
       init_scopes();
       STYLE = {
+        lbs: "irons",
         lkc: "irons",
         lbt: "irons",
         kgp: "irons",
@@ -51095,7 +51096,7 @@ void main(){ vec4 t = vI == 1 ? texture(uF, vU) : texture(uS, vU); if (t.a < .45
     scopeEl.style.cssText = "position:fixed;inset:0;pointer-events:none;display:none;background:radial-gradient(circle at 50% 50%,transparent 0,transparent 31vmin,#000 31.5vmin);";
     scopeEl.innerHTML = '<div style="position:absolute;left:50%;top:19vmin;bottom:19vmin;width:1px;background:#000"></div><div style="position:absolute;top:50%;left:calc(50% - 31vmin);right:calc(50% - 31vmin);height:1px;background:#000"></div><div style="position:absolute;left:calc(50% - 2px);top:calc(50% - 2px);width:4px;height:4px;border-radius:50%;background:#e22"></div>';
     document.body.appendChild(scopeEl);
-    const NOTUN = /* @__PURE__ */ new Set(["lkc", "lbt", "krk", "knm", "kgp", "jsm", "jkg", "imc", "hgg", "gti", "gdn", "fou", "ftl", "ezm", "dkh", "ddo", "dgm", "nob", "fcb", "cnb", "brb", "bdl", "bls", "bkc", "bab", "bel", "bcb", "azz", "asm", "art", "ana", "abd", "asr", "wdm", "wke", "vsp", "thc", "tmk", "shi", "rbz", "rwb", "pnk", "ops", "mna", "mse", "mam", "lzb", "kbl", "hyl", "hgl", "hns", "fng", "fal", "dom", "dog", "cyc", "cob", "bdg", "bby", "atm", "anr", "lot", "ltm", "icn", "dyb", "pat", "pain", "vgd", "crs", "bhn", "jir", "bmx", "hol", "spz", "wkb", "bfb", "ddn", "tkd", "tim", "wdc", "mag", "six", "cpk", "cga", "bps", "src", "odr", "cdb", "hmb", "bal", "ped"]);
+    const NOTUN = /* @__PURE__ */ new Set(["lbs", "lkc", "lbt", "krk", "knm", "kgp", "jsm", "jkg", "imc", "hgg", "gti", "gdn", "fou", "ftl", "ezm", "dkh", "ddo", "dgm", "nob", "fcb", "cnb", "brb", "bdl", "bls", "bkc", "bab", "bel", "bcb", "azz", "asm", "art", "ana", "abd", "asr", "wdm", "wke", "vsp", "thc", "tmk", "shi", "rbz", "rwb", "pnk", "ops", "mna", "mse", "mam", "lzb", "kbl", "hyl", "hgl", "hns", "fng", "fal", "dom", "dog", "cyc", "cob", "bdg", "bby", "atm", "anr", "lot", "ltm", "icn", "dyb", "pat", "pain", "vgd", "crs", "bhn", "jir", "bmx", "hol", "spz", "wkb", "bfb", "ddn", "tkd", "tim", "wdc", "mag", "six", "cpk", "cga", "bps", "src", "odr", "cdb", "hmb", "bal", "ped"]);
     const SIGHTS = createSights(three_module_exports), OPT = {};
     const TUN = { uTunR: { value: 0 }, uTunC: { value: new Vector2() } }, TUN_R = 0.11;
     let TUNG = null;
@@ -51899,11 +51900,11 @@ void main(){ vec4 t = vI == 1 ? texture(uF, vU) : texture(uS, vU); if (t.a < .45
       return riflePose(g, P, sp, R0, x, handOf(g, sp, empty), empty ? sp.D[1] : sp.D[0], hit);
     }
     const MYTHR = { smx: [["RecoilSlide", "rack"]], aru: [["RecoilSlide", "rack"]], grd: [["RecoilSlide", "rack"]], b11: [["RecoilSlide", "rack"]], dnd: [["RecoilSlide", "rack"]], lmu: [["RecoilSlide", "rack"]], dio: [["RecoilSlide", "rack"]], ol2: [["RecoilSlide", "rack"]], dgs: [["RecoilSlide", "rack"]], sgn: [["SpinCore", "flick"], ["RecoilBolt", "rack"]], spd: [["RecoilBolt", "rack"]], sdr: [["SpinCore", "flick"], ["RecoilBolt", "rack"]], smw: [["RecoilBolt", "rack"]], sep: [["SpinCore", "flick"], ["RecoilBolt", "rack"]], smr: [["SpinCore", "flick"], ["RecoilBolt", "rack"]], rhg: [["RecoilBolt", "rack"]], rmp: [["RecoilBolt", "rack"]], pbl: [["SpinCore", "flick"], ["RecoilBolt", "rack"]], plt: [["SpinHelm", "flick"], ["RecoilBolt", "rack"]], msd: [["SpinCore", "flick"], ["RecoilBolt", "rack"]], mgd: [["SpinCore", "flick"]], mdw: [["RecoilBolt", "rack"]], mgc: [["SpinCore", "flick"]], lsw: [["SpinCore", "flick"], ["RecoilBolt", "rack"]], lnh: [["RecoilBolt", "rack"]], ltl: [["SpinCore", "flick"]], kgk: [["RecoilBolt", "rack"]], jjr: [["SpinCore", "flick"], ["RecoilBolt", "rack"]], hlj: [["SpinCore", "flick"], ["RecoilBolt", "rack"]], gsx: [["SpinCore", "flick"], ["RecoilBolt", "rack"]], gry: [["SpinCore", "flick"], ["RecoilBolt", "rack"]], fac: [["SpinCore", "flick"], ["RecoilBolt", "rack"]], fwk: [["SpinCore", "flick"], ["RecoilBolt", "rack"]], fex: [["SpinCore", "flick"], ["RecoilBolt", "rack"]], elk: [["SpinCore", "flick"], ["RecoilBolt", "rack"]], eac: [["SpinCore", "flick"], ["RecoilBolt", "rack"]], xrr: [["SpinCore", "flick"], ["RecoilBolt", "rack"]], djd: [["SpinCore", "flick"], ["RecoilSlide", "rack"]], dch: [["RecoilBolt", "rack"]], ddg: [["SpinCore", "flick"], ["RecoilBolt", "rack"]], dmf: [["SpinCore", "flick"], ["RecoilBolt", "rack"]], cpk: [["SpinCore", "flick"], ["RecoilSlide", "rack"]], bdx: [["SpinCore", "flick"], ["RecoilBolt", "rack"]], bct: [["RecoilSlide", "rack"]], asg: [["RecoilSlide", "rack"]], aac: [["SpinRing", "flick"], ["RecoilSlide", "rack"]], fbe: [["SpinCore", "flick"], ["RecoilBolt", "rack"]], rgl: [["RecoilBolt", "rack"]], old: [["RecoilBolt", "rack"], ["SpinCoils", "flick"]], twl: [["SpinRing", "flick"]], pbx: [["SpinCore", "flick"], ["RecoilBolt", "rack"]], ppc: [["RecoilBolt", "rack"]], lsk: [["RecoilBolt", "rack"]], obr: [["SpinCyl", "flick"], ["RecoilHammer", "rack"]], tmu: [["SpinLight", "flick"], ["RecoilSlide", "rack"]], mbz: [["SpinDrum", "flick"], ["RecoilBolt", "rack"]], vld: [["SpinDrum", "flick"], ["RecoilBolt", "rack"]], nhk: [["SpinCyl", "flick"], ["RecoilHammer", "rack"]], slj: [["SpinCoil", "flick"], ["RecoilBolt", "bolt"]], kgc: [["SpinRod", "flick"], ["RecoilSlide", "rack"]], hhr: [["SpinCoil", "flick"], ["RecoilBolt", "rack"]], ems: [["SpinEmitter", "flick"], ["PulseCore", "rack"]], dlt: [["SpinSup", "flick"], ["RecoilBolt", "rack"]], ckm: [["SpinDrum", "flick"], ["RecoilJaw", "rack"]], mlw: [["SpinCage", "flick"], ["RecoilHandle", "rack"]], gbl: [["RecoilSlide", "rack"], ["RecoilHammer", "rack"]], cqc: [["SpinCylinder", "flick"], ["RecoilPump", "rack"]], bjx: [["SpinCrystal", "flick"], ["RecoilHandle", "rack"]], bnm: [["SpinOrb", "flick"], ["PulseCoil", "rack"]], bzg: [["SpinBarrels", "flick"], ["SpinCore", "flick"]], srk: [["SpinDrum", "flick"]], abc: [["SpinCollar", "twist"], ["RecoilBolt", "rack"]], bok: [["RecoilSleeve", "charge"], ["SpinRingRev", "flick"]] };
-    const _s = (a, b, x) => {
+    const _s2 = (a, b, x) => {
       const t = Math.min(1, Math.max(0, (x - a) / (b - a)));
       return t * t * (3 - 2 * t);
     };
-    const boltProf = window.__boltProf = (p) => ({ lift: _s(0.14, 0.28, p) - _s(0.7, 0.82, p), back: _s(0.28, 0.46, p) - _s(0.54, 0.7, p) });
+    const boltProf = window.__boltProf = (p) => ({ lift: _s2(0.14, 0.28, p) - _s2(0.7, 0.82, p), back: _s2(0.28, 0.46, p) - _s2(0.54, 0.7, p) });
     function mythRel(g, R0, sp, x, Dn, hit) {
       const steps = MYTHR[g], a0 = sp.seat + 0.06, a1 = Dn - 0.12, n = steps.length, seg = (a1 - a0) / n, lt0 = R0.lt;
       const root = vb[g + "_root"], nodeW = (nm) => {
@@ -52609,7 +52610,7 @@ void main(){ vec4 t = vI == 1 ? texture(uF, vU) : texture(uS, vU); if (t.a < .45
       FPG.vpr = fx("rifle", { adsZ: 0.3, mass: 0.9, zoom: 1.6, avf: 32, rec: [0.016, 0.02, 0.02, 0.01, 4e-3, 210, 20, 0.012] });
       FPG.amr = fx("rifle", { adsZ: 0.34, mass: 1.8, bob: 0.9, scope: true, fov: 18, vfov: 40, zoom: 5.5, avf: 30, rec: [0.09, 0.16, 0.05, 0.03, 0.016, 100, 10, 0.045], draw: "heavy", handle: null });
       S3B = { cba: "pistol", ae9: "pistol", utr: "revolver", hxr: "revolver", cmp: "shotgun", bps: "shotgun", c6: "rifle", cga: "rifle", cgs: "rifle", odr: "rifle", src: "rifle", omn: "rifle", cgu: "rifle", cdb: "rifle", fam: "charge", lch: "rifle", harrow: "rifle", b11: "rifle", ol2: "rifle", grd: "rifle", clm: "rifle", lmu: "rifle", hts: "shotgun", ran: "rifle", hpp: "shotgun", tkd: "pistol", six: "shotgun", aru: "rifle", c45: "rifle", dby: "rifle", dnd: "rifle", ddn: "pistol", bfb: "shotgun", dgs: "rifle", dio: "rifle", fen: "rifle", gig: "rifle", hak: "rifle", irb: "rifle", ked: "shotgun", mag: "rifle", nby: "rifle", ots: "rifle", ped: "pistol", ryu: "rifle", smx: "rifle", bal: "pistol", hmb: "pistol", tim: "rifle", trw: "rifle", ttt: "rifle", wmc: "rifle", wkb: "pistol", wkl: "rifle", wdc: "rifle", ykz: "rifle", dsh: "rifle", anr: "rifle", atm: "rifle", bby: "rifle", bdg: "rifle", cob: "shotgun", cyc: "pistol", dog: "rifle", dom: "rifle", fal: "rifle", fng: "rifle", hgl: "pistol", hns: "shotgun", hyl: "rifle", jir: "pistol", kbl: "rifle", lot: "rifle", ltm: "rifle", lzb: "rifle", mam: "rifle", mna: "pistol", mse: "rifle", ops: "rifle", pat: "rifle", pnk: "rifle", rbz: "shotgun", rwb: "shotgun", shi: "rifle", spz: "pistol", thc: "rifle", tmk: "rifle", vgd: "pistol", vsp: "rifle", wdm: "rifle", wke: "rifle" };
-      LEG = { sgn: ["pistol", "hcannon", 0], spd: ["rifle", "smg", 0], sdr: ["pistol", "hcannon", 0], smw: ["pistol", "sidearm", 0], sep: ["rifle", "launcher", 0], smr: ["pistol", "hcannon", 0], rhg: ["rifle", "ar", 0], rmp: ["rifle", "sniper", 1], pbl: ["rifle", "launcher", 0], plt: ["rifle", "smg", 0], msd: ["rifle", "launcher", 0], mgd: ["rifle", "ar", 0], mdw: ["rifle", "ar", 1], mgc: ["shotgun", "pump", 0], lsw: ["rifle", "ar", 1], lnh: ["rifle", "marksman", 0], ltl: ["shotgun", "pump", 0], kgk: ["rifle", "sniper", 0], jjr: ["rifle", "ar", 1], hlj: ["pistol", "hcannon", 0], gsx: ["rifle", "sniper", 0], gry: ["rifle", "smg", 1], fac: ["rifle", "smg", 1], fwk: ["rifle", "pump", 0], fex: ["rifle", "launcher", 0], elk: ["rifle", "smg", 1], eac: ["rifle", "smg", 1], xrr: ["rifle", "launcher", 0], dyb: ["rifle", "ar", 1], djd: ["rifle", "pump", 0], dch: ["rifle", "ar", 1], ddg: ["rifle", "sniper", 0], dmf: ["rifle", "ar", 1], cpk: ["pistol", "hcannon", 0], bdx: ["rifle", "launcher", 0], bct: ["pistol", "hcannon", 0], asg: ["rifle", "ar", 1], aac: ["rifle", "pump", 0], fbe: ["rifle", "launcher", 0], rgl: ["shotgun", "pump", 0], old: ["rifle", "marksman", 0], twl: ["rifle", "pump", 0], pbx: ["rifle", "ar", 1], ppc: ["rifle", "launcher", 0], lsk: ["pistol", "hcannon", 0], fsk: ["rifle", "launcher", 0], obr: ["pistol", "hcannon", 0], tmu: ["pistol", "hcannon", 0], mbz: ["rifle", "pump", 0], vld: ["rifle", "lmg", 0], nhk: ["pistol", "hcannon", 0], slj: ["rifle", "sniper", 0], kgc: ["pistol", "hcannon", 0], hhr: ["rifle", "marksman", 0], ems: ["rifle", "marksman", 0], dlt: ["rifle", "ar", 0], bhn: ["rifle", "ar", 0], cif: ["pistol", "hcannon", 0], csw: ["pistol", "hcannon", 0], ckm: ["rifle", "lmg", 0], mlw: ["rifle", "smg", 0], gbl: ["pistol", "hcannon", 0], cqc: ["pistol", "hcannon", 0], bjx: ["rifle", "ar", 0], bnm: ["rifle", "launcher", 0], bmx: ["pistol", "hcannon", 0], bzg: ["rifle", "lmg", 0], srk: ["rifle", "marksman", 0], bok: ["rifle", "pulse", 0], abc: ["rifle", "sniper", 0], wnf: ["rifle", "smg", 0], vk3: ["pistol", "hcannon", 0], upc: ["rifle", "ar", 0], ttr: ["rifle", "launcher", 0], tok: ["rifle", "launcher", 0], tgm: ["rifle", "ar", 0], sam: ["pistol", "hcannon", 0], skm: ["rifle", "launcher", 0], sho: ["rifle", "ar", 0], rfd: ["pistol", "hcannon", 0], rk3: ["rifle", "launcher", 0], rew: ["pistol", "hcannon", 0], rat: ["pistol", "hcannon", 0], rsh: ["shotgun", "pump", 0], pru: ["rifle", "launcher", 0], phm: ["pistol", "hcannon", 0], prd: ["rifle", "marksman", 0], pdw: ["pistol", "hcannon", 0], ptb: ["shotgun", "pump", 0], ptl: ["rifle", "ar", 0], pkp: ["pistol", "hcannon", 0], otb: ["shotgun", "pump", 0], nmg: ["rifle", "smg", 0], nob: ["rifle", "ar", 0], mmv: ["rifle", "marksman", 0], mtd: ["rifle", "smg", 0], mgj: ["shotgun", "pump", 0], mgm: ["rifle", "ar", 0], lkc: ["rifle", "ar", 0], lbt: ["rifle", "ar", 0], kgp: ["pistol", "hcannon", 0], jsm: ["rifle", "smg", 0], jkg: ["rifle", "ar", 0], imc: ["rifle", "smg", 0], hgg: ["rifle", "marksman", 0], gti: ["pistol", "hcannon", 0], gdn: ["pistol", "hcannon", 0], fou: ["rifle", "ar", 0], ftl: ["rifle", "smg", 0], fcb: ["shotgun", "pump", 0], dkh: ["rifle", "sniper", 1], ddo: ["rifle", "ar", 0], dgm: ["pistol", "hcannon", 0], cnb: ["shotgun", "pump", 0], brb: ["shotgun", "pump", 0], bdl: ["rifle", "launcher", 0], bkc: ["shotgun", "pump", 0], bab: ["rifle", "launcher", 0], bcb: ["rifle", "launcher", 0], ana: ["shotgun", "pump", 0], asr: ["rifle", "sniper", 1], art: ["pistol", "hcannon", 0], vov: ["pistol", "hcannon", 0], sgf: ["pistol", "launcher", 0], snp: ["rifle", "sniper", 1], sht: ["shotgun", "pump", 0], stn: ["pistol", "hcannon", 0], r3v: ["pistol", "hcannon", 0], pcm: ["rifle", "ar", 0], pkh: ["pistol", "carbine", 0], hol: ["pistol", "hcannon", 0], icn: ["pistol", "hcannon", 0], irbk: ["rifle", "ar", 0], knm: ["rifle", "launcher", 0], krk: ["rifle", "launcher", 0], lbs: ["rifle", "ar", 0], lhu: ["pistol", "carbine", 0], lcf: ["rifle", "ar", 0], mxs: ["rifle", "launcher", 0], ofb: ["shotgun", "pump", 0], abd: ["rifle", "sniper", 1], asm: ["rifle", "sniper", 1], azz: ["rifle", "launcher", 0], bel: ["shotgun", "pump", 0], bls: ["rifle", "carbine", 0], cel: ["rifle", "ar", 0], crs: ["rifle", "ar", 0], ezm: ["rifle", "smg", 0], hpt: ["rifle", "fusion", 0], pain: ["rifle", "ar", 0] };
+      LEG = { sgn: ["pistol", "hcannon", 0], spd: ["rifle", "smg", 0], sdr: ["pistol", "hcannon", 0], smw: ["pistol", "sidearm", 0], sep: ["rifle", "launcher", 0], smr: ["pistol", "hcannon", 0], rhg: ["rifle", "ar", 0], rmp: ["rifle", "sniper", 1], pbl: ["rifle", "launcher", 0], plt: ["rifle", "smg", 0], msd: ["rifle", "launcher", 0], mgd: ["rifle", "ar", 0], mdw: ["rifle", "ar", 1], mgc: ["shotgun", "pump", 0], lsw: ["rifle", "ar", 1], lnh: ["rifle", "marksman", 0], ltl: ["shotgun", "pump", 0], kgk: ["rifle", "sniper", 0], jjr: ["rifle", "ar", 1], hlj: ["pistol", "hcannon", 0], gsx: ["rifle", "sniper", 0], gry: ["rifle", "smg", 1], fac: ["rifle", "smg", 1], fwk: ["rifle", "pump", 0], fex: ["rifle", "launcher", 0], elk: ["rifle", "smg", 1], eac: ["rifle", "smg", 1], xrr: ["rifle", "launcher", 0], dyb: ["rifle", "ar", 1], djd: ["rifle", "pump", 0], dch: ["rifle", "ar", 1], ddg: ["rifle", "sniper", 0], dmf: ["rifle", "ar", 1], cpk: ["pistol", "hcannon", 0], bdx: ["rifle", "launcher", 0], bct: ["pistol", "hcannon", 0], asg: ["rifle", "ar", 1], aac: ["rifle", "pump", 0], fbe: ["rifle", "launcher", 0], rgl: ["shotgun", "pump", 0], old: ["rifle", "marksman", 0], twl: ["rifle", "pump", 0], pbx: ["rifle", "ar", 1], ppc: ["rifle", "launcher", 0], lsk: ["pistol", "hcannon", 0], fsk: ["rifle", "launcher", 0], obr: ["pistol", "hcannon", 0], tmu: ["pistol", "hcannon", 0], mbz: ["rifle", "pump", 0], vld: ["rifle", "lmg", 0], nhk: ["pistol", "hcannon", 0], slj: ["rifle", "sniper", 0], kgc: ["pistol", "hcannon", 0], hhr: ["rifle", "marksman", 0], ems: ["rifle", "marksman", 0], dlt: ["rifle", "ar", 0], bhn: ["rifle", "ar", 0], cif: ["pistol", "hcannon", 0], csw: ["pistol", "hcannon", 0], ckm: ["rifle", "lmg", 0], mlw: ["rifle", "smg", 0], gbl: ["pistol", "hcannon", 0], cqc: ["pistol", "hcannon", 0], bjx: ["rifle", "ar", 0], bnm: ["rifle", "launcher", 0], bmx: ["pistol", "hcannon", 0], bzg: ["rifle", "lmg", 0], srk: ["rifle", "marksman", 0], bok: ["rifle", "pulse", 0], abc: ["rifle", "sniper", 0], wnf: ["rifle", "smg", 0], vk3: ["pistol", "hcannon", 0], upc: ["rifle", "ar", 0], ttr: ["rifle", "launcher", 0], tok: ["rifle", "launcher", 0], tgm: ["rifle", "ar", 0], sam: ["pistol", "hcannon", 0], skm: ["rifle", "launcher", 0], sho: ["rifle", "ar", 0], rfd: ["pistol", "hcannon", 0], rk3: ["rifle", "launcher", 0], rew: ["pistol", "hcannon", 0], rat: ["pistol", "hcannon", 0], rsh: ["shotgun", "pump", 0], pru: ["rifle", "launcher", 0], phm: ["pistol", "hcannon", 0], prd: ["rifle", "marksman", 0], pdw: ["pistol", "hcannon", 0], ptb: ["shotgun", "pump", 0], ptl: ["rifle", "ar", 0], pkp: ["pistol", "hcannon", 0], otb: ["shotgun", "pump", 0], nmg: ["rifle", "smg", 0], nob: ["rifle", "ar", 0], mmv: ["rifle", "marksman", 0], mtd: ["rifle", "smg", 0], mgj: ["shotgun", "pump", 0], mgm: ["rifle", "ar", 0], lkc: ["rifle", "ar", 0], lbt: ["rifle", "ar", 0], kgp: ["pistol", "hcannon", 0], jsm: ["rifle", "smg", 0], jkg: ["rifle", "ar", 0], imc: ["rifle", "smg", 0], hgg: ["rifle", "marksman", 0], gti: ["pistol", "hcannon", 0], gdn: ["pistol", "hcannon", 0], fou: ["rifle", "ar", 0], ftl: ["rifle", "smg", 0], fcb: ["shotgun", "pump", 0], dkh: ["rifle", "sniper", 1], ddo: ["rifle", "ar", 0], dgm: ["pistol", "hcannon", 0], cnb: ["shotgun", "pump", 0], brb: ["shotgun", "pump", 0], bdl: ["rifle", "launcher", 0], bkc: ["shotgun", "pump", 0], bab: ["rifle", "launcher", 0], bcb: ["rifle", "launcher", 0], ana: ["shotgun", "pump", 0], asr: ["rifle", "sniper", 1], art: ["pistol", "hcannon", 0], vov: ["pistol", "hcannon", 0], sgf: ["pistol", "launcher", 0], snp: ["rifle", "sniper", 1], sht: ["shotgun", "pump", 0], stn: ["pistol", "hcannon", 0], r3v: ["pistol", "hcannon", 0], pcm: ["rifle", "ar", 0], pkh: ["pistol", "carbine", 0], hol: ["pistol", "hcannon", 0], icn: ["pistol", "hcannon", 0], irbk: ["rifle", "ar", 0], knm: ["rifle", "launcher", 0], krk: ["rifle", "launcher", 0], lbs: ["rifle", "lmg", 0], lhu: ["pistol", "carbine", 0], lcf: ["rifle", "ar", 0], mxs: ["rifle", "launcher", 0], ofb: ["shotgun", "pump", 0], abd: ["rifle", "sniper", 1], asm: ["rifle", "sniper", 1], azz: ["rifle", "launcher", 0], bel: ["shotgun", "pump", 0], bls: ["rifle", "carbine", 0], cel: ["rifle", "ar", 0], crs: ["rifle", "ar", 0], ezm: ["rifle", "smg", 0], hpt: ["rifle", "fusion", 0], pain: ["rifle", "ar", 0] };
       for (const g in LEG) S3B[g] = LEG[g][0];
       for (const g in S3B) FPG[g] = fx(S3B[g], S3B[g] === "revolver" ? { draw: "flip" } : { handle: null });
       for (const g of ["c6", "odr", "src", "omn", "cgu", "cdb", "lch", "harrow"]) FPG[g].draw = "heavy";
@@ -52783,6 +52784,7 @@ void main(){ vec4 t = vI == 1 ? texture(uF, vU) : texture(uS, vU); if (t.a < .45
       if (FPG.imc) Object.assign(FPG.imc, { near: 0.03 });
       if (FPG.jkg) Object.assign(FPG.jkg, { near: 0.03 });
       if (FPG.jsm) Object.assign(FPG.jsm, { near: 0.03 });
+      if (FPG.lbs) Object.assign(FPG.lbs, { near: 0.03 });
       if (FPG.lkc) Object.assign(FPG.lkc, { near: 0.03 });
       if (FPG.lbt) Object.assign(FPG.lbt, { near: 0.03 });
       if (FPG.krk) Object.assign(FPG.krk, { near: 0.03 });
@@ -53345,8 +53347,8 @@ void main(){ vec4 t = vI == 1 ? texture(uF, vU) : texture(uS, vU); if (t.a < .45
     s.connect(v).connect(VERB);
     return s;
   }
-  function noise(at, { dur = 0.1, f = 2e3, f1 = null, type = "lowpass", q = 0.8, gain = 0.5, a = 1e-3, curve = 3, send = 0.15 } = {}) {
-    const t = AC.currentTime + at, s = AC.createBufferSource();
+  function noise(at2, { dur = 0.1, f = 2e3, f1 = null, type = "lowpass", q = 0.8, gain = 0.5, a = 1e-3, curve = 3, send = 0.15 } = {}) {
+    const t = AC.currentTime + at2, s = AC.createBufferSource();
     s.buffer = noiseBuf();
     s.playbackRate.value = rnd(0.1);
     const fl = AC.createBiquadFilter();
@@ -53360,8 +53362,8 @@ void main(){ vec4 t = vI == 1 ? texture(uF, vU) : texture(uS, vU); if (t.a < .45
     s.start(t, Math.random());
     s.stop(t + dur + a + 0.05);
   }
-  function tone(at, { f0 = 200, f1 = 60, dur = 0.15, gain = 0.4, type = "sine", a = 2e-3, curve = 2.5, send = 0.1 } = {}) {
-    const t = AC.currentTime + at, o = AC.createOscillator();
+  function tone(at2, { f0 = 200, f1 = 60, dur = 0.15, gain = 0.4, type = "sine", a = 2e-3, curve = 2.5, send = 0.1 } = {}) {
+    const t = AC.currentTime + at2, o = AC.createOscillator();
     o.type = type;
     const r = rnd();
     o.frequency.setValueAtTime(f0 * r, t);
@@ -53372,8 +53374,8 @@ void main(){ vec4 t = vI == 1 ? texture(uF, vU) : texture(uS, vU); if (t.a < .45
     o.start(t);
     o.stop(t + dur + a + 0.05);
   }
-  function fm(at, { c0 = 800, c1 = 200, ratio = 1.41, i0 = 600, i1 = 0, dur = 0.25, gain = 0.3, type = "sine", send = 0.25 } = {}) {
-    const t = AC.currentTime + at, car = AC.createOscillator(), mod = AC.createOscillator(), mg = AC.createGain();
+  function fm(at2, { c0 = 800, c1 = 200, ratio = 1.41, i0 = 600, i1 = 0, dur = 0.25, gain = 0.3, type = "sine", send = 0.25 } = {}) {
+    const t = AC.currentTime + at2, car = AC.createOscillator(), mod = AC.createOscillator(), mg = AC.createGain();
     car.type = type;
     const r = rnd();
     car.frequency.setValueAtTime(c0 * r, t);
@@ -53391,9 +53393,9 @@ void main(){ vec4 t = vI == 1 ? texture(uF, vU) : texture(uS, vU); if (t.a < .45
     car.stop(t + dur + 0.05);
     mod.stop(t + dur + 0.05);
   }
-  function metal(at, freqs, { dur = 0.08, gain = 0.25, send = 0.12 } = {}) {
-    for (const f of freqs) tone(at, { f0: f, f1: f * 0.985, dur: dur * rnd(0.2), gain: gain / Math.sqrt(freqs.length), type: "triangle", a: 5e-4, curve: 4, send });
-    noise(at, { dur: 0.012, f: 6e3, type: "highpass", gain: gain * 0.6, send });
+  function metal(at2, freqs, { dur = 0.08, gain = 0.25, send = 0.12 } = {}) {
+    for (const f of freqs) tone(at2, { f0: f, f1: f * 0.985, dur: dur * rnd(0.2), gain: gain / Math.sqrt(freqs.length), type: "triangle", a: 5e-4, curve: 4, send });
+    noise(at2, { dur: 0.012, f: 6e3, type: "highpass", gain: gain * 0.6, send });
   }
   function loadSamples() {
     const keys = [.../* @__PURE__ */ new Set([...Object.values(POOL).flat(), ...Object.values(FOLEY).flat().flatMap((v) => Object.values(v)).flat().map((k) => "rl_" + k)])];
@@ -53412,10 +53414,10 @@ void main(){ vec4 t = vI == 1 ? texture(uF, vU) : texture(uS, vU); if (t.a < .45
     }
     return s;
   }
-  function play(key, { rate = 1, gain = 1, send = 0.35, at = 0, lp = 0, bus = 0 } = {}) {
+  function play(key, { rate = 1, gain = 1, send = 0.35, at: at2 = 0, lp = 0, bus = 0 } = {}) {
     const buf = SAMP[key];
     if (!buf) return false;
-    const t = AC.currentTime + at, s = AC.createBufferSource();
+    const t = AC.currentTime + at2, s = AC.createBufferSource();
     s.buffer = buf;
     s.playbackRate.value = rate;
     const g = AC.createGain();
@@ -53432,8 +53434,8 @@ void main(){ vec4 t = vI == 1 ? texture(uF, vU) : texture(uS, vU); if (t.a < .45
     s.start(t);
     return true;
   }
-  function subKick(at, f0, f1, dur, gain) {
-    const t = AC.currentTime + at, o = AC.createOscillator();
+  function subKick(at2, f0, f1, dur, gain) {
+    const t = AC.currentTime + at2, o = AC.createOscillator();
     o.type = "sine";
     o.frequency.setValueAtTime(f0, t);
     o.frequency.exponentialRampToValueAtTime(f1, t + dur * 0.7);
@@ -53488,7 +53490,7 @@ void main(){ vec4 t = vI == 1 ? texture(uF, vU) : texture(uS, vU); if (t.a < .45
     for (const k of WORLD) ld("x_" + k, "sfx/cat/" + k + ".wav");
     for (const k of MOVE) ld("m_" + k, "sfx/move/" + k + ".wav");
   }
-  function lay(key, rate, gain, at, lp, send) {
+  function lay(key, rate, gain, at2, lp, send) {
     const buf = MYB[key];
     if (!buf) return false;
     const s = AC.createBufferSource();
@@ -53505,7 +53507,7 @@ void main(){ vec4 t = vI == 1 ? texture(uF, vU) : texture(uS, vU); if (t.a < .45
       n = f;
     }
     n.connect(gn).connect(gdest(send));
-    s.start(AC.currentTime + at);
+    s.start(AC.currentTime + at2);
     return true;
   }
   function catShot(g, cls, sci) {
@@ -53572,11 +53574,11 @@ void main(){ vec4 t = vI == 1 ? texture(uF, vU) : texture(uS, vU); if (t.a < .45
     const L = MYS[g] && MYS[g][act];
     if (!L) return false;
     let ok = false;
-    for (const [k, rate, gain, at, lp] of L) {
+    for (const [k, rate, gain, at2, lp] of L) {
       const buf = MYB[g + "_" + k];
       if (!buf) continue;
       ok = true;
-      const t = AC.currentTime + at, s = AC.createBufferSource();
+      const t = AC.currentTime + at2, s = AC.createBufferSource();
       s.buffer = buf;
       s.playbackRate.value = rate * rnd(0.03);
       const gn = AC.createGain();
@@ -53689,10 +53691,10 @@ void main(){ vec4 t = vI == 1 ? texture(uF, vU) : texture(uS, vU); if (t.a < .45
       GUN = null;
       rnd = (a = 0.04) => 1 + (Math.random() * 2 - 1) * a;
       NB = null;
-      crack = (at, f = 5e3, gain = 0.6) => noise(at, { dur: 8e-3, f, type: "highpass", gain, a: 3e-4, curve: 1.5, send: 0.05 });
-      tail = (at, { dur = 1, f = 900, gain = 0.25 } = {}) => noise(at, { dur, f, f1: f * 0.4, type: "lowpass", gain, a: 0.01, curve: 2.2, send: 0.9 });
-      crackle = (at, n, span, gain = 0.15) => {
-        for (let i = 0; i < n; i++) noise(at + Math.random() * span, { dur: 4e-3, f: 3e3 + Math.random() * 6e3, type: "bandpass", q: 4, gain, send: 0.2 });
+      crack = (at2, f = 5e3, gain = 0.6) => noise(at2, { dur: 8e-3, f, type: "highpass", gain, a: 3e-4, curve: 1.5, send: 0.05 });
+      tail = (at2, { dur = 1, f = 900, gain = 0.25 } = {}) => noise(at2, { dur, f, f1: f * 0.4, type: "lowpass", gain, a: 0.01, curve: 2.2, send: 0.9 });
+      crackle = (at2, n, span, gain = 0.15) => {
+        for (let i = 0; i < n; i++) noise(at2 + Math.random() * span, { dur: 4e-3, f: 3e3 + Math.random() * 6e3, type: "bandpass", q: 4, gain, send: 0.2 });
       };
       R = {
         // --- first series (remade with full layering)
@@ -55122,7 +55124,7 @@ void main(){ vec4 t = vI == 1 ? texture(uF, vU) : texture(uS, vU); if (t.a < .45
       addP({ o: m, t: 0, life, kind: "spark", v, w: Math.max(15e-4, w), grav });
     }
     function shell(scene, pos, right, up, back, kind = "rifle", o = {}) {
-      const geo = CASE[kind] || CASE.rifle, mats = kind === "shell" ? [hull] : [brass.clone()];
+      const geo = CASE[kind] || CASE.rifle, mats = kind === "link" ? [linkM.clone()] : kind === "shell" ? [hull] : [brass.clone()];
       const m = new Mesh(geo, mats[0]);
       m.castShadow = false;
       m.position.copy(pos);
@@ -55133,7 +55135,7 @@ void main(){ vec4 t = vI == 1 ? texture(uF, vU) : texture(uS, vU); if (t.a < .45
         m.add(base);
       }
       const v = right.clone().multiplyScalar(rr(1.6, 2.6) * (o.pow || 1)).addScaledVector(up, rr(1.2, 2.2)).addScaledVector(back, rr(0.2, 0.7));
-      addP({ o: m, t: 0, life: o.life || 5, kind: "shell", v, w: new Vector3(rr(-30, 30), rr(-8, 8), rr(-30, 30)), hot: kind !== "shell", ground: o.ground ?? 0.012, onBounce: o.onBounce, b: 0 });
+      addP({ o: m, t: 0, life: o.life || 5, kind: "shell", v, w: new Vector3(rr(-30, 30), rr(-8, 8), rr(-30, 30)), hot: kind !== "shell" && kind !== "link", ground: o.ground ?? 0.012, onBounce: o.onBounce, b: 0 });
     }
     function impact(scene, p, n, surface = "concrete", o = {}) {
       const S = SURF[surface] || SURF.concrete, k = o.k || 1;
@@ -55269,7 +55271,7 @@ void main(){ vec4 t = vI == 1 ? texture(uF, vU) : texture(uS, vU); if (t.a < .45
     }
     return { muzzle, smoke, wisp, spark: spk, shell, impact, decal, tick, P, DEC };
   }
-  var R2, rr, STAR, PETAL, SMOKE, DECAL, SURF, POINTS, GLOW, FLARE, ARC, needleGeo, CASE, brass, hull;
+  var R2, rr, STAR, PETAL, SMOKE, DECAL, SURF, POINTS, GLOW, FLARE, ARC, needleGeo, CASE, brass, linkM, hull;
   var init_gunfx = __esm({
     "src/gunfx.js"() {
       init_three_module();
@@ -55432,12 +55434,26 @@ void main(){ vec4 t = vI == 1 ? texture(uF, vU) : texture(uS, vU); if (t.a < .45
         return G.rotateX(Math.PI / 2);
       })();
       CASE = {
+        link: (() => {
+          const s = new Shape();
+          s.moveTo(-0.011, -5e-3);
+          s.lineTo(0.011, -5e-3);
+          s.lineTo(0.011, 2e-3);
+          s.lineTo(7e-3, 6e-3);
+          s.lineTo(-7e-3, 6e-3);
+          s.lineTo(-0.011, 2e-3);
+          const h = new Path();
+          h.absarc(0, 0, 35e-4, 0, 6.283, true);
+          s.holes.push(h);
+          return new ExtrudeGeometry(s, { depth: 0.012, bevelEnabled: false });
+        })(),
         rifle: lathe([[0, 0], [62e-4, 0], [62e-4, 15e-4], [55e-4, 2e-3], [57e-4, 0.034], [42e-4, 0.039], [32e-4, 0.041], [32e-4, 0.047], [0, 0.047]], 1),
         pistol: lathe([[0, 0], [49e-4, 0], [49e-4, 12e-4], [45e-4, 16e-4], [48e-4, 0.019], [46e-4, 0.0195], [0, 0.0195]], 1),
         big: lathe([[0, 0], [75e-4, 0], [75e-4, 2e-3], [68e-4, 26e-4], [7e-3, 0.05], [52e-4, 0.058], [42e-4, 0.06], [42e-4, 0.068], [0, 0.068]], 1),
         shell: lathe([[0, 0], [0.0112, 0], [0.0112, 16e-4], [0.0104, 22e-4], [0.0104, 0.066], [96e-4, 0.07], [0, 0.07]], 1)
       };
       brass = new MeshStandardMaterial({ color: 13213760, metalness: 1, roughness: 0.28, emissive: 0 });
+      linkM = new MeshStandardMaterial({ color: 9080466, metalness: 1, roughness: 0.32 });
       hull = new MeshStandardMaterial({ color: 11019288, metalness: 0.1, roughness: 0.55 });
     }
   });
@@ -56592,14 +56608,14 @@ measured ${marks[0].distanceTo(marks[1]).toFixed(2)} m` : "") + "\n\n" + gunStat
       const q = new URLSearchParams(location.search);
       if (!q.has("debug")) return;
       toggle(true);
-      const v = q.get("view"), g = q.get("gun"), at = (q.get("at") || "").split("_").map(Number);
+      const v = q.get("view"), g = q.get("gun"), at2 = (q.get("at") || "").split("_").map(Number);
       if (v && Object.hasOwn(VIEW, v)) setView(v);
       for (const k of (q.get("show") || "").split(".")) if (Object.hasOwn(OV, k)) D.ov.add(k);
       if (g && Object.hasOwn(GUNS, g)) setTimeout(() => X.equip(g), 400);
-      if (at.length === 5 && at.every(Number.isFinite)) {
-        go(at[0], at[1], at[2]);
-        S.yaw = at[3];
-        S.pitch = Math.max(-0.6, Math.min(0.6, at[4]));
+      if (at2.length === 5 && at2.every(Number.isFinite)) {
+        go(at2[0], at2[1], at2[2]);
+        S.yaw = at2[3];
+        S.pitch = Math.max(-0.6, Math.min(0.6, at2[4]));
       }
       ui();
     };
@@ -56763,7 +56779,7 @@ measured ${marks[0].distanceTo(marks[1]).toFixed(2)} m` : "") + "\n\n" + gunStat
   }
   function upgradeOptic(THREE, g, root, gcol = 6349055, keep = SLAB_OPT.has(g) ? 0 : 1) {
     const k = OPTK[g];
-    if (!k || k[0] === "i" || ["lkc", "lbt", "krk", "knm", "kgp", "jsm", "jkg", "imc", "hgg", "gti", "gdn", "fou", "ftl", "ezm", "dkh", "ddo", "dgm", "nob", "fcb", "cnb", "brb", "bdl", "bls", "bkc", "bab", "bel", "bcb", "azz", "asm", "art", "ana", "abd", "asr", "wdm", "wke", "vsp", "thc", "tmk", "shi", "rbz", "rwb", "pnk", "ops", "mna", "mse", "mam", "lzb", "kbl", "hyl", "hgl", "hns", "fng", "fal", "dom", "dog", "cyc", "cob", "bdg", "bby", "atm", "anr", "lot", "ltm", "icn", "dyb", "pat", "pain", "vgd", "crs", "bhn", "jir", "bmx", "spz", "wkb", "irb", "ots", "bfb", "nby", "six", "mag", "tkd", "tim", "wdc", "ped", "hmb", "gsx", "wkl", "ykz", "asg", "smx", "aru", "hak", "dio", "ol2", "dgs", "grd", "b11", "dnd", "fen", "lmu", "clm", "omn", "vpr", "cga", "cgs", "bps", "c6", "src", "odr", "cdb", "lch"].includes(g)) return null;
+    if (!k || k[0] === "i" || ["lbs", "lkc", "lbt", "krk", "knm", "kgp", "jsm", "jkg", "imc", "hgg", "gti", "gdn", "fou", "ftl", "ezm", "dkh", "ddo", "dgm", "nob", "fcb", "cnb", "brb", "bdl", "bls", "bkc", "bab", "bel", "bcb", "azz", "asm", "art", "ana", "abd", "asr", "wdm", "wke", "vsp", "thc", "tmk", "shi", "rbz", "rwb", "pnk", "ops", "mna", "mse", "mam", "lzb", "kbl", "hyl", "hgl", "hns", "fng", "fal", "dom", "dog", "cyc", "cob", "bdg", "bby", "atm", "anr", "lot", "ltm", "icn", "dyb", "pat", "pain", "vgd", "crs", "bhn", "jir", "bmx", "spz", "wkb", "irb", "ots", "bfb", "nby", "six", "mag", "tkd", "tim", "wdc", "ped", "hmb", "gsx", "wkl", "ykz", "asg", "smx", "aru", "hak", "dio", "ol2", "dgs", "grd", "b11", "dnd", "fen", "lmu", "clm", "omn", "vpr", "cga", "cgs", "bps", "c6", "src", "odr", "cdb", "lch"].includes(g)) return null;
     root.updateMatrixWorld(true);
     const inv = root.matrixWorld.clone().invert();
     const bbOf = (o) => {
@@ -56936,7 +56952,7 @@ measured ${marks[0].distanceTo(marks[1]).toFixed(2)} m` : "") + "\n\n" + gunStat
   var init_optics3d = __esm({
     "src/optics3d.js"() {
       init_scopes();
-      SLAB_OPT = /* @__PURE__ */ new Set(["bab", "bzg", "dlt", "gsx", "hgg", "lbs", "ltl", "mse", "mxs", "ofb", "snp", "vld"]);
+      SLAB_OPT = /* @__PURE__ */ new Set(["bab", "bzg", "dlt", "gsx", "hgg", "ltl", "mse", "mxs", "ofb", "snp", "vld"]);
       OPTRE = /^(Optic|Scope|Sight)(?!s)/;
       GLASSRE = /Lens|Glass|Frost|Tint|Dot|Holo|Reticle/;
       WEAR2 = null;
@@ -56968,9 +56984,9 @@ measured ${marks[0].distanceTo(marks[1]).toFixed(2)} m` : "") + "\n\n" + gunStat
     D.setUint32(20 + jl, sz, true);
     D.setUint32(24 + jl, 5130562, true);
     A.forEach((a, i) => {
-      const m = H.m[i], n = a.count, at = base + J.bufferViews[i].byteOffset;
+      const m = H.m[i], n = a.count, at2 = base + J.bufferViews[i].byteOffset;
       if (m[0] === 0) {
-        const x = a.componentType === 5123 ? new Uint16Array(out, at, n) : new Uint32Array(out, at, n), w = m[1];
+        const x = a.componentType === 5123 ? new Uint16Array(out, at2, n) : new Uint32Array(out, at2, n), w = m[1];
         let hw = 0;
         for (let k = 0; k < n; k++) {
           let u = B[o + k] | B[o + n + k] << 8;
@@ -56982,7 +56998,7 @@ measured ${marks[0].distanceTo(marks[1]).toFixed(2)} m` : "") + "\n\n" + gunStat
         o += w * n;
         return;
       }
-      const F = new Float32Array(out, at, n * NC[a.type]), c = NC[a.type], nq = m[0] === 2 ? 2 : c;
+      const F = new Float32Array(out, at2, n * NC[a.type]), c = NC[a.type], nq = m[0] === 2 ? 2 : c;
       for (let j = 0; j < nq; j++) {
         let q = 0;
         const lo = m[0] === 1 ? m[1][j] : -1, st = m[0] === 1 ? m[2][j] : 2 / 4095;
@@ -57008,6 +57024,113 @@ measured ${marks[0].distanceTo(marks[1]).toFixed(2)} m` : "") + "\n\n" + gunStat
   }
   var init_mq = __esm({
     "src/mq.js"() {
+    }
+  });
+
+  // src/belt.js
+  function table(d) {
+    const c = new CatmullRomCurve3(d.path.map((p) => new Vector3(...p)), false, "centripetal"), P = c.getPoints(160), T = [0];
+    for (let i = 1; i < P.length; i++) T.push(T[i - 1] + Math.hypot(P[i].x - P[i - 1].x, P[i].y - P[i - 1].y));
+    return { P, T, L: T[T.length - 1] };
+  }
+  function at(t, s, out) {
+    const { P, T } = t;
+    let i = 1;
+    while (i < T.length - 1 && T[i] < s) i++;
+    return out.lerpVectors(P[i - 1], P[i], Math.min(1, Math.max(0, (s - T[i - 1]) / (T[i] - T[i - 1]))));
+  }
+  function beltInit(g, d, root, magSocket) {
+    const o = root.getObjectByName("Belt");
+    if (!o || !o.isMesh || !magSocket) {
+      console.warn("belt: no round mesh", g);
+      return;
+    }
+    const t = table(d), n = Math.ceil(t.L / d.pitch) + 1, im = new InstancedMesh(o.geometry, o.material, n);
+    im.name = "Belt";
+    im.castShadow = true;
+    im.frustumCulled = false;
+    im.position.copy(o.position);
+    im.quaternion.copy(o.quaternion);
+    im.scale.copy(o.scale);
+    o.parent.add(im);
+    o.removeFromParent();
+    im.boundingBox = new Box3().setFromCenterAndSize(new Vector3(...d.magc.map((v) => v / 1e3)), new Vector3(0.01, 0.01, 0.01));
+    im.boundingSphere = new Sphere(new Vector3(), 0.4);
+    root.updateWorldMatrix(true, true);
+    magSocket.updateWorldMatrix(true, false);
+    magSocket.attach(im);
+    DEFS[g] = { d, t, n };
+    ST2[g] = { ammo: null, pull: 9, amp: 0, ph: 0, seen: /* @__PURE__ */ new Map() };
+    lay2(g, im, 1e9, 0, 0, 0);
+  }
+  function lay2(g, im, ammo, off, lead, amp, ph = 0) {
+    const { d, t, n } = DEFS[g], a = new Vector3(), b = new Vector3(), c = new Vector3();
+    for (let k = 0; k < n; k++) {
+      const s = k * d.pitch + off + lead;
+      if (k >= ammo || s > t.L || s < -0.2 * d.pitch) {
+        im.setMatrixAt(k, _m2.compose(_z2, _q.identity(), _z2));
+        continue;
+      }
+      at(t, s, a);
+      at(t, Math.max(0, s - 6), b);
+      at(t, Math.min(t.L, s + 6), c);
+      const w = Math.sin(Math.PI * Math.min(1, s / t.L)) ** 2, wv = amp * w * Math.sin(s * 0.05 - ph), th = Math.atan2(c.y - b.y, c.x - b.x) + wv * 0.03;
+      _p.set((a.z + amp * 0.35 * w * Math.sin(s * 0.031 + ph * 0.7)) / 1e3, (a.y + wv - d.at[1]) / 1e3, -(a.x - d.at[0]) / 1e3);
+      im.setMatrixAt(k, _m2.compose(_p, _q.setFromAxisAngle(XA, th), _s));
+    }
+    im.instanceMatrix.needsUpdate = true;
+  }
+  function beltTick(g, dt, ammo, mag, R4, sp, speed, bones) {
+    const D = DEFS[g];
+    if (!D) return null;
+    const st = ST2[g], d = D.d;
+    if (st.ammo !== null && ammo === st.ammo - 1 && R4 < 0) {
+      st.pull = 0;
+      st.amp = Math.min(4.2, st.amp + 1.7);
+    }
+    st.ammo = ammo;
+    st.pull += dt;
+    st.ph += dt * 46;
+    st.amp = Math.max(Math.min(1.1, speed * 0.16), st.amp * Math.exp(-5.5 * dt));
+    const T = d.pullT || 0.055, u = Math.min(1, st.pull / T);
+    let off = d.pitch * (1 - u * u * (3 - 2 * u));
+    if (st.pull > T) off = -d.pitch * 0.07 * Math.exp(-(st.pull - T) * 45) * Math.sin((st.pull - T) * 70);
+    let lead = 0, show = ammo;
+    if (R4 >= 0 && sp) {
+      const S0 = d.stub, o = sp.open ?? 0.3, gr = sp.grab ?? 0.5, seat = sp.seat ?? 1.5, bl = sp.belt ?? seat + 0.2;
+      lead = S0 * (ease(R4, o, gr - 0.04) - ease(R4, bl, bl + 0.34));
+      if (R4 > (sp.pouch ?? 1)) show = mag;
+      st.amp = Math.max(st.amp, 2.2 * (ease(R4, gr, gr + 0.1) - ease(R4, bl + 0.3, bl + 0.6)));
+    }
+    for (const b of bones) {
+      if (!b) continue;
+      let im = st.seen.get(b);
+      if (!im) {
+        im = b.getObjectByName("Belt");
+        if (!im) continue;
+        if (im.instanceMatrix.count !== D.n) im.count = D.n;
+        st.seen.set(b, im);
+      }
+      lay2(g, im, show, off, lead, st.amp, st.ph);
+    }
+    return window.__belt = { g, off, lead, show, amp: st.amp };
+  }
+  var ease, DEFS, ST2, _m2, _q, _p, _s, _z2, XA;
+  var init_belt = __esm({
+    "src/belt.js"() {
+      init_three_module();
+      ease = (x, a, b) => {
+        const t = Math.min(1, Math.max(0, (x - a) / (b - a)));
+        return t * t * (3 - 2 * t);
+      };
+      DEFS = {};
+      ST2 = {};
+      _m2 = new Matrix4();
+      _q = new Quaternion();
+      _p = new Vector3();
+      _s = new Vector3(1, 1, 1);
+      _z2 = new Vector3(0, 0, 0);
+      XA = new Vector3(1, 0, 0);
     }
   });
 
@@ -57137,6 +57260,7 @@ measured ${marks[0].distanceTo(marks[1]).toFixed(2)} m` : "") + "\n\n" + gunStat
       init_optics3d();
       init_GLTFLoader();
       init_mq();
+      init_belt();
       init_RoomEnvironment();
       var fp = null;
       var BUILD = typeof __BUILD__ !== "undefined" ? __BUILD__ : document.currentScript && (/v=(\w+)/.exec(document.currentScript.src) || [])[1] || Date.now();
@@ -57499,7 +57623,31 @@ measured ${marks[0].distanceTo(marks[1]).toFixed(2)} m` : "") + "\n\n" + gunStat
         pcm: { label: "PEACEMAKER \u2014 navy SWAT badge assault rifle", base: "rifle", bd: 1, leg: 1, lfx: 1, cls: "ar", gcol: 4253951, fcol: 4253951, gcol2: 16722474, anchor: [-581.7, -71.6], lt: [-319.9, -110.4], muzzle: [0, 0], sight: [-509, 46], auto: 0.09, flash: 0.45, mag: 30, rate: 0.09, mech: "none", parts: { Trigger: "trigger", Mag: "mag" }, groups: { Barrel: "upper", Guard: "upper", Receiver: "upper", Optic: "upper", Rear: "upper", Decals: "upper", Lower: "lower", Grip: "lower", Trigger: "lower", Mag: "lower", Stock: "attach" }, hide: [] },
         pkh: { label: "PACKIN HEAT \u2014 navy filigree canister energy pistol", base: "pistol", bd: 1, leg: 1, lfx: 1, cls: "carbine", ltf: [-4e-4, 0.2701, -0.0491], pistolClass: 1, gcol: 2810072, fcol: 2810072, gcol2: 16722474, anchor: [-194.9, -52.2], muzzle: [0, 0], sight: [-207, 32], auto: 0, flash: 0.45, mag: 14, rate: 0.2, mech: "none", parts: { Trigger: "trigger" }, groups: { Shroud: "upper", Receiver: "upper", Rear: "upper", Sight: "upper", Decals: "upper", Frame: "lower", Grip: "lower", Trigger: "lower", Canister: "attach" }, hide: [] },
         lhu: { label: "LIL HUSTLA \u2014 candy-blue lowrider pistol", base: "pistol", bd: 1, leg: 1, lfx: 1, cls: "carbine", ltf: [-4e-4, 0.2701, -0.0491], pistolClass: 1, gcol: 16758858, fcol: 16758858, gcol2: 16742938, anchor: [-174, -39], muzzle: [0, 0], sight: [-187, 17.6], auto: 0, flash: 0.4, mag: 17, rate: 0.16, mech: "none", parts: { Trigger: "trigger", Mag: "mag" }, groups: { Slide: "upper", Sights: "upper", Decals: "upper", Frame: "lower", Grip: "lower", Trigger: "lower", Controls: "lower", Mag: "attach" }, hide: [] },
-        lbs: { label: "LIL BESSIE \u2014 Old Gatler rope-wrapped heavy MG", base: "rifle", bd: 1, leg: 1, lfx: 1, cls: "ar", gcol: 16742954, fcol: 16742954, anchor: [-917.2, -90.4], lt: [-514.1, -73.1], muzzle: [0, 0], sight: [-821, 110], auto: 0.075, flash: 0.55, mag: 100, rate: 0.075, mech: "none", parts: { Trigger: "trigger", Mag: "mag" }, groups: { Jacket: "upper", Receiver: "upper", Rope: "upper", Flag: "upper", Sight: "upper", Decals: "upper", Handguard: "lower", Stock: "lower", Grip: "lower", Guard: "lower", Trigger: "lower", Mag: "attach" }, hide: [] },
+        lbs: {
+          label: "LIL BESSIE \u2014 Old Gatler belt-fed heavy MG",
+          base: "rifle",
+          bd: 1,
+          leg: 1,
+          lfx: 1,
+          env: 1,
+          cls: "lmg",
+          gcol: 3203264,
+          fcol: 16742954,
+          gcol2: 813660,
+          anchor: [-890, -80],
+          lt: [-487, -102],
+          muzzle: [0, 0],
+          sight: [-803, 104],
+          auto: 0.075,
+          flash: 0.55,
+          mag: 100,
+          rate: 0.075,
+          mech: "none",
+          parts: { Trigger: "trigger", Mag: "mag" },
+          belt: { pitch: 27.8, stub: 285, at: [54, 28], magc: [0, -150, -47], path: [[-2, 27, 0], [26, 27.5, 0], [54, 28, 0], [193, 30.5, 0], [212, 25, 2], [224, 10, 5], [222, -10, 9], [207, -25, 13], [182, -34, 17], [157, -42, 20], [137, -57, 20], [128, -80, 20], [126, -112, 20]] },
+          groups: { Barrel: "upper", Body: "upper", Flag: "upper", Clamps: "upper", Under: "upper", Forend: "upper", GlowCyan: "upper", Glow2: "upper", OpticGlass: "upper", Receiver: "lower", Rear: "lower", Trigger: "lower", Grip: "lower", Stock: "lower", Belt: "lower", Sight: "lower", Rope: "attach", Mag: "attach" },
+          hide: []
+        },
         knm: { label: "KNIGHTMARE \u2014 Thunderhawk turbine rocket launcher", base: "rifle", bd: 1, leg: 1, lfx: 1, env: 1, cls: "launcher", gcol: 4253951, fcol: 4253951, gcol2: 8378623, anchor: [-366, -137], lt: [-86, -182], muzzle: [0, 0], sight: [-320, 56], auto: 0, flash: 1, mag: 4, rate: 0.9, mech: "none", parts: { Trigger: "trigger", Magazine: "mag" }, groups: { Shell: "upper", Barrel: "upper", Rails: "upper", Bracket: "upper", Sight: "upper", Mech: "upper", GlowCyan: "upper", Glow2: "upper", Lower: "lower", Magazine: "lower", Trigger: "lower", Grip: "lower", Stock: "lower", Neck: "attach", Body: "attach", Turbine: "attach" }, hide: [] },
         krk: { label: "KRAKATOA \u2014 Volcanic Longblast rocket launcher", base: "rifle", bd: 1, leg: 1, lfx: 1, env: 1, cls: "launcher", gcol: 16742940, fcol: 16738836, gcol2: 16728080, anchor: [-638, -122], lt: [-345, -128], muzzle: [-10, 0], sight: [-519, 82], auto: 0, flash: 2, mag: 1, rate: 1.1, mech: "none", parts: { Trigger: "trigger" }, groups: { Tube: "upper", Wrap: "upper", GlowCyan: "upper", Glow2: "upper", Tray: "lower", Keel: "lower", Receiver: "lower", Trigger: "lower", Grip: "lower", Foregrip: "lower", Cheek: "lower", Yoke: "attach", Hood: "attach", Scopes: "attach" }, hide: [] },
         irbk: { label: "I-RIFLE BLACK \u2014 I-Rifle Pro smart carbine", base: "rifle", bd: 1, leg: 1, lfx: 1, cls: "ar", gcol: 3994367, fcol: 3994367, anchor: [-585, -71.2], lt: [-241.2, -33], muzzle: [0, 0], sight: [-562, 80], auto: 0.09, flash: 0.35, mag: 30, rate: 0.09, mech: "none", parts: { Trigger: "trigger", Mag: "mag" }, groups: { Body: "upper", Housing: "upper", Barrel: "upper", Cover: "upper", Rail: "upper", Pods: "upper", Rod: "upper", Irons: "upper", HoloGlass: "upper", Decals: "upper", Lower: "lower", Handguard: "lower", Grip: "lower", Trigger: "lower", Stock: "lower", Pad: "lower", Mag: "attach" }, hide: [] },
@@ -58340,7 +58488,7 @@ measured ${marks[0].distanceTo(marks[1]).toFixed(2)} m` : "") + "\n\n" + gunStat
       var bones = {};
       var GRIP = {};
       var _m13 = new Matrix4();
-      var _m2 = new Matrix4();
+      var _m22 = new Matrix4();
       var _va = new Vector3();
       var _vb = new Vector3();
       var _vc = new Vector3();
@@ -58438,15 +58586,15 @@ measured ${marks[0].distanceTo(marks[1]).toFixed(2)} m` : "") + "\n\n" + gunStat
         }
         _m13.copy(rh.matrixWorld).multiply(G.rootLocal);
         const r = G.root;
-        _m2.copy(r.parent.matrixWorld).invert().multiply(_m13);
+        _m22.copy(r.parent.matrixWorld).invert().multiply(_m13);
         const p = new Vector3(), q = new Quaternion();
-        _m2.decompose(p, q, _sc);
+        _m22.decompose(p, q, _sc);
         r.position.lerp(p, seatW);
         r.quaternion.slerp(q, seatW);
         if (S.freeW > 1e-3) {
           _m13.copy(bones.mixamorigSpine2.matrixWorld).multiply(S.relM);
-          _m2.copy(r.parent.matrixWorld).invert().multiply(_m13);
-          _m2.decompose(p, q, _sc);
+          _m22.copy(r.parent.matrixWorld).invert().multiply(_m13);
+          _m22.decompose(p, q, _sc);
           r.position.lerp(p, S.freeW);
           r.quaternion.slerp(q, S.freeW);
         }
@@ -58524,8 +58672,8 @@ measured ${marks[0].distanceTo(marks[1]).toFixed(2)} m` : "") + "\n\n" + gunStat
       }
       function slotLocal(s, r, p, q) {
         _m13.copy(bones[SLOT[s][0]].matrixWorld).multiply(SLOTOFF[s]);
-        _m2.copy(r.parent.matrixWorld).invert().multiply(_m13);
-        _m2.decompose(p, q, _sc);
+        _m22.copy(r.parent.matrixWorld).invert().multiply(_m13);
+        _m22.decompose(p, q, _sc);
       }
       var GRAB = {};
       function computeGrabs() {
@@ -58582,7 +58730,7 @@ measured ${marks[0].distanceTo(marks[1]).toFixed(2)} m` : "") + "\n\n" + gunStat
         }
       }
       var HEADREST = {};
-      var _q = new Quaternion();
+      var _q2 = new Quaternion();
       var _qp = new Quaternion();
       var _qm = new Quaternion();
       var _ax = new Vector3();
@@ -58595,8 +58743,8 @@ measured ${marks[0].distanceTo(marks[1]).toFixed(2)} m` : "") + "\n\n" + gunStat
           const b = bones[n];
           if (!b) continue;
           _qp.setFromAxisAngle(_ax, pitch * w);
-          _q.copy(_qp).multiply(_qm).multiply(HEADREST[n]);
-          const cur = b.getWorldQuaternion(new Quaternion()).slerp(_q, amt * w);
+          _q2.copy(_qp).multiply(_qm).multiply(HEADREST[n]);
+          const cur = b.getWorldQuaternion(new Quaternion()).slerp(_q2, amt * w);
           b.quaternion.copy(b.parent.getWorldQuaternion(new Quaternion()).invert().multiply(cur));
           b.updateMatrixWorld(true);
         }
@@ -58677,9 +58825,9 @@ measured ${marks[0].distanceTo(marks[1]).toFixed(2)} m` : "") + "\n\n" + gunStat
             o.frustumCulled = false;
             o.castShadow = true;
             o.receiveShadow = true;
-            const at = /^M2_(HEAD|UPPER|ARMS|LEGS)/.exec(o.material.name);
-            if (at) {
-              o.material = bodyMat(at[1].toLowerCase());
+            const at2 = /^M2_(HEAD|UPPER|ARMS|LEGS)/.exec(o.material.name);
+            if (at2) {
+              o.material = bodyMat(at2[1].toLowerCase());
               return;
             }
             if (o.material.name === "M2_EYE") {
@@ -58934,6 +59082,7 @@ measured ${marks[0].distanceTo(marks[1]).toFixed(2)} m` : "") + "\n\n" + gunStat
               p.scale.set(1, 1, 1);
             }
           }
+          if (cfg.belt) beltInit(name, cfg.belt, root, man.getObjectByName("SOCKET_" + name + "_Mag"));
           gunRoots[name] = { root, parts: moving };
           if (TUBEDEF[name]) buildTubeFx(name, cfg, root);
           if (FIREDEF[name]) buildFireFx(name, cfg, root);
@@ -59060,14 +59209,14 @@ measured ${marks[0].distanceTo(marks[1]).toFixed(2)} m` : "") + "\n\n" + gunStat
       var BDY_FWD = 0.026;
       var BDY_MZ = [0.268, 82e-4];
       function seatRevolver(piv, k) {
-        const A = ANCH.revolver, G = new Vector3(0, -A[0] / 1e3, A[1] / 1e3), at = (x, y, z) => new Vector3(-z, -x - BDY_FWD, y).sub(G).multiplyScalar(k).add(G), sk = man.getObjectByName("SOCKET_revolver");
-        sk.position.copy(at(0, 0, 0));
-        bones.revolver_muzzle.position.copy(at(BDY_MZ[0], BDY_MZ[1], 0));
-        for (const [p, b] of [["Hammer", "revolver_hammer"], ["Trigger", "revolver_trigger"]]) if (piv[p]) bones[b].position.copy(at(piv[p].x, piv[p].y, piv[p].z));
+        const A = ANCH.revolver, G = new Vector3(0, -A[0] / 1e3, A[1] / 1e3), at2 = (x, y, z) => new Vector3(-z, -x - BDY_FWD, y).sub(G).multiplyScalar(k).add(G), sk = man.getObjectByName("SOCKET_revolver");
+        sk.position.copy(at2(0, 0, 0));
+        bones.revolver_muzzle.position.copy(at2(BDY_MZ[0], BDY_MZ[1], 0));
+        for (const [p, b] of [["Hammer", "revolver_hammer"], ["Trigger", "revolver_trigger"]]) if (piv[p]) bones[b].position.copy(at2(piv[p].x, piv[p].y, piv[p].z));
         if (piv.Cylinder) {
           const c = bones.revolver_crane, y = bones.revolver_cylinder;
-          c.position.copy(at(piv.Cylinder.x, piv.Cylinder.y - 0.034, 0));
-          y.position.copy(at(piv.Cylinder.x, piv.Cylinder.y, piv.Cylinder.z).sub(c.position).applyQuaternion(c.quaternion.clone().invert()));
+          c.position.copy(at2(piv.Cylinder.x, piv.Cylinder.y - 0.034, 0));
+          y.position.copy(at2(piv.Cylinder.x, piv.Cylinder.y, piv.Cylinder.z).sub(c.position).applyQuaternion(c.quaternion.clone().invert()));
         }
       }
       function setGunVisible(name, v) {
@@ -60019,7 +60168,7 @@ measured ${marks[0].distanceTo(marks[1]).toFixed(2)} m` : "") + "\n\n" + gunStat
         S.busy = true;
         S.ads = false;
         const empty = S.ammo[g] === 0;
-        const t0 = S.time, at = (t) => waitT(Math.max(0, t0 + t - S.time));
+        const t0 = S.time, at2 = (t) => waitT(Math.max(0, t0 + t - S.time));
         if (g === "shotgun" || cfg.rk === "shells" || rst === "shells") {
           const { T0, per, tail: tail2 } = RL_SHELL;
           S.reloadKind = g;
@@ -60029,7 +60178,7 @@ measured ${marks[0].distanceTo(marks[1]).toFixed(2)} m` : "") + "\n\n" + gunStat
           S.reloadDur = T0 + S.reloadN * per + tail2;
           sfx2("cloth");
           for (let i = 0; i < S.reloadN; i++) {
-            await at(T0 + (i + 0.62) * per);
+            await at2(T0 + (i + 0.62) * per);
             S.ammo[g]++;
             sfx2(cfg.rk ? "shell" : "click");
             hud();
@@ -60039,9 +60188,9 @@ measured ${marks[0].distanceTo(marks[1]).toFixed(2)} m` : "") + "\n\n" + gunStat
               break;
             }
           }
-          await at(T0 + S.reloadN * per + 0.3);
+          await at2(T0 + S.reloadN * per + 0.3);
           sfx2(cfg.rk ? "pump" : "rack");
-          await at(S.reloadDur);
+          await at2(S.reloadDur);
         } else if (rst === "slots") {
           const { D, spin, ges } = RL_SLOT, from = (S.slotIdx ||= [0, 0, 0]).slice(), to = from.map(() => Math.floor(Math.random() * 10));
           const sym = to.map((n, i) => CSW_STRIP[i][n]), best = Math.max(...sym.map((a) => sym.filter((b) => b === a).length));
@@ -60058,17 +60207,17 @@ measured ${marks[0].distanceTo(marks[1]).toFixed(2)} m` : "") + "\n\n" + gunStat
           S.slot = window.__slot = { t0: S.time, from, to, sym, good, turns: [3, 4, 5] };
           sfx2("cloth");
           for (let i = 0; i < 3; i++) {
-            await at(spin[i][0] - 0.02);
+            await at2(spin[i][0] - 0.02);
             sfx2("flick");
-            await at(spin[i][1]);
+            await at2(spin[i][1]);
             sfx2("stop");
             S.slotIdx[i] = to[i];
           }
           S.ammo[g] = cfg.mag;
           hud();
-          await at(ges[0]);
+          await at2(ges[0]);
           sfx2(good ? "win" : "lose");
-          await at(D);
+          await at2(D);
         } else if (cfg.rk === "drum") {
           S.reloadKind = g;
           S.reloadT = S.time;
@@ -60093,18 +60242,18 @@ measured ${marks[0].distanceTo(marks[1]).toFixed(2)} m` : "") + "\n\n" + gunStat
           S.reloadDur = RL_HC;
           const spent = cfg.mag - S.ammo[g];
           sfx2("cloth");
-          await at(0.1);
+          await at2(0.1);
           sfx2("click");
-          await at(0.28);
+          await at2(0.28);
           sfx2("servo");
           for (let i = 0; i < Math.min(spent, 6); i++) casing(g);
-          await at(0.95);
+          await at2(0.95);
           for (let i = 0; i < 3; i++) setTimeout(() => sfx2("cell"), i * 110);
           S.ammo[g] = cfg.mag;
           hud();
-          await at(1.45);
+          await at2(1.45);
           sfx2("rack");
-          await at(RL_HC);
+          await at2(RL_HC);
         } else if (g === "revolver" || cfg.rk === "swing") {
           S.reloadKind = g;
           S.reloadT = S.time;
@@ -60112,18 +60261,18 @@ measured ${marks[0].distanceTo(marks[1]).toFixed(2)} m` : "") + "\n\n" + gunStat
           S.reloadDur = RL_HC;
           const spent = cfg.mag - S.ammo[g];
           sfx2("cloth");
-          await at(0.1);
+          await at2(0.1);
           sfx2("click");
-          await at(0.28);
+          await at2(0.28);
           sfx2("drop");
           for (let i = 0; i < Math.min(spent, 6); i++) casing(g);
-          await at(0.95);
+          await at2(0.95);
           sfx2("magin");
           S.ammo[g] = cfg.mag;
           hud();
-          await at(1.45);
+          await at2(1.45);
           sfx2("rack");
-          await at(RL_HC);
+          await at2(RL_HC);
         } else {
           const sp = reloadSpec(g, gunCls(g), empty, cfg, (p) => meshIn(bones[g + "_" + p])), cl2 = clips["mx_" + K(g) + "_reload"];
           const D = g === "slj" ? 2.7 : g === "harrow" || !(sp.D > 0) ? cl2.duration / (g === "harrow" ? HTS : 1) : sp.D, a = playUpper("mx_" + K(g) + "_reload", 0.12, true, true);
@@ -60132,10 +60281,10 @@ measured ${marks[0].distanceTo(marks[1]).toFixed(2)} m` : "") + "\n\n" + gunStat
           S.reloadT = S.time;
           S.reloadEmpty = empty;
           S.reloadDur = D;
-          for (const [t, k] of sp.ev) at(t * D / (sp.D || D)).then(() => {
+          for (const [t, k] of sp.ev) at2(t * D / (sp.D || D)).then(() => {
             if (S.reloadT === t0 && S.reloadKind === g) sfx2(k);
           });
-          if (g === "slj") for (const [t, k] of [[1.98, "rack"], [2.36, "magin"]]) at(t * D / 2.7).then(() => {
+          if (g === "slj") for (const [t, k] of [[1.98, "rack"], [2.36, "magin"]]) at2(t * D / 2.7).then(() => {
             if (S.reloadT === t0 && S.reloadKind === g) sfx2(k);
           });
           await finished(a);
@@ -61231,9 +61380,9 @@ measured ${marks[0].distanceTo(marks[1]).toFixed(2)} m` : "") + "\n\n" + gunStat
           add(FTS[i % 2], { kind: "smoke", life: rr3(1.3, 2.3), at: rr3(0.1, 0.3), s0: 1.6 * K2, s1: rr3(3.2, 4.8) * K2, off: d2.clone().multiplyScalar(0.7), vel: d2.multiplyScalar(rr3(0.6, 1.8)).add(new Vector3(0, 1.1, 0)), spin: rr3(-0.5, 0.5) });
         }
         for (let i = 0; i < 22; i++) {
-          const d2 = new Vector3(rr3(-1, 1), rr3(-0.4, 1), rr3(-1, 1)).normalize(), m = Math.sqrt(i / 22), life = rr3(0.4, 0.8) * (1.25 - 0.4 * m), v = i % 3, at = rr3(0, 0.04), off = d2.clone().multiplyScalar(0.5 * m), vel = d2.multiplyScalar(rr3(3, 5.5) * m * K2), spin = rr3(-1.2, 1.2), s1 = rr3(1.7, 2.9) * (1.15 - 0.45 * m) * K2, rot = rr3(0, 6.28);
-          add(FTC[v], { kind: "cool", life: life * 1.35, at, s0: 0.5 * K2, s1, hot: 1, off, vel: vel.clone(), spin, rot });
-          add(FT[v], { kind: "fire", life, at, s0: 0.5 * K2, s1, hot: 1, off, vel, spin, rot });
+          const d2 = new Vector3(rr3(-1, 1), rr3(-0.4, 1), rr3(-1, 1)).normalize(), m = Math.sqrt(i / 22), life = rr3(0.4, 0.8) * (1.25 - 0.4 * m), v = i % 3, at2 = rr3(0, 0.04), off = d2.clone().multiplyScalar(0.5 * m), vel = d2.multiplyScalar(rr3(3, 5.5) * m * K2), spin = rr3(-1.2, 1.2), s1 = rr3(1.7, 2.9) * (1.15 - 0.45 * m) * K2, rot = rr3(0, 6.28);
+          add(FTC[v], { kind: "cool", life: life * 1.35, at: at2, s0: 0.5 * K2, s1, hot: 1, off, vel: vel.clone(), spin, rot });
+          add(FT[v], { kind: "fire", life, at: at2, s0: 0.5 * K2, s1, hot: 1, off, vel, spin, rot });
         }
         for (let i = 0; i < 46; i++) spark(p, v2.set(rr3(-1, 1), rr3(-0.1, 1.2), rr3(-1, 1)).normalize().multiplyScalar(rr3(1, 3.2)), i % 4 === 3 ? 2630688 : i % 2 ? 16756800 : 16738840);
         const L = lightGet();
@@ -61493,6 +61642,7 @@ measured ${marks[0].distanceTo(marks[1]).toFixed(2)} m` : "") + "\n\n" + gunStat
           GFX.shell(scene, p, S.fp ? right : new Vector3(-1, 0, 0).applyQuaternion(man.quaternion), up, back, kind, { ...S.fp ? { pow: 0.8 } : {}, onBounce: (n, v) => {
             if (n <= 2 && v > 0.6) sfxWorld(kind === "shell" ? "cas_s" : Math.random() < 0.5 ? "cas_a" : "cas_b", S.fp ? 1.5 : 3, kind === "big" ? 0.85 : kind === "pistol" ? 1.15 : 1);
           } });
+          if (GUNS[g].belt) GFX.shell(scene, p.clone().addScaledVector(up, -0.03), S.fp ? right : new Vector3(-1, 0, 0).applyQuaternion(man.quaternion), up, back, "link", { pow: S.fp ? 0.5 : 0.7, life: 3 });
           return;
         }
         const m = new Mesh(caseGeo, g === "shotgun" || g === "defender" ? new MeshStandardMaterial({ color: g === "defender" ? 2112112 : 10493976, roughness: 0.5 }) : GUNS[g].energy ? cellMat : caseMat);
@@ -61851,6 +62001,10 @@ measured ${marks[0].distanceTo(marks[1]).toFixed(2)} m` : "") + "\n\n" + gunStat
             scene.remove(c.m);
             casings.splice(i, 1);
           }
+        }
+        {
+          const g = S.gun, c = GUNS[g];
+          if (c && c.belt) beltTick(g, dt, S.ammo[g], c.mag, S.busy && S.reloadKind === g && S.time - S.reloadT < S.reloadDur ? S.time - S.reloadT : -1, RSTY.lmg, S.airborne ? 0 : Math.hypot(S.vel.x, S.vel.z), [bones[g + "_mag"], fp && fp.vb[g + "_mag"]]);
         }
         stepGrenades(dt);
         for (let i = sparks.length - 1; i >= 0; i--) {
