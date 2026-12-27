@@ -47487,7 +47487,7 @@ void main(){ vec4 t = vI == 1 ? texture(uF, vU) : texture(uS, vU); if (t.a < .45
         tok: { shape: "eye", frame: "#4a2a8a", trim: "#c8a058", glow: "#b060ff", ret: "crystal", brand: "VOIDHAWK ARMORY IV", hud: "lock", pod: "crystal", extra: "fins" },
         skm: { shape: "capsule", frame: "#3a2a62", trim: "#c8c0e0", glow: "#30f4f0", ret: "halo", brand: "AETHERBORN SKYMASTER", hud: "lock", pod: "twin", extra: "fins" },
         rk3: { shape: "oct", frame: "#6a6890", trim: "#1a1830", glow: "#a050ff", ret: "star", brand: "CELESTIAL FORGE III", hud: "lcd", pod: "long", extra: "antenna" },
-        pru: { shape: "shield", frame: "#5a3a2a", trim: "#b8905a", glow: "#b060ff", ret: "brackets", brand: "VULCAN IV", hud: "lock", pod: "top", extra: "battery" },
+        pru: { shape: "shield", frame: "#34343a", trim: "#d9b094", glow: "#b060ff", ret: "brackets", brand: "VULCAN IV", hud: "lock", pod: "top", extra: "battery" },
         bdl: { shape: "eye", frame: "#4a5a2a", trim: "#2a2014", glow: "#ff7a20", ret: "teeth", brand: "BOOMDILE", hud: "analog", pod: "side", extra: "teeth" },
         bab: { shape: "capsule", frame: "#0a2284", trim: "#d8aa50", glow: "#ff9a30", ret: "chevron", brand: "BIG AZZ BUSTA!", hud: "lock", pod: "top", extra: "knob" },
         fsk: { shape: "shield", frame: "#d6d0c2", trim: "#b8934a", glow: "#ffa030", ret: "halo", brand: "SKYWARD AERIE MK-VII", hud: "lock", pod: "twin", extra: "fins" },
@@ -50296,7 +50296,7 @@ void main(){ vec4 t = vI == 1 ? texture(uF, vU) : texture(uS, vU); if (t.a < .45
   }
   function buildRlsUnit(THREE, g, box) {
     const sk = RLS[g];
-    if (!sk || g === "knm" || g === "krk" || box.isEmpty()) return null;
+    if (!sk || g === "knm" || g === "krk" || g === "pru" || box.isEmpty()) return null;
     const V2 = (a, b, c2) => new THREE.Vector3(a, b, c2), L = box.max.y - box.min.y, c = box.getCenter(V2());
     const W = THREE.MathUtils.clamp(L * 0.075, 0.05, 0.085), H = W * (sk.shape === "round" ? 1 : sk.shape === "eye" ? 0.55 : 0.68), D = W * 0.45, F = W * 0.1;
     const WT = wearTex(THREE), std = (hex2, met = 0.55, rough = 0.42, em) => new THREE.MeshStandardMaterial({ color: hex2, metalness: met, roughness: Math.min(1, rough * 1.6), ...em ? {} : { map: WT.map, roughnessMap: WT.rough }, ...em ? { emissive: em, emissiveIntensity: 1.6 } : {} });
@@ -52903,6 +52903,7 @@ void main(){ vec4 t = vI == 1 ? texture(uF, vU) : texture(uS, vU); if (t.a < .45
       if (FPG.lkc) Object.assign(FPG.lkc, { near: 0.03 });
       if (FPG.lbt) Object.assign(FPG.lbt, { near: 0.03 });
       if (FPG.krk) Object.assign(FPG.krk, { near: 0.03 });
+      if (FPG.pru) Object.assign(FPG.pru, { near: 0.03, rlHip: [0.21, -0.13, 0.26], rlAds: [0.32, -0.19, 0.34] });
       if (FPG.knm) Object.assign(FPG.knm, { near: 0.03 });
       if (FPG.kgp) Object.assign(FPG.kgp, { near: 0.03 });
       if (FPG.ezm) Object.assign(FPG.ezm, { near: 0.03, adsZ: 0.2, zoom: 1.3 });
@@ -58076,7 +58077,7 @@ measured ${marks[0].distanceTo(marks[1]).toFixed(2)} m` : "") + "\n\n" + gunStat
         rew: { label: "READ EM N WEEP \u2014 Aegis-6 energy revolver", base: "pistol", bd: 1, leg: 1, lfx: 1, cls: "hcannon", ltf: [-4e-4, 0.2701, -0.0491], pistolClass: 1, gcol: 3207400, fcol: 3207400, gcol2: 5913226, anchor: [-330.6, -35.5], muzzle: [0, 0], sight: [-257, 42], auto: 0, flash: 2.2, mag: 6, rate: 0.9, mech: "none", parts: { Hammer: "aux", Cylinder: "cylinder", Trigger: "trigger" }, groups: { Barrel: "upper", Optic: "upper", Hammer: "upper", Frame: "lower", Cylinder: "lower", Trigger: "lower", Grip: "attach" }, hide: [] },
         rat: { label: "RATGUN \u2014 engraved rat-pack pistol", base: "pistol", bd: 1, leg: 1, lfx: 1, cls: "hcannon", ltf: [-4e-4, 0.2701, -0.0491], pistolClass: 1, gcol: 3207423, fcol: 3207423, gcol2: 11045464, anchor: [-226.9, -46.4], muzzle: [0, 0], sight: [-205, 46], auto: 0, flash: 1.6, mag: 8, rate: 1, mech: "none", parts: { Trigger: "trigger" }, groups: { Slide: "upper", Rats: "upper", Optic: "upper", Frame: "lower", Trigger: "lower", Grip: "attach" }, hide: [] },
         rsh: { label: "RADICAL SHOTTY \u2014 JR-01 First Timer", base: "shotgun", bd: 1, leg: 1, lfx: 1, cls: "pump", gcol: 4255999, fcol: 4255999, gcol2: 9096232, anchor: [-593.8, -20], lt: [-333, -74.5], muzzle: [0, 0], sight: [-576, 50], auto: 0, flash: 1.8, mag: 6, rate: 1.4, mech: "pump", parts: { Pump: "pump", Trigger: "trigger" }, groups: { Barrel: "upper", Pump: "upper", Receiver: "upper", Lower: "lower", Trigger: "lower", Stock: "attach" }, hide: [] },
-        pru: { label: "PROPER USE \u2014 Vulcan IV launcher", base: "rifle", bd: 1, leg: 1, lfx: 1, cls: "launcher", gcol: 11559167, fcol: 11559167, gcol2: 10119752, anchor: [-588.7, -116.9], lt: [-323.8, -212.9], muzzle: [0, 0], sight: [-684, 142], auto: 0, flash: 2.8, mag: 1, rate: 0.8, mech: "none", parts: { Trigger: "trigger" }, groups: { Tube: "upper", Rail: "upper", Rear: "upper", Optic: "upper", Cradle: "lower", Receiver: "lower", Trigger: "lower", Grips: "attach" }, hide: [] },
+        pru: { label: "PROPER USE \u2014 Vulcan IV launcher", base: "rifle", bd: 1, leg: 1, lfx: 1, env: 1.15, pearl: 1, cls: "launcher", gcol: 11029759, fcol: 11559167, gcol2: 11559167, anchor: [-733, -158], lt: [-402, -160], muzzle: [0, 0], sight: [-655, 118.6], auto: 0, flash: 2.8, mag: 1, rate: 0.8, mech: "none", parts: { Trigger: "trigger" }, groups: { Muzzle: "upper", Tube: "upper", Barrel: "upper", Cover: "upper", Rail: "lower", Sight: "lower", Struts: "lower", Keel: "lower", GlowCyan: "lower", Trigger: "lower", Foregrip: "attach", Box: "attach", Receiver: "attach", Spine: "attach", Grip: "attach", OpticGlass: "attach" }, hide: [] },
         phm: { label: "PREMUIM HAMMER \u2014 Solaris-G7 hand cannon", base: "pistol", bd: 1, leg: 1, lfx: 1, env: 0.85, cls: "hcannon", ltf: [-4e-4, 0.2701, -0.0491], pistolClass: 1, gcol: 10502399, fcol: 11559167, gcol2: 11555071, steady2: 1, anchor: [-494.5, -32], muzzle: [4, 0], sight: [-441, 66.6], auto: 0, flash: 1.6, mag: 6, rate: 2, mech: "revolver", chambers: 8, parts: { Cylinder: "cylinder", Trigger: "trigger" }, carry: { Glow2: "Cylinder" }, groups: { Shroud: "upper", Rib: "upper", Cheek: "upper", Lower: "lower", Coil: "lower", Frame: "lower", GlowCyan: "lower", Cylinder: "attach", Trigger: "attach", Grip: "attach", Glow2: "attach" }, hide: [] },
         prd: { magGR: 0.14, label: "PRECISION DEFINED \u2014 holo-screen plasma marksman", base: "rifle", bd: 1, leg: 1, lfx: 1, env: 0.7, cls: "marksman", gcol: 9453823, fcol: 10506495, gcol2: 11563263, gcol3: 12093695, shell: 10121456, anchor: [-775, -84], lt: [-420, -55], muzzle: [0, 0], sight: [-588, 137], auto: 0, flash: 1.4, mag: 10, rate: 2.5, mech: "none", parts: { Trigger: "trigger", Magazine: "mag" }, carry: { Glow2: "Magazine" }, groups: { Suppressor: "upper", Barrel: "upper", Handguard: "upper", Pod: "upper", Fore: "upper", Bipod: "upper", GlowCyan: "upper", Housing: "lower", Upper: "lower", Optic: "lower", Bolt: "lower", Glow3: "lower", OpticGlass: "lower", GlassTubes: "lower", Frame: "attach", Stock: "attach", Magazine: "attach", Trigger: "attach", Glow2: "attach" }, hide: [] },
         pdw: { label: "PORTABLE DEFENSE WEAPON \u2014 plasma core pistol", base: "pistol", bd: 1, leg: 1, lfx: 1, env: 0.82, cls: "hcannon", ltf: [-4e-4, 0.2701, -0.0491], pistolClass: 1, gcol: 11034879, fcol: 11563263, gcol2: 6356880, gcol3: 12093695, shell: 10121456, anchor: [-262, -92], muzzle: [0, 0], sight: [-272, 33], auto: 0, flash: 1, mag: 14, rate: 4, mech: "none", parts: { Trigger: "trigger" }, groups: { Shroud: "upper", Barrel: "upper", Rail: "upper", GlowCyan: "upper", Glow3: "upper", Receiver: "lower", Core: "lower", Glow2: "lower", GlassTubes: "lower", Frame: "attach", Grip: "attach", Trigger: "attach" }, hide: [] },
@@ -59505,9 +59506,10 @@ measured ${marks[0].distanceTo(marks[1]).toFixed(2)} m` : "") + "\n\n" + gunStat
                 sh.fragmentShader = "uniform float uShine;\n" + sh.fragmentShader.replace("#include <metalnessmap_fragment>", `#include <metalnessmap_fragment>
   { float m0 = metalnessFactor, r0 = roughnessFactor, soft = smoothstep(0.62, 0.8, r0) * (1.0 - smoothstep(0.1, 0.3, m0));
     float mS = mix(max(m0, 0.74 + 0.26 * m0), m0, soft), rS = mix(clamp(r0 * 0.42, 0.08, 0.26), r0, soft);
+    ${cfg.pearl ? "float pw = (1.0 - smoothstep(0.14, 0.26, m0)) * smoothstep(0.3, 0.45, min(diffuseColor.r, min(diffuseColor.g, diffuseColor.b))); mS = mix(mS, 0.3, pw); rS = mix(rS, 0.16, pw);" : ""}
     roughnessFactor = mix(r0, rS, uShine); metalnessFactor = mix(m0, mS, uShine); diffuseColor.rgb = mix(diffuseColor.rgb, min(diffuseColor.rgb * 1.3 + 0.01, vec3(1.0)), uShine * (1.0 - soft)); }`);
               };
-              mats[part2].customProgramCacheKey = () => "legshine";
+              mats[part2].customProgramCacheKey = () => cfg.pearl ? "legshineP" : "legshine";
             }
           }
           gg.scene.traverse((o) => {
