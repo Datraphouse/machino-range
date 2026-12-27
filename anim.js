@@ -47403,7 +47403,7 @@ void main(){ vec4 t = vI == 1 ? texture(uF, vU) : texture(uS, vU); if (t.a < .45
         kbl: "holo",
         wke: "holo",
         prd: "dot",
-        pdw: "dot",
+        pdw: "own",
         ptb: "dot",
         ptl: "dot",
         otb: "dot",
@@ -51195,20 +51195,24 @@ void main(){ vec4 t = vI == 1 ? texture(uF, vU) : texture(uS, vU); if (t.a < .45
       mt.needsUpdate = true;
     };
     for (const g of ORDER) {
-      const lenses = [], dots = [], om = [], holo = [];
+      const lenses = [], dots = [], om = [], holo = [], eye = [];
       let opt = false;
       sock[g].forEach((s) => s && s.traverse((o) => {
         if (!o.isMesh) return;
         if (/^(Optic|Scope|Sight)(?!s)/.test(o.name) && !/Dot/.test(o.name)) om.push(o);
         if (/^OpticLens/.test(o.name) || (g === "irbk" || g === "otb" || g === "ptl" || g === "ptb" || g === "pcm" || g === "pkh" || g === "prd") && o.name === "OpticGlass") lenses.push(o);
         if ((g === "otb" || g === "ptl") && /^(Glow2|GlowAlt)/.test(o.name)) holo.push(o);
-        if ((g === "pdw" || g === "prd") && /^Glow3/.test(o.name)) holo.push(o);
+        if ((g === "pdw" || g === "prd") && o.name === "Glow3") holo.push(o);
+        if (o.name === "Glow3b") {
+          eye.push(o);
+          o.visible = false;
+        }
         if (o.name === "OpticDot") dots.push(o);
         if (/^(Optic|OpticLens|OpticDot|Scope)$/.test(o.name)) opt = true;
       }));
       const cf = C.GUNS[g] || {}, col = cf.rcol ? cf.rcol : g === "harrow" ? 16754712 : g === "src" ? 3203264 : cf.purple ? 11563263 : cf.energy && cf.fcol ? cf.fcol : 16726568;
       const sty = sightStyle(g, opt, !!FPG[g].scope);
-      OPT[g] = { lenses, dots, om, holo, glass: om.filter((m) => /Glass|Lens/.test(m.name)).concat(lenses), style: FPG[g].win ? "win" : sty === "win" && NOTUN.has(g) ? "holo" : sty, col };
+      OPT[g] = { lenses, dots, om, holo, eye, glass: om.filter((m) => /Glass|Lens/.test(m.name)).concat(lenses), style: FPG[g].win ? "win" : sty === "win" && NOTUN.has(g) ? "holo" : sty, col };
     }
     function eul(p, y, r) {
       return new Quaternion().setFromEuler(new Euler(p, y, r, "YXZ"));
@@ -51758,6 +51762,7 @@ void main(){ vec4 t = vI == 1 ? texture(uF, vU) : texture(uS, vU); if (t.a < .45
           }
           for (const [mt, op] of o.grid) mt.opacity = op * (1 - 0.88 * MathUtils.smoothstep(F.ads, 0.3, 0.9));
         }
+        if (o.eye && o.eye.length) for (const m of o.eye) m.visible = F.ads >= 0.55;
         if (o.holo && o.holo.length) for (const m of o.holo) m.visible = F.ads < 0.55;
         SIGHTS.update({ g, cls: LEG[g] && LEG[g][1] || "", zoom: P.zoom * F.zl, ammo: S.ammo[g], mag: C.GUNS[g].mag, label: C.GUNS[g].label, gcol: C.GUNS[g].gcol, gcol2: C.GUNS[g].gcol2, rs: !!P.rsight, style: o.style, ads: F.ads, col: o.col, lenses: o.lenses, cam: vmCam, scoped: out.scoped(), off: [sp.x * innerWidth / 2, -sp.y * innerHeight / 2], tun: tr, tc: [(sp.x * 0.5 + 0.5) * innerWidth, (0.5 - sp.y * 0.5) * innerHeight] });
       }
@@ -58084,7 +58089,7 @@ measured ${marks[0].distanceTo(marks[1]).toFixed(2)} m` : "") + "\n\n" + gunStat
         pru: { label: "PROPER USE \u2014 Vulcan IV launcher", base: "rifle", bd: 1, leg: 1, lfx: 1, env: 1.15, pearl: 1, cls: "launcher", gcol: 11029759, fcol: 11559167, gcol2: 11559167, anchor: [-733, -158], lt: [-402, -160], muzzle: [0, 0], sight: [-655, 118.6], auto: 0, flash: 2.8, mag: 1, rate: 0.8, mech: "none", parts: { Trigger: "trigger" }, groups: { Muzzle: "upper", Tube: "upper", Barrel: "upper", Cover: "upper", Rail: "lower", Sight: "lower", Struts: "lower", Keel: "lower", GlowCyan: "lower", Trigger: "lower", Foregrip: "attach", Box: "attach", Receiver: "attach", Spine: "attach", Grip: "attach", OpticGlass: "attach" }, hide: [] },
         phm: { label: "PREMUIM HAMMER \u2014 Solaris-G7 hand cannon", base: "pistol", bd: 1, leg: 1, lfx: 1, env: 0.85, cls: "hcannon", ltf: [-4e-4, 0.2701, -0.0491], pistolClass: 1, gcol: 10502399, fcol: 11559167, gcol2: 11555071, steady2: 1, anchor: [-494.5, -32], muzzle: [4, 0], sight: [-441, 66.6], auto: 0, flash: 1.6, mag: 6, rate: 2, mech: "revolver", chambers: 8, parts: { Cylinder: "cylinder", Trigger: "trigger" }, carry: { Glow2: "Cylinder" }, groups: { Shroud: "upper", Rib: "upper", Cheek: "upper", Lower: "lower", Coil: "lower", Frame: "lower", GlowCyan: "lower", Cylinder: "attach", Trigger: "attach", Grip: "attach", Glow2: "attach" }, hide: [] },
         prd: { magGR: 0.14, label: "PRECISION DEFINED \u2014 holo-screen plasma marksman", base: "rifle", bd: 1, leg: 1, lfx: 1, env: 0.7, cls: "marksman", gcol: 9453823, fcol: 10506495, gcol2: 11563263, gcol3: 12093695, shell: 10121456, anchor: [-775, -84], lt: [-420, -55], muzzle: [0, 0], sight: [-588, 137], auto: 0, flash: 1.4, mag: 10, rate: 2.5, mech: "none", parts: { Trigger: "trigger", Magazine: "mag" }, carry: { Glow2: "Magazine" }, groups: { Suppressor: "upper", Barrel: "upper", Handguard: "upper", Pod: "upper", Fore: "upper", Bipod: "upper", GlowCyan: "upper", Housing: "lower", Upper: "lower", Optic: "lower", Bolt: "lower", Glow3: "lower", OpticGlass: "lower", GlassTubes: "lower", Frame: "attach", Stock: "attach", Magazine: "attach", Trigger: "attach", Glow2: "attach" }, hide: [] },
-        pdw: { label: "PORTABLE DEFENSE WEAPON \u2014 plasma core pistol", base: "pistol", bd: 1, leg: 1, lfx: 1, env: 0.82, cls: "hcannon", ltf: [-4e-4, 0.2701, -0.0491], pistolClass: 1, gcol: 11034879, fcol: 11563263, gcol2: 6356880, gcol3: 12093695, shell: 10121456, anchor: [-262, -92], muzzle: [0, 0], sight: [-272, 33], auto: 0, flash: 1, mag: 14, rate: 4, mech: "none", parts: { Trigger: "trigger" }, groups: { Shroud: "upper", Barrel: "upper", Rail: "upper", GlowCyan: "upper", Glow3: "upper", Receiver: "lower", Core: "lower", Glow2: "lower", GlassTubes: "lower", Frame: "attach", Grip: "attach", Trigger: "attach" }, hide: [] },
+        pdw: { label: "PORTABLE DEFENSE WEAPON \u2014 plasma core pistol", base: "pistol", bd: 1, leg: 1, lfx: 1, env: 0.82, cls: "hcannon", ltf: [-4e-4, 0.2701, -0.0491], pistolClass: 1, gcol: 11034879, fcol: 11563263, gcol2: 6356880, gcol3: 12093695, shell: 10121456, anchor: [-262, -92], muzzle: [0, 0], sight: [-272, 33], auto: 0, flash: 1, mag: 14, rate: 4, mech: "none", parts: { Trigger: "trigger" }, groups: { Shroud: "upper", Barrel: "upper", Rail: "upper", GlowCyan: "upper", Glow3: "upper", Glow3b: "upper", Receiver: "lower", Core: "lower", Glow2: "lower", GlassTubes: "lower", Frame: "attach", Grip: "attach", Trigger: "attach" }, hide: [] },
         ptb: { label: "POINT BLANK \u2014 Crimson Vanguard pump shotgun", base: "shotgun", bd: 1, leg: 1, lfx: 1, env: 0.95, cls: "pump", gcol: 3207392, fcol: 3207392, gcol2: 10113279, gcol3: 3207392, anchor: [-536, -120], lt: [-190, -88], muzzle: [0, 0], sight: [-546, 58], auto: 0, flash: 1.8, mag: 6, rate: 1.4, mech: "pump", carry: { Glow3: "Pump" }, parts: { Pump: "pump", Trigger: "trigger" }, groups: { Slide: "upper", Shroud: "upper", Tube: "upper", GlowCyan: "upper", Receiver: "lower", Frame: "lower", Optic: "lower", Pump: "lower", Glow3: "lower", Glow2: "lower", OpticGlass: "lower", Grip: "attach", Trigger: "attach", Stock: "attach" }, hide: [] },
         ptl: { label: "PLATINUM LASER \u2014 Voidstrider bullpup laser", base: "rifle", bd: 1, leg: 1, lfx: 1, env: 0.82, cls: "ar", gcol: 11559167, fcol: 11559167, gcol2: 5305592, gcol3: 12611839, shell: 12095743, shellA: 0.22, anchor: [-655, -215], lt: [-330, -135], muzzle: [0, 0], sight: [-655, 83], auto: 1, flash: 1.6, mag: 30, rate: 9, mech: "none", carry: { GlassTubes: "Magazine", Glow3: "Magazine" }, parts: { Magazine: "mag", Trigger: "trigger" }, groups: { Front: "upper", Nose: "upper", Barrel: "upper", Torch: "upper", Frame: "upper", Receiver: "lower", Cables: "lower", Stock: "lower", Optic: "lower", GlowCyan: "lower", Glow2: "lower", OpticGlass: "lower", Magazine: "attach", Grip: "attach", Trigger: "attach", GlassTubes: "attach", Glow3: "attach" }, hide: [] },
         pkp: { label: "PACKIN PISTUL \u2014 winged energy pistol", base: "pistol", pistolClass: 1, bd: 1, leg: 1, lfx: 1, env: 0.72, cls: "hcannon", ltf: [-4e-4, 0.2701, -0.0491], gcol: 3207392, fcol: 3207392, anchor: [-235, -85], muzzle: [0, 0], sight: [-268, 49.5], auto: 0, flash: 0.9, mag: 12, rate: 3, mech: "none", parts: { Trigger: "trigger" }, groups: { Muzzle: "upper", Collar: "upper", Slide: "upper", Pods: "upper", Shell: "lower", Plate: "lower", GlowCyan: "lower", Frame: "attach", Trigger: "attach", Grip: "attach" }, hide: [] },
