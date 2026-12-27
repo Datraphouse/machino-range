@@ -53337,6 +53337,14 @@ void main(){ vec4 t = vI == 1 ? texture(uF, vU) : texture(uS, vU); if (t.a < .45
         shot() {
           if (SC) SC.shot();
         },
+        duck(k, at2 = 0) {
+          if (!SC || !on || document.hidden) return;
+          const g = SC.vol.gain, t = SC.ac.currentTime + at2, v = vol * vol;
+          g.cancelScheduledValues(t);
+          g.setTargetAtTime(v * (1 - 0.6 * k), t, 0.015);
+          g.setTargetAtTime(v, t + 0.45, 0.35);
+        },
+        // explosions push the music down for a moment
         toggle() {
           on = !on;
           apply();
@@ -53407,6 +53415,7 @@ void main(){ vec4 t = vI == 1 ? texture(uF, vU) : texture(uS, vU); if (t.a < .45
       m.fftSize = 32768;
       CEIL.connect(m);
       window.__sfxMet = m;
+      window.__sfxCeil = CEIL;
     }
     VERB = AC.createConvolver();
     const len = AC.sampleRate * 2.4, ir = AC.createBuffer(2, len, AC.sampleRate);
@@ -53438,6 +53447,22 @@ void main(){ vec4 t = vI == 1 ? texture(uF, vU) : texture(uS, vU); if (t.a < .45
       mk.gain.value = 0.55;
       pre.connect(ws).connect(gc).connect(mk).connect(OUT);
       GUN = pre;
+    }
+    BLAST = AC.createGain();
+    BLAST.gain.value = 0.95;
+    {
+      const hp = AC.createBiquadFilter();
+      hp.type = "highpass";
+      hp.frequency.value = 24;
+      const lo = AC.createBiquadFilter();
+      lo.type = "lowshelf";
+      lo.frequency.value = 85;
+      lo.gain.value = 0.5;
+      const hi = AC.createBiquadFilter();
+      hi.type = "highshelf";
+      hi.frequency.value = 1800;
+      hi.gain.value = 5;
+      BLAST.connect(hp).connect(lo).connect(hi).connect(LIM);
     }
     loadSamples();
     mythLoad();
@@ -53608,6 +53633,7 @@ void main(){ vec4 t = vI == 1 ? texture(uF, vU) : texture(uS, vU); if (t.a < .45
     for (const c of CATS) for (const k of ["a", "b", "tail", "sci"]) ld("c_" + c + "_" + k, "sfx/cat/" + c + "_" + k + ".wav");
     for (const [k, e] of Object.entries(CATF)) ld("f_" + k, "sfx/cat/f_" + k + "." + e);
     for (const k of WORLD) ld("x_" + k, "sfx/cat/" + k + ".wav");
+    for (const k of BOOMS) ld("b_" + k, "sfx/boom/" + k + ".wav");
     for (const k of MOVE) ld("m_" + k, "sfx/move/" + k + ".wav");
   }
   function lay(key, rate, gain, at2, lp, send) {
@@ -53802,13 +53828,62 @@ void main(){ vec4 t = vI == 1 ? texture(uF, vU) : texture(uS, vU); if (t.a < .45
     }
     (R[k] || R.click)();
   }
-  var AC, OUT, VERB, GUN, rnd, NB, crack, tail, crackle, R, hash2, CLS, energy, SAMP, POOL, BASE_RATE, PUNCH, FOLEY, FAM, CUR, ENER, CURG, MYS, MYB, CATS, CATP, CATF, MOVE, WORLD, PREP, LASTSTEP, FL, SFX_KEYS;
+  function pickB(c, n) {
+    let i;
+    do {
+      i = Math.floor(Math.random() * n);
+    } while (n > 1 && i === BLAST_L[c]);
+    BLAST_L[c] = i;
+    return "b_" + c + i;
+  }
+  function sfxBoom(d = 12, pan = 0, K = 1, vol2 = 1) {
+    if (!AC || !BLAST || !MYB.b_b0) return false;
+    const t = AC.currentTime, at2 = Math.min(0.3, d / 343), far = Math.min(1, Math.max(0, (d - 22) / 55)), lev = vol2 * Math.min(1.1, 0.62 + 0.38 * K) / (1 + Math.pow(d / 75, 1.5)), rate = Math.min(1.18, Math.max(0.84, 1.2 - 0.24 * K));
+    while (BLAST_T.length && t - BLAST_T[0] > 1.2) BLAST_T.shift();
+    const busy = BLAST_T.length;
+    if (busy && t - BLAST_T[busy - 1] < 0.045) return true;
+    BLAST_T.push(t);
+    const P = AC.createStereoPanner();
+    P.pan.value = Math.max(-0.75, Math.min(0.75, pan * 0.8));
+    P.connect(BLAST);
+    const one = (key, r, g2, dt, lp) => {
+      const buf = MYB[key];
+      if (!buf || g2 < 0.02) return;
+      const s = AC.createBufferSource();
+      s.buffer = buf;
+      s.playbackRate.value = r * rnd(0.035);
+      const a = AC.createGain();
+      a.gain.value = g2 * lev;
+      let n = s;
+      if (lp < 16e3) {
+        const f = AC.createBiquadFilter();
+        f.type = "lowpass";
+        f.frequency.value = lp;
+        f.Q.value = 0.3;
+        n.connect(f);
+        n = f;
+      }
+      n.connect(a).connect(P);
+      s.start(t + at2 + dt);
+    };
+    one(pickB("b", 4), rate, 1 - 0.65 * far, 0, 18e3 / (1 + Math.pow(d / 26, 1.6)));
+    one(pickB("f", 2), rate, 0.9 * far, 0, 2e4);
+    if (busy < 4) one(pickB("t", 3), rate * 0.97, 0.42 * (1 - busy * 0.18), 0.07, 2e4);
+    if (busy < 3) one(pickB("d", 3), 1.02, 0.5 * (1 - far) * Math.min(1, K), 0.34 + 0.12 * Math.random(), 2e4);
+    const du = Math.min(1, lev) * (1 - 0.5 * far), g = OUT.gain;
+    g.cancelScheduledValues(t);
+    g.setTargetAtTime(0.8 * (1 - 0.6 * du), t + at2, 0.012);
+    g.setTargetAtTime(0.8, t + at2 + 0.4, 0.28);
+    return { at: at2, du };
+  }
+  var AC, OUT, VERB, GUN, BLAST, rnd, NB, crack, tail, crackle, R, hash2, CLS, energy, SAMP, POOL, BASE_RATE, PUNCH, FOLEY, FAM, CUR, ENER, CURG, MYS, MYB, CATS, CATP, CATF, MOVE, WORLD, PREP, LASTSTEP, FL, BOOMS, BLAST_T, BLAST_L, SFX_KEYS;
   var init_sfx = __esm({
     "src/sfx.js"() {
       AC = null;
       OUT = null;
       VERB = null;
       GUN = null;
+      BLAST = null;
       rnd = (a = 0.04) => 1 + (Math.random() * 2 - 1) * a;
       NB = null;
       crack = (at2, f = 5e3, gain = 0.6) => noise(at2, { dur: 8e-3, f, type: "highpass", gain, a: 3e-4, curve: 1.5, send: 0.05 });
@@ -55099,6 +55174,9 @@ void main(){ vec4 t = vI == 1 ? texture(uF, vU) : texture(uS, vU); if (t.a < .45
       PREP = /* @__PURE__ */ new Map();
       LASTSTEP = -1;
       FL = { on: false };
+      BOOMS = ["b0", "b1", "b2", "b3", "t0", "t1", "t2", "d0", "d1", "d2", "f0", "f1"];
+      BLAST_T = [];
+      BLAST_L = {};
       SFX_KEYS = Object.keys(R);
     }
   });
@@ -61801,14 +61879,21 @@ measured ${marks[0].distanceTo(marks[1]).toFixed(2)} m` : "") + "\n\n" + gunStat
         }
       }
       var BOOM = window.__boom = createBoomFX(scene, camera, { ground: groundAt, sun, light: lightGet, free: lightPut, low: () => QUAL === "low" });
+      var BPV = new Vector3();
       function blast(p, g, K2 = 1, o = {}) {
-        if (o.quiet) {
-        } else if (o.snd) sfx2(o.snd);
-        else sfxMyth(g, "impact");
+        const d = p.distanceTo(camera.position), pan = BPV.copy(p).applyMatrix4(camera.matrixWorldInverse).x / Math.max(1, d);
+        const b = sfxBoom(d, pan, K2, o.quiet ? 0.7 : 1);
+        if (b && b.du) music.duck(b.du, b.at);
+        else if (!b && !o.quiet) {
+          if (o.snd) sfx2(o.snd);
+          else sfxMyth(g, "impact");
+        }
         BOOM.blast(p, K2, o);
-        const d = p.distanceTo(camera.position), R4 = 14 + 6 * K2;
+        const R4 = 14 + 6 * K2;
         if (d < R4) shakeBlast((1 - d / R4) * Math.min(1.3, 0.5 + 0.5 * K2));
       }
+      window.__blast = blast;
+      window.__sfxQA = { sfx: sfx2, sfxGun, sfxBoom };
       var BOOMK = (g) => gunCls(g) === "launcher" ? 1.35 : MICRO.includes(g) ? 0.85 : 1.05;
       var hitN = (R4) => R4 && R4.h && R4.h.face ? R4.h.face.normal.clone().transformDirection(R4.h.object.matrixWorld) : null;
       function shakeBlast(k) {
