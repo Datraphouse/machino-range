@@ -60012,25 +60012,25 @@ measured ${marks[0].distanceTo(marks[1]).toFixed(2)} m` : "") + "\n\n" + gunStat
         return s.map(([n, w]) => [n, w / t]);
       }
       var eight = (f, r) => [["mx_omni_run_" + (f > 0 ? "f" : f < 0 ? "b" : "") + (r > 0 ? "r" : r < 0 ? "l" : ""), 1]];
-      var PST = (f, r) => four(f, r, "mx_pistol_run", "mx_pistol_back", "mx_pistol_left", "mx_pistol_right");
+      var PST = (f, r) => eight(f, r).map(([n, w]) => [n, w, "mx_pistol_run"]);
       function plan(f, r) {
         const ck = S.ck || 0;
         if (ck < 0.02) return planRaw(f, r, false);
         if (ck > 0.98) return planRaw(f, r, true);
         const a = planRaw(f, r, false), b = planRaw(f, r, true);
-        return { set: [...a.set.map(([n, w]) => [n, w * (1 - ck)]), ...b.set.map(([n, w]) => [n, w * ck])], V: a.V + (b.V - a.V) * ck, arms: ck < 0.5 ? a.arms : b.arms };
+        return { set: [...a.set.map(([n, w, u]) => [n, w * (1 - ck), u]), ...b.set.map(([n, w, u]) => [n, w * ck, u])], V: a.V + (b.V - a.V) * ck, arms: ck < 0.5 ? a.arms : b.arms };
       }
       function planRaw(f, r, crouch) {
         const pist = K(S.gun) === "pistol", hot = aiming() || S.trigger;
         if (crouch) return { set: f > 0 && r && clips.mx_crouch_fl ? [[r > 0 ? "mx_crouch_fr" : "mx_crouch_fl", 1]] : four(f, r, "mx_crouch_fwd", "mx_crouch_back", "mx_crouch_left", "mx_crouch_right"), V: LOCO.crouch, arms: !pist };
         if (S.sprint) {
-          if (f > 0 && !r) return { set: [[pist ? "mx_pistol_run" : "mx_rifle_sprint", 1]], V: LOCO.sprint, arms: true };
+          if (f > 0 && !r) return { set: [["mx_rifle_sprint", 1, pist ? "mx_pistol_run" : void 0]], V: LOCO.sprint, arms: true };
           return { set: pist ? PST(f, r) : eight(f, r), V: LOCO.sprintSide, arms: true };
         }
         if (S.ads) return pist ? { set: four(f, r, "mx_pistol_walk", "mx_pistol_back", "mx_pistol_left", "mx_pistol_right"), V: LOCO.adsPistol, arms: true } : { set: four(f, r, "mx_walk_fwd", "mx_walk_back", "mx_walk_left", "mx_walk_right"), V: LOCO.ads, arms: true };
         return { set: pist ? PST(f, r) : eight(f, r), V: pist ? LOCO.jogPistol : LOCO.jog, arms: !hot };
       }
-      var LOCO = { jog: 4.41, jogPistol: 4.41, sprint: 6.6, sprintSide: 6.6, ads: 2.2, adsPistol: 2.2, crouch: 2.03 };
+      var LOCO = { jog: 5.15, jogPistol: 5.15, sprint: 7.75, sprintSide: 7.75, ads: 2.2, adsPistol: 2.2, crouch: 2.35 };
       function upperPose() {
         const k = K(S.gun);
         if (!S.gun) return "mx_rifle_idle";
@@ -60076,9 +60076,9 @@ measured ${marks[0].distanceTo(marks[1]).toFixed(2)} m` : "") + "\n\n" + gunStat
             }
             target = MathUtils.clamp(P.V / sv, 0.75, 2) * sv;
             S.phase = (S.phase + dt * (S.vel.length() / sv) * si) % 1;
-            for (const [n, w] of P.set) {
+            for (const [n, w, u] of P.set) {
               pose(mixer.clipAction(lower(n)), "lo", w, 9).loco = true;
-              if (P.arms) pose(mixer.clipAction(upper(n)), "up", w, 9).loco = true;
+              if (P.arms) pose(mixer.clipAction(upper(u || n)), "up", w, 9).loco = true;
             }
             armsLoco = P.arms;
             legsMove = true;
@@ -60152,9 +60152,9 @@ measured ${marks[0].distanceTo(marks[1]).toFixed(2)} m` : "") + "\n\n" + gunStat
       }
       var HU = 0.0254;
       var MV = {
-        walk: 173.5 * HU,
-        sprint: 260 * HU,
-        crouch: 80 * HU,
+        walk: 5.15,
+        sprint: 7.75,
+        crouch: 2.35,
         accel: 10,
         friction: 6,
         stopSpd: 100 * HU,
@@ -60182,11 +60182,11 @@ measured ${marks[0].distanceTo(marks[1]).toFixed(2)} m` : "") + "\n\n" + gunStat
         wbWin: 0.14,
         airCap: 60 * HU,
         airAccel: 14,
-        slideMin: 200 * HU,
+        slideMin: 232 * HU,
         slideAirH: 90 * HU,
         slideAirV: 200 * HU,
         slideBoost: 150 * HU,
-        slideCap: 400 * HU,
+        slideCap: 460 * HU,
         slideCD: 2,
         slideFlat: 0.95,
         slideFric: 1.25,
@@ -62469,7 +62469,7 @@ measured ${marks[0].distanceTo(marks[1]).toFixed(2)} m` : "") + "\n\n" + gunStat
           const sp = Math.hypot(S.vel.x, S.vel.z), grounded = !S.airborne && S.move !== "slide" && !S.climbing && !S.dead;
           if (grounded && sp > 0.6) {
             S.stepAcc = (S.stepAcc || 0) + sp * dt;
-            const stride = S.crouch ? 0.75 : S.sprint ? 1.7 : 1.25;
+            const stride = S.crouch ? 0.82 : S.sprint ? 1.85 : 1.36;
             if (S.stepAcc >= stride) {
               S.stepAcc = 0;
               if (S.crouch) sfxMove("crouchstep", 0.6);
