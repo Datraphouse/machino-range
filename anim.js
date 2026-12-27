@@ -45620,6 +45620,14 @@ void main(){ vec4 t = vI == 1 ? texture(uF, vU) : texture(uS, vU); if (t.a < .45
     }
   });
 
+  // src/adsfit.json
+  var adsfit_default;
+  var init_adsfit = __esm({
+    "src/adsfit.json"() {
+      adsfit_default = { rifle: { sy: 0, avf: 13, clean: 1 }, shotgun: { sy: 0, avf: 13, clean: 1 }, charge: { sy: 0, avf: 32, win: 1 }, pistol: { sy: 0.053, avf: 30, clean: 1 }, revolver: { sy: 0, avf: 13, clean: 1 }, reissue: { sy: 0, avf: 30, win: 1 }, defender: { sy: 0, avf: 20, clean: 1 }, trusted: { sy: -2e-3, avf: 13, clean: 1 }, peb: { sy: 0, avf: 13, clean: 1 }, response: { sy: 4e-3, avf: 17, clean: 1 }, hvr: { sy: 2e-3, avf: 17, clean: 1 }, cba: { sy: 6e-3, avf: 17, clean: 1 }, ae9: { sy: 0, avf: 26, win: 1 }, utr: { sy: -2e-3, avf: 17, clean: 1 }, hxr: { sy: -8e-3, avf: 17, clean: 1 }, cmp: { sy: 0.01, avf: 20, clean: 1 }, bps: { sy: 4e-3, avf: 18.8, clean: 1 }, cga: { sy: 2e-3, avf: 13, clean: 1 }, odr: { sy: 0, avf: 16.6, clean: 1 }, src: { sy: 0, avf: 14.5, clean: 1 }, cgu: { sy: 2e-3, avf: 20, clean: 1 }, cdb: { sy: 0.01, avf: 20, clean: 1 }, fam: { sy: 0, avf: 32, win: 1 }, harrow: { sy: 0, avf: 13, clean: 1 }, b11: { sy: 6e-3, avf: 13, clean: 1 }, lmu: { sy: 4e-3, avf: 13, clean: 1 }, hts: { sy: 6e-3, avf: 20, clean: 1 }, hpp: { sy: 0.02, avf: 20, clean: 1 }, tkd: { sy: 0, avf: 13, clean: 1 }, six: { sy: -2e-3, avf: 13, clean: 1 }, ddn: { sy: 2e-3, avf: 17, clean: 1 }, bfb: { sy: -2e-3, avf: 20, clean: 1 }, dgs: { sy: 2e-3, avf: 13, clean: 1 }, mag: { sy: 0, avf: 13, clean: 1 }, ped: { sy: 2e-3, avf: 13, clean: 1 }, bal: { sy: 6e-3, avf: 17, clean: 1 }, hmb: { sy: 0, avf: 13, clean: 1 }, tim: { sy: 0, avf: 13, clean: 1 }, wkb: { sy: 0, avf: 13, clean: 1 }, wdc: { sy: -2e-3, avf: 13, clean: 1 }, anr: { sy: 0, avf: 13.5, clean: 1 }, bdg: { sy: 0, avf: 13.4, clean: 1 }, cob: { sy: 6e-3, avf: 13, clean: 1 }, cyc: { sy: 0, avf: 13, clean: 1 }, dog: { sy: 0, avf: 13, clean: 1 }, dom: { sy: 2e-3, avf: 13, clean: 1 }, hgl: { sy: 0, avf: 13, clean: 1 }, hns: { sy: 0, avf: 34, win: 1 }, hyl: { sy: 6e-3, avf: 13, clean: 1 }, jir: { sy: 0, avf: 13, clean: 1 }, kbl: { sy: 4e-3, avf: 20, clean: 1 }, lot: { sy: 4e-3, avf: 13, clean: 1 }, ltm: { sy: -2e-3, avf: 13, clean: 1 }, lzb: { sy: 0, avf: 30, win: 1 }, mam: { sy: 4e-3, avf: 13, clean: 1 }, pat: { avf: 26, win: 1 }, rbz: { sy: -0.01, avf: 13.5, clean: 1 }, rwb: { sy: 4e-3, avf: 14.4, clean: 1 }, shi: { sy: 6e-3, avf: 13, clean: 1 }, spz: { sy: 0, avf: 13, clean: 1 }, thc: { sy: -0.024, avf: 13, clean: 1 }, tmk: { sy: 0, avf: 29, win: 1 }, vgd: { sy: 0, avf: 13, clean: 1 }, wke: { sy: 6e-3, avf: 13, clean: 1 }, kgc: { sy: 0.01, avf: 17, clean: 1 }, ems: { sy: 6e-3, avf: 20, clean: 1 }, bhn: { sy: 0, avf: 13, clean: 1 }, lsk: { sy: 4e-3, avf: 17, clean: 1 }, ppc: { sy: 0.01, avf: 20, clean: 1 }, pbx: { avf: 26, win: 1 }, rgl: { avf: 26, win: 1 }, aac: { avf: 26, win: 1 }, bct: { avf: 26, win: 1 }, cpk: { sy: 0, avf: 13, clean: 1 }, dch: { avf: 26, win: 1 }, dyb: { sy: 0, avf: 13, clean: 1 }, fwk: { sy: -6e-3, avf: 20, clean: 1 }, gry: { sy: -6e-3, avf: 16.6, clean: 1 }, mgc: { sy: 0, avf: 34, win: 1 }, smr: { sy: 4e-3, avf: 17, clean: 1 }, obr: { sy: 4e-3, avf: 17, clean: 1 }, tmu: { sy: 4e-3, avf: 17, clean: 1 }, cif: { avf: 26, win: 1 }, csw: { sy: 6e-3, avf: 17, clean: 1 }, gbl: { sy: 0.01, avf: 17, clean: 1 }, cqc: { sy: 0.024, avf: 17, clean: 1 }, bmx: { sy: 0, avf: 13, clean: 1 }, srk: { sy: 6e-3, avf: 20, clean: 1 }, vk3: { sy: 4e-3, avf: 17, clean: 1 }, sho: { sy: 0.01, avf: 20, clean: 1 }, rfd: { sy: 6e-3, avf: 17, clean: 1 }, rsh: { sy: 6e-3, avf: 20, clean: 1 }, phm: { sy: 6e-3, avf: 17, clean: 1 }, prd: { sy: -6e-3, avf: 24.4, clean: 1 }, pdw: { sy: -6e-3, avf: 17, clean: 1 }, ptb: { sy: 0, avf: 13, clean: 1 }, ptl: { sy: 2e-3, avf: 16.7, clean: 1 }, pkp: { sy: 0, avf: 17, clean: 1 }, otb: { sy: 0, avf: 13, clean: 1 }, nmg: { sy: 8e-3, avf: 20, clean: 1 }, nob: { sy: -0.01, avf: 21.8, clean: 1 }, mtd: { sy: 4e-3, avf: 20, clean: 1 }, lkc: { sy: 0.012, avf: 13.8, clean: 1 }, lbt: { sy: 0.01, avf: 13, clean: 1 }, kgp: { sy: -4e-3, avf: 14, clean: 1 }, jsm: { sy: 4e-3, avf: 20.2, clean: 1 }, jkg: { sy: 0, avf: 30, win: 1 }, imc: { avf: 26, win: 1 }, hgg: { sy: 0, avf: 28, win: 1 }, gti: { sy: -2e-3, avf: 13, clean: 1 }, gdn: { sy: 0, avf: 26, win: 1 }, fou: { sy: 0.01, avf: 13, clean: 1 }, ftl: { sy: 0, avf: 32, win: 1 }, ddo: { sy: -8e-3, avf: 20, clean: 1 }, dgm: { sy: 6e-3, avf: 17, clean: 1 }, cnb: { sy: -4e-3, avf: 20, clean: 1 }, brb: { sy: 0.028, avf: 20, clean: 1 }, bdl: { sy: 0.016, avf: 29.5, clean: 1 }, bkc: { sy: 4e-3, avf: 13, clean: 1 }, bcb: { sy: 0.01, avf: 13.6, clean: 1 }, ana: { sy: -0.012, avf: 13, clean: 1 }, art: { sy: -6e-3, avf: 13, clean: 1 }, vov: { sy: 0, avf: 26, win: 1 }, sht: { avf: 26, win: 1 }, stn: { avf: 26, win: 1 }, azz: { sy: 0.012, avf: 13, clean: 1 }, bel: { avf: 26, win: 1 }, bls: { sy: 8e-3, avf: 20, clean: 1 }, hol: { avf: 26, win: 1 }, ezm: { sy: 0.012, avf: 20.4, clean: 1 }, crs: { sy: 0, avf: 13.2, clean: 1 }, cel: { avf: 26, win: 1 }, asm: { sy: 2e-3, avf: 13, clean: 1 }, hpt: { avf: 26, win: 1 }, pain: { sy: 0, avf: 13, clean: 1 }, ofb: { sy: 0, avf: 13, clean: 1 }, mxs: { sy: 4e-3, avf: 18.2, clean: 1 }, lcf: { sy: 2e-3, avf: 13, clean: 1 }, r3v: { avf: 26, win: 1 }, pkh: { avf: 26, win: 1 }, lhu: { sy: 6e-3, avf: 20, clean: 1 }, lbs: { sy: -0.01, avf: 14.6, clean: 1 }, irbk: { sy: -6e-3, avf: 13, clean: 1 }, icn: { avf: 26, win: 1 }, atm: { avf: 26, win: 1 }, bby: { sy: 0, avf: 32, win: 1 }, mna: { sy: 0, avf: 26, win: 1 }, mgj: { sy: 0.012, avf: 20, clean: 1 }, fcb: { sy: 2e-3, avf: 13, clean: 1 } };
+    }
+  });
+
   // node_modules/three/examples/jsm/utils/SkeletonUtils.js
   function clone(source) {
     const sourceLookup = /* @__PURE__ */ new Map();
@@ -45871,8 +45879,8 @@ void main(){ vec4 t = vI == 1 ? texture(uF, vU) : texture(uS, vU); if (t.a < .45
         x.lineWidth = Math.max(1.6, R4 * 7e-3);
         x.beginPath();
         for (let i = 0; i <= 48; i++) {
-          const a = i / 48 * Math.PI * 2, rr3 = R4 * (0.13 + 0.035 * Math.max(0, Math.sin(a * 6 - Math.PI / 2)));
-          x[i ? "lineTo" : "moveTo"](cx + rr3 * Math.cos(a), cy + rr3 * Math.sin(a));
+          const a = i / 48 * Math.PI * 2, rr4 = R4 * (0.13 + 0.035 * Math.max(0, Math.sin(a * 6 - Math.PI / 2)));
+          x[i ? "lineTo" : "moveTo"](cx + rr4 * Math.cos(a), cy + rr4 * Math.sin(a));
         }
         x.stroke();
         C(R4 * 0.01 + 1.5);
@@ -45900,8 +45908,8 @@ void main(){ vec4 t = vI == 1 ? texture(uF, vU) : texture(uS, vU); if (t.a < .45
         x.lineWidth = Math.max(1.4, R4 * 6e-3);
         x.beginPath();
         for (let i = 0; i <= 8; i++) {
-          const a = -Math.PI / 2 + i * Math.PI / 4, rr3 = i % 2 ? R4 * 0.04 : R4 * 0.16;
-          x[i ? "lineTo" : "moveTo"](cx + rr3 * Math.cos(a), cy + rr3 * Math.sin(a));
+          const a = -Math.PI / 2 + i * Math.PI / 4, rr4 = i % 2 ? R4 * 0.04 : R4 * 0.16;
+          x[i ? "lineTo" : "moveTo"](cx + rr4 * Math.cos(a), cy + rr4 * Math.sin(a));
         }
         x.stroke();
         C(R4 * 0.24);
@@ -45975,8 +45983,8 @@ void main(){ vec4 t = vI == 1 ? texture(uF, vU) : texture(uS, vU); if (t.a < .45
         for (const s of [-1, 1]) {
           x.beginPath();
           for (let i = 0; i <= 20; i++) {
-            const a = i / 20 * Math.PI * 1.6, rr3 = R4 * (0.04 + i * 6e-3);
-            x[i ? "lineTo" : "moveTo"](cx + s * (R4 * 0.06 + rr3 * Math.cos(a)), cy - rr3 * Math.sin(a) * 0.8);
+            const a = i / 20 * Math.PI * 1.6, rr4 = R4 * (0.04 + i * 6e-3);
+            x[i ? "lineTo" : "moveTo"](cx + s * (R4 * 0.06 + rr4 * Math.cos(a)), cy - rr4 * Math.sin(a) * 0.8);
           }
           x.stroke();
         }
@@ -46519,7 +46527,7 @@ void main(){ vec4 t = vI == 1 ? texture(uF, vU) : texture(uS, vU); if (t.a < .45
     }
     function screen(off, a, t) {
       const H = 0.62 * Math.min(w, h), W = H * 1.12, cx = w / 2, cy = h / 2, ox = cx + off[0], oy = cy + off[1], r = H * 0.08;
-      const rr3 = (X, Y, ww, hh, rad) => {
+      const rr4 = (X, Y, ww, hh, rad) => {
         x.beginPath();
         x.moveTo(X + rad, Y);
         x.arcTo(X + ww, Y, X + ww, Y + hh, rad);
@@ -46532,11 +46540,11 @@ void main(){ vec4 t = vI == 1 ? texture(uF, vU) : texture(uS, vU); if (t.a < .45
       x.fillStyle = "#060806";
       x.fillRect(0, 0, w, h);
       x.globalCompositeOperation = "destination-out";
-      rr3(ox - W / 2, oy - H / 2, W, H, r);
+      rr4(ox - W / 2, oy - H / 2, W, H, r);
       x.fill();
       x.globalCompositeOperation = "source-over";
       x.save();
-      rr3(ox - W / 2, oy - H / 2, W, H, r);
+      rr4(ox - W / 2, oy - H / 2, W, H, r);
       x.clip();
       x.fillStyle = "rgba(30,255,80,0.16)";
       x.fillRect(0, 0, w, h);
@@ -46586,7 +46594,7 @@ void main(){ vec4 t = vI == 1 ? texture(uF, vU) : texture(uS, vU); if (t.a < .45
       x.restore();
       x.strokeStyle = "rgba(40,60,40,0.9)";
       x.lineWidth = 6;
-      rr3(ox - W / 2, oy - H / 2, W, H, r);
+      rr4(ox - W / 2, oy - H / 2, W, H, r);
       x.stroke();
       x.globalAlpha = 1;
     }
@@ -46829,7 +46837,7 @@ void main(){ vec4 t = vI == 1 ? texture(uF, vU) : texture(uS, vU); if (t.a < .45
     }
     function shapePath2(sh, cx, cy, W, H) {
       x.beginPath();
-      const rr3 = (X, Y, ww, hh, rad) => {
+      const rr4 = (X, Y, ww, hh, rad) => {
         x.moveTo(X + rad, Y);
         x.arcTo(X + ww, Y, X + ww, Y + hh, rad);
         x.arcTo(X + ww, Y + hh, X, Y + hh, rad);
@@ -46841,8 +46849,8 @@ void main(){ vec4 t = vI == 1 ? texture(uF, vU) : texture(uS, vU); if (t.a < .45
         pts.forEach(([a, b], i) => i ? x.lineTo(cx + a * W / 2, cy + b * H / 2) : x.moveTo(cx + a * W / 2, cy + b * H / 2));
         x.closePath();
       };
-      if (sh === "capsule") rr3(cx - W / 2, cy - H / 2, W, H, H / 2);
-      else if (sh === "rect") rr3(cx - W / 2, cy - H / 2, W, H, H * 0.12);
+      if (sh === "capsule") rr4(cx - W / 2, cy - H / 2, W, H, H / 2);
+      else if (sh === "rect") rr4(cx - W / 2, cy - H / 2, W, H, H * 0.12);
       else if (sh === "round") x.ellipse(cx, cy, H / 2, H / 2, 0, 0, 7);
       else if (sh === "hex") poly([[-1, 0], [-0.55, -1], [0.55, -1], [1, 0], [0.55, 1], [-0.55, 1]]);
       else if (sh === "oct") poly([[-1, -0.45], [-0.7, -1], [0.7, -1], [1, -0.45], [1, 0.45], [0.7, 1], [-0.7, 1], [-1, 0.45]]);
@@ -47387,6 +47395,11 @@ void main(){ vec4 t = vI == 1 ? texture(uF, vU) : texture(uS, vU); if (t.a < .45
     "src/sights.js"() {
       init_scopes();
       STYLE = {
+        mam: "holo",
+        thc: "holo",
+        jsm: "holo",
+        kbl: "holo",
+        wke: "holo",
         prd: "dot",
         pdw: "dot",
         ptb: "dot",
@@ -47402,7 +47415,6 @@ void main(){ vec4 t = vI == 1 ? texture(uF, vU) : texture(uS, vU); if (t.a < .45
         lkc: "irons",
         lbt: "irons",
         kgp: "irons",
-        jsm: "irons",
         jkg: "irons",
         imc: "holo",
         hgg: "scope",
@@ -50296,7 +50308,7 @@ void main(){ vec4 t = vI == 1 ? texture(uF, vU) : texture(uS, vU); if (t.a < .45
         pts.forEach(([a, b], i) => i ? S.lineTo(...r(a, b)) : S.moveTo(...r(a, b)));
         S.closePath();
       };
-      const rr3 = (rad) => {
+      const rr4 = (rad) => {
         const x0 = -w / 2, y0 = -h / 2;
         S.moveTo(x0 + rad, y0);
         S.lineTo(x0 + w - rad, y0);
@@ -50308,8 +50320,8 @@ void main(){ vec4 t = vI == 1 ? texture(uF, vU) : texture(uS, vU); if (t.a < .45
         S.lineTo(x0, y0 + rad);
         S.quadraticCurveTo(x0, y0, x0 + rad, y0);
       };
-      if (sk.shape === "capsule") rr3(h / 2 * 0.999);
-      else if (sk.shape === "rect") rr3(h * 0.12);
+      if (sk.shape === "capsule") rr4(h / 2 * 0.999);
+      else if (sk.shape === "rect") rr4(h * 0.12);
       else if (sk.shape === "round") S.absellipse(0, 0, w / 2, h / 2, 0, Math.PI * 2);
       else if (sk.shape === "hex") poly([[-1, 0], [-0.55, -1], [0.55, -1], [1, 0], [0.55, 1], [-0.55, 1]]);
       else if (sk.shape === "oct") poly([[-1, -0.45], [-0.7, -1], [0.7, -1], [1, -0.45], [1, 0.45], [0.7, 1], [-0.7, 1], [-1, 0.45]]);
@@ -50660,10 +50672,10 @@ void main(){ vec4 t = vI == 1 ? texture(uF, vU) : texture(uS, vU); if (t.a < .45
           }
         }, col, lwB * s);
         if (extra.reload >= 0 && extra.reload < 1) {
-          const rr3 = Math.max(G + L + 8 * s, 22 * s);
+          const rr4 = Math.max(G + L + 8 * s, 22 * s);
           stroke(() => {
             x.beginPath();
-            x.arc(cx, cy, rr3, -Math.PI / 2, -Math.PI / 2 + extra.reload * Math.PI * 2);
+            x.arc(cx, cy, rr4, -Math.PI / 2, -Math.PI / 2 + extra.reload * Math.PI * 2);
             x.stroke();
           }, `rgba(255,255,255,${0.8 * A})`, 2 * s);
         }
@@ -51194,7 +51206,7 @@ void main(){ vec4 t = vI == 1 ? texture(uF, vU) : texture(uS, vU); if (t.a < .45
       }));
       const cf = C.GUNS[g] || {}, col = cf.rcol ? cf.rcol : g === "harrow" ? 16754712 : g === "src" ? 3203264 : cf.purple ? 11563263 : cf.energy && cf.fcol ? cf.fcol : 16726568;
       const sty = sightStyle(g, opt, !!FPG[g].scope);
-      OPT[g] = { lenses, dots, om, holo, style: sty === "win" && NOTUN.has(g) ? "holo" : sty, col };
+      OPT[g] = { lenses, dots, om, holo, glass: om.filter((m) => /Glass|Lens/.test(m.name)).concat(lenses), style: FPG[g].win ? "win" : sty === "win" && NOTUN.has(g) ? "holo" : sty, col };
     }
     function eul(p, y, r) {
       return new Quaternion().setFromEuler(new Euler(p, y, r, "YXZ"));
@@ -51216,9 +51228,10 @@ void main(){ vec4 t = vI == 1 ? texture(uF, vU) : texture(uS, vU); if (t.a < .45
       vmCam.aspect = w / h;
       vmCam.updateProjectionMatrix();
     };
+    const zl = () => F.zl || 1;
     out.fov = () => {
       const g = S.gun, sp = 7 * MathUtils.clamp(F.sprint, 0, 1.1) * (1 - F.ads);
-      return (g ? lerp2(72, 2 * Math.atan(Math.tan(36 * Math.PI / 180) / FPG[g].zoom) * 180 / Math.PI, F.ads) : 72) + sp;
+      return (g ? lerp2(72, 2 * Math.atan(Math.tan(36 * Math.PI / 180) / (FPG[g].zoom * zl())) * 180 / Math.PI, F.ads) : 72) + sp;
     };
     out.under = (th, gl) => {
       const k = Math.min(1, th + 0.35 * gl) * (0.9 + 0.1 * Math.sin(F.t * 43));
@@ -51367,11 +51380,11 @@ void main(){ vec4 t = vI == 1 ? texture(uF, vU) : texture(uS, vU); if (t.a < .45
       F.kick.y += F.kick.yv * dt;
       const pos = hipPos(g).lerp(adsPos(g), F.ads);
       const so = SIGHT[g].clone().applyQuaternion(QB).add(hipPos(g)), CONV = 12, hw = P.rsight ? 1 : 1 - F.ads;
-      let rp = Math.atan2(-so.y, CONV + so.z) * hw, ry = Math.atan2(so.x, CONV + so.z) * hw, rr3 = 0;
+      let rp = Math.atan2(-so.y, CONV + so.z) * hw, ry = Math.atan2(so.x, CONV + so.z) * hw, rr4 = 0;
       if (P.rsight) {
         rp = 0.015;
         ry = 0.035;
-        rr3 = -0.03;
+        rr4 = -0.03;
       }
       const add = (o, r, w) => {
         if (Math.abs(w) < 1e-4) return;
@@ -51380,7 +51393,7 @@ void main(){ vec4 t = vI == 1 ? texture(uF, vU) : texture(uS, vU); if (t.a < .45
         pos.z += o[2] * w;
         rp += r[0] * w;
         ry += r[1] * w;
-        rr3 += r[2] * w;
+        rr4 += r[2] * w;
       };
       {
         const sp = sprintOf(g);
@@ -51396,27 +51409,27 @@ void main(){ vec4 t = vI == 1 ? texture(uF, vU) : texture(uS, vU); if (t.a < .45
         pos.y += M2.pos[1] * c;
         pos.z += M2.pos[2];
         rp += M2.rot[0] * c;
-        rr3 += M2.rot[2] * c;
+        rr4 += M2.rot[2] * c;
       }
       add([0.05, -0.15, 0.05], [-0.55, 0.25, 0.6], F.climb);
       pos.y += Math.sin(F.cph) * 0.018 * F.climb;
-      rr3 += Math.sin(F.cph) * 0.05 * F.climb;
+      rr4 += Math.sin(F.cph) * 0.05 * F.climb;
       add([0.02, -0.13, 0.04], [-0.65, 0.1, 0.25], F.mant);
       ry += F.sway.x;
       rp += F.sway.y;
       pos.x -= F.sway.x * 0.12;
       pos.y -= F.sway.y * 0.1;
       pos.x -= F.inert.x * 4e-3 * (1 - 0.7 * F.ads);
-      rr3 -= F.inert.x * 0.018 * (1 - 0.7 * F.ads);
+      rr4 -= F.inert.x * 0.018 * (1 - 0.7 * F.ads);
       pos.z += F.inert.z * 3e-3 * (1 - 0.7 * F.ads);
       pos.x += Math.sin(F.bob) * 0.011 * bobA;
       pos.y += -Math.abs(Math.cos(F.bob)) * 9e-3 * bobA + 45e-4 * bobA;
-      rr3 += Math.sin(F.bob) * 0.022 * bobA;
+      rr4 += Math.sin(F.bob) * 0.022 * bobA;
       rp += Math.sin(2 * F.bob) * 0.012 * bobA;
       pos.x += Math.sin(F.bob) * 0.026 * sA;
       pos.y += (0.5 - c3) * 0.03 * sA;
       pos.z += (0.5 - c3) * 8e-3 * sA;
-      rr3 += Math.sin(F.bob - 0.35) * 0.1 * sA;
+      rr4 += Math.sin(F.bob - 0.35) * 0.1 * sA;
       ry += Math.sin(F.bob) * 0.06 * sA;
       rp += (c3 - 0.5) * 0.07 * sA;
       out.cam.y = ((0.5 - c3) * 0.014 * sA + (0.64 - Math.abs(Math.cos(F.bob))) * 4e-3 * bobA) * (1 - F.ads);
@@ -51431,7 +51444,7 @@ void main(){ vec4 t = vI == 1 ? texture(uF, vU) : texture(uS, vU); if (t.a < .45
       pos.z += F.rec[0];
       pos.y += F.rec[4];
       rp += F.rec[1];
-      rr3 += F.rec[2];
+      rr4 += F.rec[2];
       ry += F.rec[3];
       if (S.charging) {
         pos.z += 0.01;
@@ -51440,7 +51453,7 @@ void main(){ vec4 t = vI == 1 ? texture(uF, vU) : texture(uS, vU); if (t.a < .45
         pos.y -= 6e-3;
       }
       if (drawing) {
-        if (P.draw === "twirl") rr3 += (1 - sm(drawP, 0.1, 0.8)) * Math.PI * 2;
+        if (P.draw === "twirl") rr4 += (1 - sm(drawP, 0.1, 0.8)) * Math.PI * 2;
         if (P.draw === "flip") rp += (1 - sm(drawP, 0.1, 0.7)) * -1.2;
         if (P.draw === "heavy") rp += bump(drawP, 0.6, 0.78, 0.98) * 0.06;
       }
@@ -51451,7 +51464,7 @@ void main(){ vec4 t = vI == 1 ? texture(uF, vU) : texture(uS, vU); if (t.a < .45
         pos.z += k[2];
         rp += k[3];
         ry += k[4];
-        rr3 += k[5];
+        rr4 += k[5];
       }
       const RL = reloading ? reloadPose(g, P) : null;
       const rs = F.rs || (F.rs = { p: V(), v: V(), r: V(), w: V() });
@@ -51473,7 +51486,7 @@ void main(){ vec4 t = vI == 1 ? texture(uF, vU) : texture(uS, vU); if (t.a < .45
       pos.add(rs.p);
       rp += rs.r.x;
       ry += rs.r.y;
-      rr3 += rs.r.z;
+      rr4 += rs.r.z;
       F.rlInn = MathUtils.damp(F.rlInn || 0, RL ? RL.inn : 0, 6, dt);
       {
         const n = F.rlInn, t = S.time;
@@ -51482,9 +51495,9 @@ void main(){ vec4 t = vI == 1 ? texture(uF, vU) : texture(uS, vU); if (t.a < .45
         pos.z += n * 3e-3 * Math.sin(t * 1.6);
         rp += n * 0.025 * Math.sin(t * 1.7 + 0.4);
         ry += n * 0.015 * Math.sin(t * 2.3 + 1.1);
-        rr3 += n * 0.035 * Math.sin(t * 1.3 + 2);
+        rr4 += n * 0.035 * Math.sin(t * 1.3 + 2);
       }
-      const q = QB.clone().premultiply(eul(rp, ry, rr3));
+      const q = QB.clone().premultiply(eul(rp, ry, rr4));
       const M = new Matrix4().compose(pos, q, V(1, 1, 1));
       base.rifle.setEffectiveWeight(K(g) === "rifle" ? 1 : 0);
       base.pistol.setEffectiveWeight(K(g) === "pistol" ? 1 : 0);
@@ -51508,7 +51521,7 @@ void main(){ vec4 t = vI == 1 ? texture(uF, vU) : texture(uS, vU); if (t.a < .45
       vm.updateMatrixWorld(true);
       {
         const Rp = vb.mixamorigRightArm.getWorldPosition(V());
-        F.blade = window.__hold ? hb : MathUtils.damp(F.blade || 0, P.oneHand ? 0 : hb, 8, dt);
+        F.blade = window.__hold ? hb : MathUtils.damp(F.blade || 0, P.oneHand && P.solo ? 0 : hb, 8, dt);
         F.hz = window.__hold ? hz2 : MathUtils.damp(F.hz || 0, hz2, 8, dt);
         vm.position.sub(Rp).applyAxisAngle(_Y, F.blade).add(Rp);
         vm.rotateOnWorldAxis(_Y, F.blade);
@@ -51583,7 +51596,7 @@ void main(){ vec4 t = vI == 1 ? texture(uF, vU) : texture(uS, vU); if (t.a < .45
       L.decompose(lp, lq, V());
       F.lw = MathUtils.damp(F.lw || 0, RL ? RL.lw : 0, 16, dt);
       if (RL && RL.lt) F.ltFn = RL.lt;
-      F.oh = MathUtils.damp(F.oh || 0, P.oneHand && !inspecting ? 1 - F.ads : 0, 10, dt);
+      F.oh = MathUtils.damp(F.oh || 0, P.oneHand && P.solo && !inspecting ? 1 - F.ads : 0, 10, dt);
       const home = lp.clone().add(V(-0.05, -0.36, 0.12).multiplyScalar(F.oh));
       const lw = F.lw < 1e-3 ? 0 : F.lw, lt = lw && F.ltFn ? F.ltFn(home) : lp;
       F.lqw = MathUtils.damp(F.lqw || 0, RL ? RL.lqw || 0 : 0, 14, dt);
@@ -51685,7 +51698,8 @@ void main(){ vec4 t = vI == 1 ? texture(uF, vU) : texture(uS, vU); if (t.a < .45
       vmScene.environmentRotation.setFromQuaternion(mainCam.quaternion, "YXZ");
       vmScene.environmentRotation.z = 0;
       if (C.lux) C.lux.rot.copy(vmScene.environmentRotation);
-      vmCam.fov = lerp2(54, P.avf, F.ads);
+      F.zl = MathUtils.damp(F.zl || 1, S.zoomLv ? ZLV[S.zoomLv[g] || 0] : 1, 14, dt);
+      vmCam.fov = lerp2(54, 2 * Math.atan(Math.tan(P.avf * Math.PI / 360) / Math.pow(F.zl, 0.45)) * 180 / Math.PI, F.ads);
       vmCam.near = lerp2(0.05, P.near || 0.11, F.ads);
       vmCam.updateProjectionMatrix();
       scopeEl.style.display = "none";
@@ -51719,7 +51733,7 @@ void main(){ vec4 t = vI == 1 ? texture(uF, vU) : texture(uS, vU); if (t.a < .45
           tR = Math.min(0.3 * innerHeight, Math.max(tR, m * 1.06));
           window.__TUNM = m / innerHeight;
         }
-        const tr = out.scoped() || P.rsight || NOTUN.has(g) ? 0 : Math.max(0, Math.min(1, (F.ads - 0.6) / 0.3)) * tR, pr = renderer.getPixelRatio();
+        const tr = out.scoped() || P.rsight || P.clean || NOTUN.has(g) && !P.win ? 0 : Math.max(0, Math.min(1, (F.ads - 0.6) / 0.3)) * tR, pr = renderer.getPixelRatio();
         TUN.uTunR.value = tr * pr;
         TUN.uTunC.value.set((sp.x * 0.5 + 0.5) * innerWidth * pr, (sp.y * 0.5 + 0.5) * innerHeight * pr);
         if (tr > 0 && !(TUNG = TUNG || /* @__PURE__ */ new Set()).has(g)) {
@@ -51728,8 +51742,22 @@ void main(){ vec4 t = vI == 1 ? texture(uF, vU) : texture(uS, vU); if (t.a < .45
             if (m.isMesh) for (const mt of [].concat(m.material)) tunPatch(mt);
           }));
         }
+        if (P.clean) for (const m of o.glass) m.visible = F.ads < 0.55;
+        if (HGRID.has(g)) {
+          if (!o.grid) {
+            o.grid = [];
+            sock[g].forEach((q2) => q2 && q2.traverse((m) => {
+              if (m.isMesh && /^Glow/.test(m.name) && !Array.isArray(m.material)) {
+                m.material = m.material.clone();
+                m.material.transparent = true;
+                o.grid.push([m.material, m.material.opacity]);
+              }
+            }));
+          }
+          for (const [mt, op] of o.grid) mt.opacity = op * (1 - 0.88 * MathUtils.smoothstep(F.ads, 0.3, 0.9));
+        }
         if (o.holo && o.holo.length) for (const m of o.holo) m.visible = F.ads < 0.55;
-        SIGHTS.update({ g, cls: LEG[g] && LEG[g][1] || "", zoom: P.zoom, ammo: S.ammo[g], mag: C.GUNS[g].mag, label: C.GUNS[g].label, gcol: C.GUNS[g].gcol, gcol2: C.GUNS[g].gcol2, rs: !!P.rsight, style: o.style, ads: F.ads, col: o.col, lenses: o.lenses, cam: vmCam, scoped: out.scoped(), off: [sp.x * innerWidth / 2, -sp.y * innerHeight / 2], tun: tr, tc: [(sp.x * 0.5 + 0.5) * innerWidth, (0.5 - sp.y * 0.5) * innerHeight] });
+        SIGHTS.update({ g, cls: LEG[g] && LEG[g][1] || "", zoom: P.zoom * F.zl, ammo: S.ammo[g], mag: C.GUNS[g].mag, label: C.GUNS[g].label, gcol: C.GUNS[g].gcol, gcol2: C.GUNS[g].gcol2, rs: !!P.rsight, style: o.style, ads: F.ads, col: o.col, lenses: o.lenses, cam: vmCam, scoped: out.scoped(), off: [sp.x * innerWidth / 2, -sp.y * innerHeight / 2], tun: tr, tc: [(sp.x * 0.5 + 0.5) * innerWidth, (0.5 - sp.y * 0.5) * innerHeight] });
       }
       pipStep(g, mainCam);
       const x = document.getElementById("x");
@@ -51819,6 +51847,8 @@ void main(){ vec4 t = vI == 1 ? texture(uF, vU) : texture(uS, vU); if (t.a < .45
       if (x) x.style.opacity = 1;
     };
     out.tpsSight = tpsSight;
+    out.OPT = OPT;
+    out.SIGHT = SIGHT;
     out.THREE = three_module_exports;
     out.sock = sock;
     out.MUZ = MUZ;
@@ -52547,9 +52577,10 @@ void main(){ vec4 t = vI == 1 ? texture(uF, vU) : texture(uS, vU); if (t.a < .45
     }
     return out;
   }
-  var V, sm, bump, lerp2, FPG, fx, S3B, LEG, UC_FEEL, UC_CLASS, D2HIP, SHOULDER, SHOULDER_HIP, RLS_GUNS, RSTY, RL_SHELL, RL_SLOT, CSW_STRIP, RL_HC, meshIn, handOf, SPRINT;
+  var V, sm, bump, lerp2, FPG, fx, S3B, LEG, UC_FEEL, UC_CLASS, D2HIP, SHOULDER, SHOULDER_HIP, RLS_GUNS, HGRID, ZLV, FP_TUNING, RSTY, RL_SHELL, RL_SLOT, CSW_STRIP, RL_HC, meshIn, handOf, SPRINT;
   var init_fp = __esm({
     "src/fp.js"() {
+      init_adsfit();
       init_three_module();
       init_SkeletonUtils();
       init_hold();
@@ -52883,6 +52914,12 @@ void main(){ vec4 t = vI == 1 ? texture(uF, vU) : texture(uS, vU); if (t.a < .45
       if (FPG.brb) Object.assign(FPG.brb, { adsZ: 0.18, near: 0.03, zoom: 1.4 });
       if (FPG.bzg) Object.assign(FPG.bzg, { hip: [0.39, -0.52, -0.54], adsZ: 0.38, mass: 1.7, draw: "heavy" });
       for (const g of ["revolver", "hvr", "utr", "hxr", "response"]) if (FPG[g]) FPG[g].rec = [0.055, 0.36, 0.11, 0.03, 0.022, 170, 15, 0.035];
+      for (const g in adsfit_default) if (FPG[g]) Object.assign(FPG[g], adsfit_default[g]);
+      for (const g in FPG) if (!FPG[g].scope) FPG[g].zoom = Math.max(FPG[g].zoom || 1, 1.6);
+      HGRID = /* @__PURE__ */ new Set(["tgm", "mam", "dom", "atm", "anr", "bby", "thc", "jkg", "jsm", "kbl", "lot", "hgl", "pat", "wke", "mse", "shi", "rgl", "dch", "aac", "imc", "pbx"]);
+      ZLV = [1, 1.4, 2];
+      FP_TUNING = FPG;
+      window.__FPT = FPG;
       RSTY = {
         ar: { D: [1.75, 2.15], snap: 0.13, grab: 0.2, pull: 0.36, drop: 0.38, pouch: 0.68, under: 0.9, ins: 0.9, seat: 1.02, hand: "side", h0: 1.3, h1: 1.44, h2: 1.52, pose: [1.15, -0.12, -1.2], hpose: [0.62, 0.06, -0.3], aim: [0.4, -0.15] },
         carbine: { D: [1.6, 2], snap: 0.12, grab: 0.18, pull: 0.33, drop: 0.35, pouch: 0.63, under: 0.84, ins: 0.84, seat: 0.95, hand: "side", h0: 1.22, h1: 1.35, h2: 1.43, pose: [1.1, -0.1, -1.15], hpose: [0.6, 0.06, -0.3], aim: [0.4, -0.15] },
@@ -55993,6 +56030,320 @@ void main(){ vec4 t = vI == 1 ? texture(uF, vU) : texture(uS, vU); if (t.a < .45
     }
   });
 
+  // src/boomfx.js
+  function puffAtlas() {
+    const N = 192, W = N * 2, D = new Uint8Array(W * W * 4), H = new Float32Array(N * N);
+    for (let t = 0; t < 4; t++) {
+      const h = (a, b) => {
+        let q = Math.imul(a + 71 * t, 374761393) + Math.imul(b + 13 * t, 668265263);
+        q = Math.imul(q ^ q >>> 13, 1274126177);
+        return ((q ^ q >>> 16) >>> 0) / 4294967296;
+      };
+      const vn = (a, b) => {
+        const i = Math.floor(a), j = Math.floor(b), u = a - i, v = b - j, su = u * u * (3 - 2 * u), sv = v * v * (3 - 2 * v), p = h(i, j), q = h(i, j + 1);
+        return p + (h(i + 1, j) - p) * su + (q + (h(i + 1, j + 1) - q) * su - (p + (h(i + 1, j) - p) * su)) * sv;
+      };
+      const bil = (a, b) => {
+        let s = 0, m = 0.5, f = 1;
+        for (let o = 0; o < 5; o++) {
+          {
+            const k = 2 * vn(a * f + o * 7, b * f + o * 3) - 1;
+            s += m * (1 - Math.sqrt(k * k + 0.03));
+          }
+          m *= 0.47;
+          f *= 2.05;
+        }
+        return s;
+      };
+      for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) {
+        const x = (i / N - 0.5) * 2, y = (j / N - 0.5) * 2, r = Math.hypot(x, y), wx = vn(x * 2 + 5, y * 2 + 9) - 0.5, wy = vn(x * 2 + 15, y * 2 + 2) - 0.5;
+        const b = bil(x * 1.5 + wx * 0.9 + 4, y * 1.5 + wy * 0.9 + 4);
+        H[j * N + i] = Math.sqrt(Math.max(0, 1 - r * r)) * 0.75 + (b - 0.55) * 0.62 * Math.max(0, 1 - r * 0.6);
+      }
+      for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) {
+        const at2 = (a, b) => H[Math.min(N - 1, Math.max(0, b)) * N + Math.min(N - 1, Math.max(0, a))], h0 = at2(i, j), gx = (at2(i + 1, j) - at2(i - 1, j)) * N * 0.085, gy = (at2(i, j + 1) - at2(i, j - 1)) * N * 0.085;
+        const l = 1 / Math.hypot(gx, gy, 1), blur = (at2(i + 7, j) + at2(i - 7, j) + at2(i, j + 7) + at2(i, j - 7)) / 4, x = (i / N - 0.5) * 2, y = (j / N - 0.5) * 2, r = Math.hypot(x, y);
+        const o = ((j + (t >> 1) * N) * W + i + (t & 1) * N) * 4, c8 = (v) => Math.max(0, Math.min(255, v * 255));
+        D[o] = c8(0.5 - gx * l * 0.5);
+        D[o + 1] = c8(0.5 - gy * l * 0.5);
+        D[o + 2] = c8(0.42 + (blur - h0) * 4.2);
+        {
+          const lump = vn(x * 2.6 + 31, y * 2.6 + 17) * 0.65 + vn(x * 5.4 + 3, y * 5.4 + 8) * 0.35;
+          D[o + 3] = c8(Math.max(0, h0 * 1.05 + (lump - 0.55) * (0.5 + r * 0.9)) * Math.min(1, Math.max(0, (0.97 - r) * 7)));
+        }
+      }
+    }
+    const T = new DataTexture(D, W, W);
+    T.magFilter = T.minFilter = LinearFilter;
+    T.needsUpdate = true;
+    return T;
+  }
+  function createBoomFX(scene, camera, api) {
+    const g = new InstancedBufferGeometry();
+    g.setAttribute("position", new BufferAttribute(new Float32Array([-1, -1, 0, 1, -1, 0, 1, 1, 0, -1, 1, 0]), 3));
+    g.setIndex([0, 1, 2, 0, 2, 3]);
+    const A = {};
+    for (const [n, k] of [["iP", 4], ["iA", 4], ["iB", 4], ["iC", 3], ["iV", 4]]) {
+      const a = new InstancedBufferAttribute(new Float32Array(MAX * k), k);
+      a.setUsage(DynamicDrawUsage);
+      g.setAttribute(n, a);
+      A[n] = a;
+    }
+    const U = { uT: { value: puffAtlas() }, uSun: { value: new Vector3() }, uSunC: { value: new Color(1.5, 1.38, 1.2) }, uSky: { value: new Color(0.5, 0.58, 0.68) }, uGnd: { value: new Color(0.17, 0.15, 0.13) } };
+    const mat = new ShaderMaterial({ uniforms: U, vertexShader: VS2, fragmentShader: FS2, transparent: true, depthWrite: false, blending: CustomBlending, blendSrc: OneFactor, blendDst: OneMinusSrcAlphaFactor, blendSrcAlpha: OneFactor, blendDstAlpha: OneMinusSrcAlphaFactor });
+    const mesh = new Mesh(g, mat);
+    mesh.frustumCulled = false;
+    mesh.renderOrder = 20;
+    g.instanceCount = 0;
+    mesh.visible = true;
+    scene.add(mesh);
+    const P = [], CH = [], LG = [], SC2 = [], v = new Vector3(), q = new Quaternion(), m4 = new Matrix4(), one = new Vector3();
+    const NC = 72, chunks = new InstancedMesh(new DodecahedronGeometry(1, 0), new MeshStandardMaterial({ color: 3683117, roughness: 0.95 }), NC);
+    chunks.frustumCulled = false;
+    chunks.count = 0;
+    scene.add(chunks);
+    const scT = (() => {
+      const N = 128, c = document.createElement("canvas");
+      c.width = c.height = N;
+      const x = c.getContext("2d");
+      for (let i = 0; i < 150; i++) {
+        const a = rr3(0, 6.283), l = rr3(14, 62) * (Math.random() < 0.3 ? 1 : 0.7);
+        x.strokeStyle = `rgba(8,7,6,${rr3(0.05, 0.3)})`;
+        x.lineWidth = rr3(1, 7);
+        x.beginPath();
+        x.moveTo(64, 64);
+        x.lineTo(64 + Math.cos(a) * l, 64 + Math.sin(a) * l);
+        x.stroke();
+      }
+      const r = x.createRadialGradient(64, 64, 4, 64, 64, 60);
+      r.addColorStop(0, "rgba(6,5,5,0.92)");
+      r.addColorStop(0.45, "rgba(12,10,9,0.6)");
+      r.addColorStop(1, "rgba(20,16,13,0)");
+      x.fillStyle = r;
+      x.fillRect(0, 0, N, N);
+      return new CanvasTexture(c);
+    })(), scG = new PlaneGeometry(1, 1);
+    const add = (o) => {
+      if (P.length < MAX) P.push(Object.assign({ x: 0, y: 0, z: 0, vx: 0, vy: 0, vz: 0, s0: 1, s1: 2, gk: 5, life: 1, t: 0, a: 1, heat: 0, cool: 3, drag: 3, buoy: 0, grav: 0, rot: rr3(0, 6.28), spin: 0, seed: Math.floor(rr3(0, 4)) + rr3(0.02, 0.98), kind: 0, tint: 0, r: 0.1, g: 0.09, b: 0.08, e0: 0.05, e1: 0.75, gy: -1e3 }, o));
+    };
+    function blast(p, K = 1, o = {}) {
+      const n = o.n || v.set(0, 1, 0), N = [n.x, n.y, n.z], gy = api.ground(p.x, p.z, p.y + 0.3), hg = p.y - gy, busy = P.length > 260 || api.low(), q1 = busy ? 0.55 : 1, tint = o.tint || 0, C = { x: p.x + N[0] * 0.35 * K, y: Math.max(gy + 0.35 * K, p.y + N[1] * 0.35 * K), z: p.z + N[2] * 0.35 * K, gy };
+      const dir = (bias = 0.75) => {
+        let x, y, z, l;
+        do {
+          x = rr3(-1, 1);
+          y = rr3(-1, 1);
+          z = rr3(-1, 1);
+          l = Math.hypot(x, y, z);
+        } while (l > 1 || l < 0.1);
+        x = x / l + N[0] * bias;
+        y = y / l + N[1] * bias;
+        z = z / l + N[2] * bias;
+        l = Math.hypot(x, y, z) || 1;
+        return [x / l, y / l, z / l];
+      };
+      const hot = tint ? [2.2, 4.5, 9] : [6, 4.1, 2.3];
+      add({ ...C, kind: 1, s0: 2.6 * K, s1: 4.2 * K, gk: 60, life: 0.05, a: 1.2, r: hot[0], g: hot[1], b: hot[2] });
+      add({ ...C, kind: 1, s0: 2.6 * K, s1: 4.4 * K, gk: 8, life: 0.4, a: 0.3, r: hot[0] * 0.6, g: hot[1] * 0.42, b: hot[2] * 0.3 });
+      if (hg < 2.2 * K) add({ ...C, y: gy + 0.06, kind: 3, s0: 0.5 * K, s1: 7.5 * K, gk: 9, life: 0.24, a: 0.34, r: 0.9, g: 0.85, b: 0.78 });
+      for (let i = 0, e = 26 * q1; i < e; i++) {
+        const d = dir(), k = Math.sqrt(i / e), s = rr3(5.5, 9.5) * (0.25 + 0.75 * k) * K, c = rr3(0.05, 0.1);
+        add({ ...C, x: C.x + d[0] * 0.25 * K, y: C.y + d[1] * 0.25 * K, z: C.z + d[2] * 0.25 * K, vx: d[0] * s, vy: d[1] * s, vz: d[2] * s, drag: 6.5, buoy: rr3(1.2, 2.6), s0: 0.35 * K, s1: rr3(1.1, 1.75) * K, gk: 9, life: rr3(1.1, 2.1), heat: rr3(0.95, 1.2), cool: rr3(1.5, 2.9), spin: rr3(-0.9, 0.9), tint, r: c, g: c * 0.92, b: c * 0.86 });
+      }
+      for (let j = 0, e = busy ? 5 : 9; j < e; j++) {
+        const d = dir(1), s = rr3(11, 19) * K;
+        for (let i = 0; i < 5; i++) {
+          const f = 1 - i * 0.17, c = rr3(0.07, 0.14);
+          add({ ...C, vx: d[0] * s * f, vy: d[1] * s * f, vz: d[2] * s * f, drag: 5, grav: 2.5, s0: 0.12 * K, s1: (0.28 + i * 0.13) * K, gk: 6, life: rr3(0.35, 0.75), heat: 1.15 * f, cool: 3.6, tint, r: c, g: c * 0.9, b: c * 0.8, a: 0.55, e0: 0.22, spin: rr3(-2, 2) });
+        }
+      }
+      for (let i = 0, e = 15 * q1; i < e; i++) {
+        const c = rr3(0.07, 0.2);
+        add({ ...C, x: C.x + rr3(-0.5, 0.5) * K, z: C.z + rr3(-0.5, 0.5) * K, t: -rr3(0.05, 0.3), vx: rr3(-1.7, 1.7) + 0.5, vy: rr3(1.4, 5.6) * K, vz: rr3(-1.7, 1.7), drag: 1.7, buoy: 0.9, s0: 0.7 * K, s1: rr3(1, 2.5) * K, gk: 1.5, life: rr3(1.9, 4.6), heat: rr3(0.6, 0.95), cool: 2.1, spin: rr3(-0.35, 0.35), tint, r: c, g: c * 0.95, b: c * 0.9, a: 0.74, e0: 0.12, e1: 0.9 });
+      }
+      if (hg < 1.6 * K) for (let i = 0, e = 20 * q1; i < e; i++) {
+        const a = (i + Math.random()) / e * 6.283, s = rr3(6, 11) * K, c = rr3(0.13, 0.2);
+        add({ ...C, x: C.x + Math.cos(a) * 0.5 * K, z: C.z + Math.sin(a) * 0.5 * K, y: gy + 0.25 * K, vx: Math.cos(a) * s, vz: Math.sin(a) * s, vy: rr3(0.3, 1.1), drag: 3.6, s0: 0.4 * K, s1: rr3(1, 1.8) * K, gk: 2.6, life: rr3(1.2, 2.5), r: c, g: c * 0.9, b: c * 0.77, a: 0.34, e0: 0.04, spin: rr3(-0.4, 0.4) });
+      }
+      for (let i = 0, e = 64 * q1; i < e; i++) {
+        const d = dir(0.8), s = rr3(5, 24) * Math.sqrt(K);
+        add({ ...C, kind: 2, vx: d[0] * s, vy: d[1] * s + 1.5, vz: d[2] * s, drag: rr3(1.2, 2.6), grav: 8.5, s0: rr3(0.012, 0.03), s1: 0.01, gk: 1, life: rr3(0.35, 1.5), heat: rr3(0.8, 1.2), cool: 0.8, r: tint ? 0.4 : 1, g: tint ? 1.6 : 1, b: tint ? 7 : 1, e0: 0, turb: 9 });
+      }
+      for (let i = 0, e = busy ? 7 : 16; i < e; i++) {
+        if (CH.length >= NC) CH.shift();
+        const d = dir(1), s = rr3(4, 12) * Math.sqrt(K);
+        CH.push({ p: new Vector3(C.x, C.y, C.z), v: new Vector3(d[0] * s, d[1] * s + 2, d[2] * s), q: new Quaternion().random(), w: new Vector3(...dir(0)), sp: rr3(6, 22), s: new Vector3(rr3(0.5, 1), rr3(0.35, 0.9), rr3(0.5, 1.2)).multiplyScalar(rr3(0.018, 0.055) * Math.sqrt(K)), t: 0, life: rr3(1.8, 3.2), gy, smk: i < 5 ? 0.02 : 1e9 });
+      }
+      if (o.n || hg < 0.9 * K) {
+        const m = new Mesh(scG, new MeshBasicMaterial({ map: scT, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -4, opacity: 0.9 }));
+        const nn = o.n ? new Vector3(...N) : new Vector3(0, 1, 0);
+        m.position.set(p.x, o.n ? p.y : gy, p.z).addScaledVector(nn, 0.012);
+        m.quaternion.setFromUnitVectors(v.set(0, 0, 1), nn);
+        m.rotateZ(rr3(0, 6.28));
+        m.scale.setScalar(rr3(2.2, 2.9) * K);
+        scene.add(m);
+        SC2.push({ m, t: 0 });
+        if (SC2.length > 14) {
+          const s = SC2.shift();
+          scene.remove(s.m);
+          s.m.material.dispose();
+        }
+      }
+      const L = api.light();
+      L.color.setHex(tint ? 8440063 : 16751176);
+      L.position.set(C.x, C.y + 0.7 * K, C.z);
+      LG.push({ L, t: 0, I: 1100 * K });
+    }
+    function tick(dt) {
+      if (!P.length && !CH.length && !LG.length && !SC2.length) {
+        g.instanceCount = 0;
+        return;
+      }
+      U.uSun.value.copy(api.sun.position).sub(api.sun.target.position).normalize().transformDirection(camera.matrixWorldInverse);
+      for (let i = LG.length - 1; i >= 0; i--) {
+        const l = LG[i];
+        l.t += dt;
+        l.L.intensity = l.I * Math.exp(-l.t * 6.5) * (0.82 + 0.18 * Math.sin(l.t * 71) * Math.sin(l.t * 43));
+        if (l.t > 0.75) {
+          api.free(l.L);
+          LG.splice(i, 1);
+        }
+      }
+      for (let i = CH.length - 1; i >= 0; i--) {
+        const c = CH[i];
+        c.t += dt;
+        if (c.t > c.life) {
+          CH.splice(i, 1);
+          continue;
+        }
+        c.v.y -= 12 * dt;
+        c.p.addScaledVector(c.v, dt);
+        c.q.premultiply(q.setFromAxisAngle(c.w, c.sp * dt));
+        if (c.p.y < c.gy + c.s.y && c.v.y < 0) {
+          c.p.y = c.gy + c.s.y;
+          c.v.y *= -0.32;
+          c.v.x *= 0.55;
+          c.v.z *= 0.55;
+          c.sp *= 0.45;
+          if (Math.abs(c.v.y) < 0.6) c.v.y = 0;
+        }
+        if (c.t < 0.7 && (c.smk -= dt) < 0) {
+          c.smk = 0.035;
+          add({ x: c.p.x, y: c.p.y, z: c.p.z, s0: 0.05, s1: 0.26, gk: 4, life: 0.8, heat: 0.8 * (1 - c.t / 0.5), cool: 7, a: 0.5, r: 0.16, g: 0.15, b: 0.14, gy: c.gy });
+        }
+      }
+      chunks.count = CH.length;
+      CH.forEach((c, i) => {
+        chunks.setMatrixAt(i, m4.compose(c.p, c.q, one.copy(c.s).multiplyScalar(Math.min(1, (c.life - c.t) * 4))));
+      });
+      if (CH.length) chunks.instanceMatrix.needsUpdate = true;
+      for (let i = SC2.length - 1; i >= 0; i--) {
+        const s = SC2[i];
+        s.t += dt;
+        if (s.t > 9) s.m.material.opacity = 0.9 * Math.max(0, 1 - (s.t - 9) / 4);
+        if (s.t > 13) {
+          scene.remove(s.m);
+          s.m.material.dispose();
+          SC2.splice(i, 1);
+        }
+      }
+      let w = 0;
+      for (let i = 0; i < P.length; i++) {
+        const p = P[i];
+        p.t += dt;
+        if (p.t > p.life) continue;
+        P[w++] = p;
+        if (p.t < 0) continue;
+        const d = Math.exp(-p.drag * dt);
+        p.vx *= d;
+        p.vz *= d;
+        p.vy = p.vy * d + (p.buoy * (0.4 + p.heat) - p.grav) * dt;
+        if (p.turb) {
+          p.vx += rr3(-p.turb, p.turb) * dt * 4;
+          p.vz += rr3(-p.turb, p.turb) * dt * 4;
+        }
+        p.x += p.vx * dt;
+        p.y += p.vy * dt;
+        p.z += p.vz * dt;
+        if (p.y < p.gy + 0.03) {
+          p.y = p.gy + 0.03;
+          if (p.kind === 2) {
+            p.vy = Math.abs(p.vy) * 0.35;
+            p.vx *= 0.6;
+            p.vz *= 0.6;
+          } else p.vy = Math.max(0, p.vy);
+        }
+        p.heat *= Math.exp(-p.cool * dt);
+        p.rot += p.spin * dt;
+      }
+      P.length = w;
+      const e = camera.matrixWorldInverse.elements;
+      for (const p of P) p.d = p.kind === 1 ? 1e6 : e[2] * p.x + e[6] * p.y + e[10] * p.z + e[14];
+      P.sort((a, b) => a.d - b.d);
+      let n = 0;
+      for (const p of P) {
+        if (p.t < 0) continue;
+        const u = p.t / p.life, s = p.s0 + (p.s1 - p.s0) * (1 - Math.exp(-p.gk * p.t));
+        let a = p.a, er = p.e0;
+        if (p.kind === 0) {
+          a *= Math.min(1, p.t * 45 + 0.35) * (1 - Math.pow(u, 3));
+          er += (p.e1 - p.e0) * u * u;
+        } else if (p.kind === 1) a *= 1 - u;
+        else a *= 1 - u * u;
+        A.iP.setXYZW(n, p.x, p.y, p.z, s);
+        A.iA.setXYZW(n, a, p.heat, er, p.seed);
+        A.iB.setXYZW(n, p.rot, p.tint, p.t, p.kind);
+        A.iC.setXYZ(n, p.r, p.g, p.b);
+        A.iV.setXYZW(n, p.vx, p.vy, p.vz, p.gy);
+        n++;
+      }
+      g.instanceCount = n;
+      for (const k in A) {
+        A[k].clearUpdateRanges();
+        A[k].addUpdateRange(0, n * A[k].itemSize);
+        A[k].needsUpdate = true;
+      }
+    }
+    return { blast, tick, get n() {
+      return P.length;
+    }, clear() {
+      P.length = CH.length = 0;
+    } };
+  }
+  var MAX, rr3, VS2, FS2;
+  var init_boomfx = __esm({
+    "src/boomfx.js"() {
+      init_three_module();
+      MAX = 520;
+      rr3 = (a, b) => a + Math.random() * (b - a);
+      VS2 = `attribute vec4 iP; attribute vec4 iA; attribute vec4 iB; attribute vec3 iC; attribute vec4 iV; uniform vec2 uG; varying vec2 vU; varying vec4 vA; varying vec4 vB; varying vec3 vC; varying float vY; varying float vZ; varying vec2 vR; varying float vG;
+void main(){ vU = position.xy; vA = iA; vB = iB; vC = iC; vG = iV.w; vec4 mv = viewMatrix * vec4(iP.xyz, 1.0); vec2 o; float c = cos(iB.x), s = sin(iB.x); vR = vec2(c, s);
+ if (iB.w > 1.5 && iB.w < 2.5) { vec3 v = (viewMatrix * vec4(iV.xyz, 0.0)).xyz; float l = length(v.xy); vec2 d = l > 0.001 ? v.xy / l : vec2(1.0, 0.0); o = d * position.x * (iP.w + l * 0.012) + vec2(-d.y, d.x) * position.y * iP.w; mv.xy += o; }
+ else if (iB.w > 2.5) { vec4 w = vec4(iP.xyz + vec3(position.x, 0.0, position.y) * iP.w, 1.0); mv = viewMatrix * w; }
+ else { o = mat2(c, s, -s, c) * position.xy * iP.w; mv.xy += o; }
+ vec3 right = vec3(viewMatrix[0][1], viewMatrix[1][1], viewMatrix[2][1]); vY = iP.y + (iB.w < 1.5 ? right.y * o.y + viewMatrix[1][0] * o.x : 1.0e3) - iV.w; vZ = -mv.z; gl_Position = projectionMatrix * mv; }`;
+      FS2 = `uniform sampler2D uT; uniform vec3 uSun; uniform vec3 uSunC; uniform vec3 uSky; uniform vec3 uGnd; varying vec2 vU; varying vec4 vA; varying vec4 vB; varying vec3 vC; varying float vY; varying float vZ; varying vec2 vR; varying float vG;
+vec3 bb(float t){ t = clamp(t, 0.0, 1.3); float k = smoothstep(0.10, 0.42, t); return k * vec3(3.4 * t * t, 1.45 * pow(t, 3.6), 0.42 * pow(t, 6.5)); }
+vec4 tile(vec2 p, float k){ vec2 b = vec2(mod(k, 2.0), floor(k * 0.5)); return texture2D(uT, (clamp(p * 0.5 + 0.5, 0.012, 0.988) + b) * 0.5); }
+void main(){ float r = length(vU); vec4 o;
+ if (vB.w > 2.5) { float w = smoothstep(0.72, 0.93, r) * (1.0 - smoothstep(0.93, 1.0, r)); o = vec4(vC * w * vA.x, w * vA.x * 0.25); }
+ else if (vB.w > 1.5) { float g = max(0.0, 1.0 - r); g = g * g; o = vec4((bb(vA.y) * 2.2 * vC) * g * vA.x, 0.0); }
+ else if (vB.w > 0.5) { float a = atan(vU.y, vU.x), sp = 0.62 + 0.38 * sin(a * 5.0 + vA.w * 9.0) * sin(a * 3.0 - vA.w * 5.0); float g = pow(max(0.0, 1.0 - r / sp), 2.0) * 1.3 + exp(-r * r * 26.0) * 2.0; g *= 1.0 - smoothstep(0.8, 1.0, r); o = vec4(vC * g * vA.x, 0.0); }
+ else { float k = floor(vA.w), f = fract(vA.w); vec4 w = tile(vU * 0.55 + vec2(f - 0.5, 0.5 - f) * 0.5 + vec2(0.0, -vB.z * 0.10), mod(k + 1.0, 4.0));
+  vec4 s = tile(vU + (w.rg - 0.5) * (0.16 + 0.22 * min(vB.z, 1.5)), k); float den = s.a * (0.72 + 0.56 * w.a);
+  float a = smoothstep(vA.z, vA.z + 0.46, den) * vA.x; a *= smoothstep(-0.05, 0.7, vY) * smoothstep(0.35, 1.5, vZ); if (a < 0.004) discard;
+  vec2 n2 = (s.rg * 2.0 - 1.0) * 0.85 + (w.rg - 0.5) * 0.5; n2 = vec2(n2.x * vR.x - n2.y * vR.y, n2.x * vR.y + n2.y * vR.x); vec3 n = normalize(vec3(n2, 0.75));
+  float d = clamp(dot(n, uSun) * 0.62 + 0.38, 0.0, 1.0), up = clamp(n.y * 0.5 + 0.5, 0.0, 1.0), ao = 1.0 - 0.55 * smoothstep(0.35, 0.8, s.b);
+  vec3 lit = vC * (uSunC * d * d + mix(uGnd, uSky, up)) * ao;
+  float t = vA.y * (0.30 + 0.95 * s.b + 0.25 * w.b) * (0.55 + 0.75 * smoothstep(vA.z, 0.9, den)); vec3 e = bb(t) * mix(vec3(1.0), vB.y > 0.0 ? vec3(0.35, 0.9, 5.0) : vec3(1.0), abs(vB.y));
+  lit *= 1.0 - 0.5 * smoothstep(0.1, 0.7, vA.y); o = vec4((lit + e) * a, a); }
+ gl_FragColor = o; float al = o.a; 
+ #include <tonemapping_fragment>
+ #include <colorspace_fragment>
+ gl_FragColor.a = al; }`;
+    }
+  });
+
   // src/debug.js
   function createDebug(X) {
     const { S, GUNS, ORDER, TIER, DMG, scene, camera, renderer, targets, MV } = X, D = { on: false, cam: null, view: "lit", ov: /* @__PURE__ */ new Set(), speed: 1, paused: false, stats: true, ammo: false, auto: false, clean: false, n: 0 };
@@ -56779,13 +57130,13 @@ measured ${marks[0].distanceTo(marks[1]).toFixed(2)} m` : "") + "\n\n" + gunStat
     b.fillStyle = "#808080";
     b.fillRect(0, 0, N, N);
     for (let i = 0; i < 900; i++) {
-      const px2 = R4() * N, py2 = R4() * N, rr3 = 6 + R4() * 40, a = 0.04 + R4() * 0.06, d = R4() < 0.5;
+      const px2 = R4() * N, py2 = R4() * N, rr4 = 6 + R4() * 40, a = 0.04 + R4() * 0.06, d = R4() < 0.5;
       for (const [ctx, col] of [[x, d ? `rgba(40,40,44,${a})` : `rgba(170,172,176,${a * 0.6})`], [r, d ? `rgba(200,200,200,${a})` : `rgba(40,40,40,${a})`]]) {
-        const gr = ctx.createRadialGradient(px2, py2, 0, px2, py2, rr3);
+        const gr = ctx.createRadialGradient(px2, py2, 0, px2, py2, rr4);
         gr.addColorStop(0, col);
         gr.addColorStop(1, "rgba(0,0,0,0)");
         ctx.fillStyle = gr;
-        ctx.fillRect(px2 - rr3, py2 - rr3, rr3 * 2, rr3 * 2);
+        ctx.fillRect(px2 - rr4, py2 - rr4, rr4 * 2, rr4 * 2);
       }
     }
     for (let i = 0; i < 260; i++) {
@@ -56807,11 +57158,11 @@ measured ${marks[0].distanceTo(marks[1]).toFixed(2)} m` : "") + "\n\n" + gunStat
       b.fillRect(px2, py2, s2, s2);
     }
     for (let i = 0; i < 120; i++) {
-      const px2 = R4() * N, py2 = R4() * N, rr3 = 10 + R4() * 30, gr = x.createRadialGradient(px2, py2, 0, px2, py2, rr3);
+      const px2 = R4() * N, py2 = R4() * N, rr4 = 10 + R4() * 30, gr = x.createRadialGradient(px2, py2, 0, px2, py2, rr4);
       gr.addColorStop(0, "rgba(60,48,34,0.18)");
       gr.addColorStop(1, "rgba(0,0,0,0)");
       x.fillStyle = gr;
-      x.fillRect(px2 - rr3, py2 - rr3, rr3 * 2, rr3 * 2);
+      x.fillRect(px2 - rr4, py2 - rr4, rr4 * 2, rr4 * 2);
     }
     const T = (c, srgb) => {
       const t = new THREE.CanvasTexture(c);
@@ -56938,7 +57289,7 @@ measured ${marks[0].distanceTo(marks[1]).toFixed(2)} m` : "") + "\n\n" + gunStat
       const pts = prof.map(([x, r]) => new THREE.Vector2(r * R4, x * L));
       const body = add(new THREE.LatheGeometry(pts, 40), M.body, "Tube", [0, cy, 0], [0, 0, -Math.PI / 2]);
       body.material.side = THREE.DoubleSide;
-      for (const [x, rr3] of [[-0.47, 1.02], [0.44, 1.02], [0.12, 0.74]]) add(new THREE.TorusGeometry(R4 * rr3, R4 * 0.05, 6, 40), M.trim, "Band", [x * L, cy, 0], [0, Math.PI / 2, 0]);
+      for (const [x, rr4] of [[-0.47, 1.02], [0.44, 1.02], [0.12, 0.74]]) add(new THREE.TorusGeometry(R4 * rr4, R4 * 0.05, 6, 40), M.trim, "Band", [x * L, cy, 0], [0, Math.PI / 2, 0]);
       add(new THREE.CircleGeometry(R4 * 0.9, 40), M.glass, "GlassF", [L * 0.497, cy, 0], [0, Math.PI / 2, 0]);
       add(new THREE.CircleGeometry(R4 * 0.58, 40), M.glass, "GlassR", [-L * 0.497, cy, 0], [0, -Math.PI / 2, 0]);
       add(new THREE.CylinderGeometry(R4 * 0.86, R4 * 0.86, L * 0.01, 40, 1, true), M.dark, "Inner", [L * 0.49, cy, 0], [0, 0, Math.PI / 2]);
@@ -57338,6 +57689,7 @@ measured ${marks[0].distanceTo(marks[1]).toFixed(2)} m` : "") + "\n\n" + gunStat
       init_gunfx();
       init_flightfx();
       init_movefeel();
+      init_boomfx();
       init_debug();
       init_three_module();
       init_optics3d();
@@ -57465,7 +57817,7 @@ measured ${marks[0].distanceTo(marks[1]).toFixed(2)} m` : "") + "\n\n" + gunStat
           hide: []
         },
         // ---- third series (build_hvr / build_vpr / build_amr)
-        hvr: { label: "HV-50 \u2014 THE HAMMER heavy revolver", base: "revolver", ltf: [-0.1875, 0.2228, 0.0552], pistolClass: 1, anchor: [-472, -14], muzzle: [0, 0], sight: [-441.3, 73.6], auto: 0, flash: 0.5, mag: 6, rk: "swing", rate: 0.55, mech: "revolver", parts: { Cylinder: "cylinder", Trigger: "trigger", Hammer: "aux" }, groups: { Barrel: "upper", Shroud: "upper", Frame: "lower", Grip: "lower", Trigger: "lower", Hammer: "lower", Cylinder: "attach" }, hide: [] },
+        hvr: { label: "HV-50 \u2014 THE HAMMER heavy revolver", base: "revolver", ltf: [-0.042, 0.2228, 0.025], pistolClass: 1, anchor: [-472, -14], muzzle: [0, 0], sight: [-441.3, 73.6], auto: 0, flash: 0.5, mag: 6, rk: "swing", rate: 0.55, mech: "revolver", parts: { Cylinder: "cylinder", Trigger: "trigger", Hammer: "aux" }, groups: { Barrel: "upper", Shroud: "upper", Frame: "lower", Grip: "lower", Trigger: "lower", Hammer: "lower", Cylinder: "attach" }, hide: [] },
         vpr: { label: "SIX-NINER \u2014 VIPER-9X FANG bullpup carbine", base: "rifle", anchor: [-410, -78], lt: [-262, -112], muzzle: [0, 0], sight: [-421.1, 90.2], auto: 0.075, flash: 0.3, mag: 32, rate: 0.075, mech: "bolt", boltT: 0.03, parts: { Magazine: "mag", Trigger: "trigger", Bolt: "bolt" }, groups: { Barrel: "upper", Handguard: "upper", Foregrip: "upper", Mount: "upper", Tube: "upper", Receiver: "lower", Grip: "lower", Stock: "lower", Magazine: "lower", Trigger: "lower", Optic: "attach", Bolt: "attach", Carabiner: "attach" }, hide: [] },
         amr: { label: "SAGE \u2014 GHOST anti-materiel rifle", base: "rifle", ltf: [16e-4, -13e-4, 0.0261], anchor: [-1141, -100], lt: [-600, -40], muzzle: [0, 0], sight: [-1127.6, 146.7], auto: 0, flash: 0.8, mag: 5, parts: { Magazine: "mag", Trigger: "trigger", Bolt: "bolt", Monopod: "aux" }, groups: { Barrel: "upper", Handguard: "upper", Scope: "upper", Receiver: "lower", Lower: "lower", Stock: "lower", Grip: "lower", Trigger: "lower", Magazine: "attach", Bolt: "attach", Monopod: "attach" }, hide: [] },
         // rest of series 3 (generic mechanics via cfg.mech: slide | revolver | pump | bolt | boltaction | none)
@@ -57636,9 +57988,9 @@ measured ${marks[0].distanceTo(marks[1]).toFixed(2)} m` : "") + "\n\n" + gunStat
         upc: { label: "UPPER CLASS \u2014 Aegis Core drum rifle", base: "rifle", bd: 1, leg: 1, lfx: 1, cls: "ar", gcol: 10510591, fcol: 10510591, gcol2: 10132644, anchor: [-411.7, -53.9], lt: [-226.4, -227], muzzle: [0, 0], sight: [-496, 94], auto: 1, flash: 2.4, mag: 36, rate: 0.11, mech: "none", parts: { Trigger: "trigger", Drum: "cylinder" }, groups: { Barrel: "upper", Receiver: "upper", Optic: "upper", Frame: "lower", Trigger: "lower", Drum: "lower", Stock: "attach" }, hide: [] },
         ttr: { label: "TOTALLY TUBULAR ROCKET \u2014 First Timer JR-02", base: "rifle", bd: 1, leg: 1, lfx: 1, cls: "launcher", gcol: 9096240, fcol: 9096240, gcol2: 15757336, anchor: [-764.2, -20], lt: [-420.3, -155.8], muzzle: [0, 0], sight: [-527, 75], auto: 0, flash: 2.6, mag: 1, rate: 0.8, mech: "none", parts: { Trigger: "trigger" }, groups: { Barrel: "upper", Receiver: "upper", Optic: "upper", Body: "lower", Trigger: "lower", Fore: "lower", Stock: "attach" }, hide: [] },
         tok: { label: "THE ONE THAT KNOCKS \u2014 Voidhawk Model IV", base: "rifle", bd: 1, leg: 1, lfx: 1, cls: "launcher", gcol: 10506495, fcol: 10506495, gcol2: 13148248, anchor: [-465.7, -94], lt: [-256.2, -365.8], muzzle: [0, 0], sight: [-817, 167], auto: 0, flash: 3.2, mag: 1, rate: 0.8, mech: "none", parts: { Trigger: "trigger" }, groups: { Tube: "upper", Receiver: "upper", Optic: "upper", Frame: "lower", Trigger: "lower", Fore: "lower", Rear: "attach" }, hide: [] },
-        tgm: { label: "TARGETMASTER \u2014 Voidfall Mark IX", base: "rifle", bd: 1, leg: 1, lfx: 1, cls: "ar", gcol: 10506495, fcol: 10506495, gcol2: 13148248, anchor: [-417.4, -20], lt: [-229.6, -121.5], muzzle: [0, 0], sight: [-530, 290], auto: 1, flash: 2.2, mag: 30, rate: 0.1, mech: "none", parts: { Trigger: "trigger", Mag: "mag" }, groups: { Barrel: "upper", Guard: "upper", Receiver: "upper", Optic: "upper", Lower: "lower", Trigger: "lower", Mag: "lower", Stock: "attach" }, hide: [] },
+        tgm: { label: "TARGETMASTER \u2014 Voidfall Mark IX", base: "rifle", bd: 1, leg: 1, lfx: 1, cls: "ar", gcol: 10506495, fcol: 10506495, gcol2: 13148248, anchor: [-417.4, -20], lt: [-229.6, -121.5], muzzle: [0, 0], sight: [-540, 128], auto: 1, flash: 2.2, mag: 30, rate: 0.1, mech: "none", parts: { Trigger: "trigger", Mag: "mag" }, groups: { Barrel: "upper", Guard: "upper", Receiver: "upper", Optic: "upper", Lower: "lower", Trigger: "lower", Mag: "lower", Stock: "attach" }, hide: [] },
         sam: { label: "SMALL AND MIGHTY \u2014 Voidhawk crystal pistol", base: "pistol", bd: 1, leg: 1, lfx: 1, cls: "hcannon", ltf: [-4e-4, 0.2701, -0.0491], pistolClass: 1, gcol: 10113279, fcol: 10113279, gcol2: 13148248, anchor: [-192.1, -56.9], muzzle: [0, 0], sight: [-172, 44], auto: 0, flash: 1.8, mag: 8, rate: 0.7, mech: "none", parts: { Trigger: "trigger" }, groups: { Slide: "upper", Comp: "upper", Optic: "upper", Frame: "lower", Trigger: "lower", Grip: "attach" }, hide: [] },
-        skm: { label: "SKYMASTER \u2014 Aetherborn launcher", base: "rifle", bd: 1, leg: 1, lfx: 1, cls: "launcher", gcol: 3208432, fcol: 3208432, gcol2: 3811938, anchor: [-596.7, -117], lt: [-587.7, 75.8], muzzle: [0, 0], sight: [-754, 60], auto: 0, flash: 3, mag: 1, rate: 0.8, mech: "none", parts: { Trigger: "trigger" }, groups: { Tube: "upper", Handle: "upper", Optic: "upper", Receiver: "lower", Trigger: "lower", Rear: "lower", Grips: "attach" }, hide: [] },
+        skm: { label: "SKYMASTER \u2014 Aetherborn launcher", base: "rifle", bd: 1, leg: 1, lfx: 1, cls: "launcher", gcol: 3208432, fcol: 3208432, gcol2: 3811938, anchor: [-596.7, -117], lt: [-485, -190], muzzle: [0, 0], sight: [-754, 60], auto: 0, flash: 3, mag: 1, rate: 0.8, mech: "none", parts: { Trigger: "trigger" }, groups: { Tube: "upper", Handle: "upper", Optic: "upper", Receiver: "lower", Trigger: "lower", Rear: "lower", Grips: "attach" }, hide: [] },
         sho: { label: "SHINING ONE \u2014 Aurora Vanguard-7", base: "rifle", bd: 1, leg: 1, lfx: 1, cls: "ar", gcol: 7401727, fcol: 7401727, gcol2: 14212332, anchor: [-586.1, -20], lt: [-228.6, -73.6], muzzle: [0, 0], sight: [-598, 105], auto: 1, flash: 1.6, mag: 30, rate: 10, mech: "none", parts: { Trigger: "trigger", Mag: "mag" }, groups: { Front: "upper", Receiver: "upper", Rail: "upper", Lower: "lower", Trigger: "lower", Mag: "lower", Stock: "attach" }, hide: [] },
         rfd: { label: "ROOKIE'S FIRST DEFENDER \u2014 Crime-Killer HK-44", base: "pistol", bd: 1, leg: 1, lfx: 1, cls: "hcannon", ltf: [-4e-4, 0.2701, -0.0491], pistolClass: 1, gcol: 3205368, fcol: 3205368, gcol2: 1976904, anchor: [-183.5, -31.1], muzzle: [0, 0], sight: [-157, 17], auto: 0, flash: 1.4, mag: 12, rate: 0.5, mech: "none", parts: { Trigger: "trigger" }, groups: { Slide: "upper", Cell: "upper", Frame: "lower", Trigger: "lower", Light: "lower", Grip: "attach" }, hide: [] },
         rk3: { label: "ROCKET III \u2014 Celestial Forge launcher", base: "rifle", bd: 1, leg: 1, lfx: 1, cls: "launcher", gcol: 10506495, fcol: 10506495, gcol2: 10131128, anchor: [-579.9, -131.1], lt: [-318.9, -161.8], muzzle: [0, 0], sight: [-680, 146], auto: 0, flash: 3, mag: 1, rate: 0.8, mech: "none", parts: { Trigger: "trigger" }, groups: { Tube: "upper", Top: "upper", Optic: "upper", Lower: "lower", Trigger: "lower", Rear: "lower", Grips: "attach" }, hide: [] },
@@ -57770,6 +58122,15 @@ measured ${marks[0].distanceTo(marks[1]).toFixed(2)} m` : "") + "\n\n" + gunStat
         return /NVIDIA|GeForce|RTX|GTX|Radeon (RX|Pro)|Arc\(TM\) [AB]\d|Apple M\d/i.test(GPUN) ? "high" : "med";
       })();
       var renderer = new WebGLRenderer({ canvas, antialias: HQ || QUAL !== "low" && devicePixelRatio < 1.5, powerPreference: "high-performance" });
+      {
+        const rr0 = renderer.render.bind(renderer);
+        renderer.render = (a, b) => {
+          if (window.__noR) {
+            a.updateMatrixWorld();
+            if (!b.parent) b.updateMatrixWorld();
+          } else rr0(a, b);
+        };
+      }
       renderer.setPixelRatio(HQ ? Math.min(devicePixelRatio, 2) : 1);
       renderer.shadowMap.enabled = true;
       renderer.shadowMap.type = HQ ? PCFSoftShadowMap : PCFShadowMap;
@@ -58626,6 +58987,48 @@ measured ${marks[0].distanceTo(marks[1]).toFixed(2)} m` : "") + "\n\n" + gunStat
         const d = new Quaternion().setFromUnitVectors(_vc.sub(_va).normalize(), _vt.copy(t).sub(_va).normalize());
         rotWorld(up, new Quaternion().slerp(d, w));
       }
+      var SHF = { min: -9, soft: 5, bind: null, u: null, up: new Vector3(), q: new Quaternion(), d: new Vector3(), c: new Vector3(), a: new Vector3(), h: new Vector3(), q1: new Quaternion(), q2: new Quaternion() };
+      function chestUp() {
+        return SHF.up.copy(Y_UP).applyQuaternion(SHF.q.copy(SHF.bind).premultiply(bones.mixamorigSpine2.getWorldQuaternion(SHF.q1)));
+      }
+      function clavDeg(side) {
+        const c = bones["mixamorig" + side + "Shoulder"].getWorldPosition(SHF.c), a = bones["mixamorig" + side + "Arm"].getWorldPosition(SHF.a);
+        return Math.asin(MathUtils.clamp(SHF.d.subVectors(a, c).normalize().dot(chestUp()), -1, 1)) * 57.29578;
+      }
+      function shoulderSave() {
+        SHF.u = ["Left", "Right"].flatMap((s) => ["Shoulder", "Arm", "ForeArm", "Hand"].map((n) => {
+          const b = bones["mixamorig" + s + n];
+          return [b, b.quaternion.clone()];
+        }));
+      }
+      function shoulderUndo() {
+        if (!SHF.u) return;
+        for (const [b, q] of SHF.u) b.quaternion.copy(q);
+        SHF.u = null;
+      }
+      function shoulderFix() {
+        if (!SHF.bind) return;
+        if (!SHF.u) shoulderSave();
+        man.updateMatrixWorld(true);
+        for (const s of ["Left", "Right"]) {
+          const e = clavDeg(s), x = (SHF.min - e) / SHF.soft, lift = SHF.soft * (x > 20 ? x : Math.log1p(Math.exp(x)));
+          if (lift < 0.05) continue;
+          const sh = bones["mixamorig" + s + "Shoulder"], ar = bones["mixamorig" + s + "Arm"], fo = bones["mixamorig" + s + "ForeArm"], ha = bones["mixamorig" + s + "Hand"];
+          const hp = ha.getWorldPosition(SHF.h).clone(), hq = ha.getWorldQuaternion(new Quaternion()), aq = ar.getWorldQuaternion(new Quaternion());
+          const ax = SHF.d.clone().cross(SHF.up).normalize();
+          rotWorld(sh, SHF.q2.setFromAxisAngle(ax, lift / 57.29578));
+          ar.quaternion.copy(sh.getWorldQuaternion(SHF.q1).invert().multiply(aq));
+          ar.updateMatrixWorld(true);
+          twoBoneIK(ar, fo, ha, hp, 1);
+          ha.quaternion.copy(fo.getWorldQuaternion(SHF.q1).invert().multiply(hq));
+          ha.updateMatrixWorld(true);
+        }
+      }
+      window.__SHF = SHF;
+      window.__shoulders = () => {
+        man.updateMatrixWorld(true);
+        return { L: +clavDeg("Left").toFixed(1), R: +clavDeg("Right").toFixed(1), ok: clavDeg("Left") > -15 && clavDeg("Right") > -15 };
+      };
       var gripW = 0;
       var seatW = 0;
       var NOGRIP = /reload|death|hit_react|boxing|pistol_fire|climb_wall|mantle_/;
@@ -58708,8 +59111,9 @@ measured ${marks[0].distanceTo(marks[1]).toFixed(2)} m` : "") + "\n\n" + gunStat
           {
             const cl2 = bones.mixamorigLeftShoulder;
             for (let i = 0; i < 9 && p.distanceTo(bones.mixamorigLeftArm.getWorldPosition(sh)) > reach; i++) {
-              const c = cl2.getWorldPosition(_vb), a = sh.clone().sub(c), b = p.clone().sub(c), ax = a.clone().cross(b);
-              if (ax.lengthSq() < 1e-10) break;
+              const c = cl2.getWorldPosition(_vb), a = sh.clone().sub(c), b = p.clone().sub(c), u = chestUp(), k = a.clone().cross(b).dot(u);
+              if (Math.abs(k) < 1e-5) break;
+              const ax = u.clone().multiplyScalar(Math.sign(k));
               cl2.getWorldQuaternion(_qa);
               _qb.setFromAxisAngle(ax.normalize(), 0.05).multiply(_qa);
               cl2.parent.getWorldQuaternion(_qa).invert();
@@ -58958,6 +59362,8 @@ measured ${marks[0].distanceTo(marks[1]).toFixed(2)} m` : "") + "\n\n" + gunStat
         }
         mixer = new AnimationMixer(man);
         man.updateMatrixWorld(true);
+        man.updateMatrixWorld(true);
+        SHF.bind = bones.mixamorigSpine2.getWorldQuaternion(new Quaternion()).invert();
         for (const n of ["mixamorigNeck", "mixamorigHead"]) HEADREST[n] = bones[n].getWorldQuaternion(new Quaternion());
         const SB = await (await fetch("guns.bin?v=" + BUILD)).arrayBuffer(), SH = new DataView(SB).getUint32(0, true), SI = JSON.parse(new TextDecoder().decode(new Uint8Array(SB, 4, SH)));
         let nb = performance.now();
@@ -59704,8 +60110,8 @@ measured ${marks[0].distanceTo(marks[1]).toFixed(2)} m` : "") + "\n\n" + gunStat
         slideBoost: 150 * HU,
         slideCap: 400 * HU,
         slideCD: 2,
-        slideFlat: 0.45,
-        slideFric: 1.1,
+        slideFlat: 0.95,
+        slideFric: 1.25,
         slideSteer: 2.5,
         coyote: 0.2,
         jbuf: 0.14,
@@ -59763,21 +60169,21 @@ measured ${marks[0].distanceTo(marks[1]).toFixed(2)} m` : "") + "\n\n" + gunStat
         const y = man.position.y, P = MV.radius;
         for (const b of colsNear(man.position.x, man.position.z)) {
           if (b.max.y <= y + MV.step || b.min.y >= y + 1.8) continue;
-          const x = man.position.x, z = man.position.z, l = x - (b.min.x - P), rr3 = b.max.x + P - x, f = z - (b.min.z - P), k = b.max.z + P - z;
+          const x = man.position.x, z = man.position.z, l = x - (b.min.x - P), rr4 = b.max.x + P - x, f = z - (b.min.z - P), k = b.max.z + P - z;
           const E = -0.04;
-          if (l <= E || rr3 <= E || f <= E || k <= E) continue;
-          if (b.min.y > y + 1.1 || b.min.y > y + MV.step && Math.min(l, rr3, f, k) > 0.4) {
-            if (S.vy > 0 && Math.min(l, rr3, f, k) > 0.06) S.vy = 0;
-            if (Math.min(l, rr3, f, k) > 0.06 && S.airborne && b.min.y - 1.8 >= groundAt(x, z, y)) {
+          if (l <= E || rr4 <= E || f <= E || k <= E) continue;
+          if (b.min.y > y + 1.1 || b.min.y > y + MV.step && Math.min(l, rr4, f, k) > 0.4) {
+            if (S.vy > 0 && Math.min(l, rr4, f, k) > 0.06) S.vy = 0;
+            if (Math.min(l, rr4, f, k) > 0.06 && S.airborne && b.min.y - 1.8 >= groundAt(x, z, y)) {
               man.position.y = b.min.y - 1.8;
               if (S.vy > 0) S.vy = 0;
             }
-            if (Math.min(l, rr3, f, k) > 0.12) continue;
+            if (Math.min(l, rr4, f, k) > 0.12) continue;
           }
           const n = new Vector3();
-          if (Math.min(l, rr3) < Math.min(f, k)) {
-            n.x = l < rr3 ? -1 : 1;
-            man.position.x += n.x * Math.max(0, Math.min(l, rr3));
+          if (Math.min(l, rr4) < Math.min(f, k)) {
+            n.x = l < rr4 ? -1 : 1;
+            man.position.x += n.x * Math.max(0, Math.min(l, rr4));
             if (S.vel.x * n.x < 0) S.vel.x = 0;
           } else {
             n.z = f < k ? -1 : 1;
@@ -59878,7 +60284,7 @@ measured ${marks[0].distanceTo(marks[1]).toFixed(2)} m` : "") + "\n\n" + gunStat
           S.gT = (S.gT || 0) + dt;
           if (S.move === "slide") {
             S.moveT += dt;
-            friction(0.12 + (MV.slideFric - 0.12) * MathUtils.smoothstep(S.moveT, MV.slideFlat * 0.6, MV.slideFlat + 0.5), dt);
+            friction(0.12 + (MV.slideFric - 0.12) * MathUtils.smoothstep(S.moveT, MV.slideFlat * 0.7, MV.slideFlat + 0.45), dt);
             if (wd.lengthSq()) accelerate(wd, MV.crouch, MV.slideSteer, dt, 1);
             if (hsp() < MV.crouch * 1.05) {
               S.move = "normal";
@@ -59904,7 +60310,11 @@ measured ${marks[0].distanceTo(marks[1]).toFixed(2)} m` : "") + "\n\n" + gunStat
             S.coyoteT = S.time;
             S.jumped = false;
             if (S.move === "slide") S.move = "normal";
-          } else man.position.y = g;
+          } else {
+            const st = g - man.position.y;
+            if (Math.abs(st) > 0.03 && Math.abs(st) < 0.6) S.stepY = MathUtils.clamp((S.stepY || 0) - st, -0.6, 0.6);
+            man.position.y = g;
+          }
         } else if (hit && keys.KeyW && !S.dead) {
           const fwd = new Vector3(Math.sin(S.yaw), 0, Math.cos(S.yaw)), facing = -fwd.dot(hit.n), rel = hit.b.max.y - man.position.y;
           if (facing > 0.7) {
@@ -61110,12 +61520,12 @@ measured ${marks[0].distanceTo(marks[1]).toFixed(2)} m` : "") + "\n\n" + gunStat
         for (let i = 0; i < n; i++) {
           const d = dir0.clone();
           if (spr2) d.add(new Vector3((Math.random() - 0.5) * 2, (Math.random() - 0.5) * 2, (Math.random() - 0.5) * 2).multiplyScalar(spr2)).normalize();
-          const mk = (c, rr3, op) => {
+          const mk = (c, rr4, op) => {
             const m = new Mesh(trcGeo, new MeshBasicMaterial({ color: c, transparent: true, opacity: op, blending: AdditiveBlending, depthWrite: false, toneMapped: false }));
             if (op > 0.5) m.material.blending = NormalBlending;
             m.frustumCulled = false;
             m.renderOrder = op > 0.95 ? 5 : 4;
-            m.userData.r = rr3;
+            m.userData.r = rr4;
             scene.add(m);
             return m;
           };
@@ -61155,8 +61565,8 @@ measured ${marks[0].distanceTo(marks[1]).toFixed(2)} m` : "") + "\n\n" + gunStat
           for (const m of T.parts) {
             m.position.copy(p0);
             m.lookAt(p1);
-            const rr3 = m.userData.r * dm;
-            m.scale.set(rr3, rr3, L);
+            const rr4 = m.userData.r * dm;
+            m.scale.set(rr4, rr4, L);
             m.material.opacity = m.material.opacity && k ? m.material.opacity : 0;
             m.visible = k > 0;
           }
@@ -61164,8 +61574,8 @@ measured ${marks[0].distanceTo(marks[1]).toFixed(2)} m` : "") + "\n\n" + gunStat
             const m = T.trail;
             m.position.copy(T.a);
             m.lookAt(p1);
-            const rr3 = m.userData.r * (1 + T.t * 3);
-            m.scale.set(rr3, rr3, Math.max(1e-3, head));
+            const rr4 = m.userData.r * (1 + T.t * 3);
+            m.scale.set(rr4, rr4, Math.max(1e-3, head));
             const fade = T.done < 0 ? 1 : Math.max(0, 1 - (T.t - T.done) / T.smoke);
             m.material.opacity = (m.userData.op ??= m.material.opacity) * fade;
           }
@@ -61285,6 +61695,10 @@ measured ${marks[0].distanceTo(marks[1]).toFixed(2)} m` : "") + "\n\n" + gunStat
             B.sp.material.dispose();
             solars.splice(i, 1);
             solarBurst(B.g, B.end);
+            if (S.time - (S.solB || -9) > 0.12) {
+              S.solB = S.time;
+              blast(B.end, B.g, 0.5, { quiet: 1 });
+            }
           }
         }
       }
@@ -61372,21 +61786,7 @@ measured ${marks[0].distanceTo(marks[1]).toFixed(2)} m` : "") + "\n\n" + gunStat
         const m = new Mesh(new CapsuleGeometry(big ? 0.028 : 0.022, 0.04, 4, 10), new MeshStandardMaterial({ color: g === "thc" ? 2767432 : 6185024, metalness: 0.5, roughness: 0.45, emissive: gc || 0, emissiveIntensity: gc ? 0.6 : 0 }));
         m.castShadow = false;
         scene.add(m);
-        grenades.push({ m, from: a.clone(), end: end.clone(), T: Math.max(0.25, a.distanceTo(end) / 32), t0: S.time, glow: gc });
-      }
-      function boomAt(p, col = 16756848, size = 1, g = null) {
-        if (g) sfxMyth(g, "impact");
-        else sfx2("boom");
-        const fb = new Sprite(new SpriteMaterial({ map: flashTex, blending: AdditiveBlending, depthWrite: false, transparent: true, color: col }));
-        fb.position.copy(p);
-        scene.add(fb);
-        const L = lightGet();
-        L.color.setHex(16752704);
-        L.intensity = 400 * size;
-        L.position.copy(p).add(v2.set(0, 0.3, 0));
-        booms.push({ fb, L, t: 0, size });
-        for (let k = 0; k < 60 * size; k++) spark(p, v2.set(0, 1, 0), k % 3 ? 16752704 : 8421504);
-        for (let k = 0; k < 10 * size; k++) puff(p.clone().add(new Vector3((Math.random() - 0.5) * 0.6, Math.random() * 0.4, (Math.random() - 0.5) * 0.6)), 0.6 + Math.random() * 0.6, 1.6);
+        grenades.push({ g, m, from: a.clone(), end: end.clone(), T: Math.max(0.25, a.distanceTo(end) / 32), t0: S.time, glow: gc });
       }
       function splash(g, p, direct, rad = 3) {
         for (const t of targets) {
@@ -61400,116 +61800,20 @@ measured ${marks[0].distanceTo(marks[1]).toFixed(2)} m` : "") + "\n\n" + gunStat
           S.dmgLog = (S.dmgLog || []).concat([[g, n, "splash"]]).slice(-50);
         }
       }
-      var blasts = [];
-      var ringTex = (() => {
-        const c = document.createElement("canvas");
-        c.width = c.height = 128;
-        const x = c.getContext("2d"), gr = x.createRadialGradient(64, 64, 40, 64, 64, 64);
-        gr.addColorStop(0, "rgba(255,240,210,0)");
-        gr.addColorStop(0.75, "rgba(255,235,200,0.75)");
-        gr.addColorStop(0.9, "rgba(255,220,180,0.25)");
-        gr.addColorStop(1, "rgba(255,220,180,0)");
-        x.fillStyle = gr;
-        x.fillRect(0, 0, 128, 128);
-        return new CanvasTexture(c);
-      })();
-      var fireTex = (heat, seed) => {
-        const N = 128, c = document.createElement("canvas");
-        c.width = c.height = N;
-        const x = c.getContext("2d"), im = x.createImageData(N, N), D = im.data;
-        const h = (a, b) => {
-          const q = Math.sin(a * 127.1 + b * 311.7 + seed * 74.7) * 43758.5453;
-          return q - Math.floor(q);
-        };
-        const vn = (a, b) => {
-          const i = Math.floor(a), j = Math.floor(b), u = a - i, v = b - j, su = u * u * (3 - 2 * u), sv = v * v * (3 - 2 * v);
-          return (h(i, j) * (1 - su) + h(i + 1, j) * su) * (1 - sv) + (h(i, j + 1) * (1 - su) + h(i + 1, j + 1) * su) * sv;
-        };
-        const fb = (a, b) => vn(a, b) * 0.5 + vn(a * 2.1, b * 2.1) * 0.27 + vn(a * 4.3, b * 4.3) * 0.15 + vn(a * 8.7, b * 8.7) * 0.08;
-        const R4 = [[0, 14, 11, 10], [0.28, 46, 20, 12], [0.45, 150, 34, 8], [0.62, 240, 96, 14], [0.8, 255, 184, 52], [1, 255, 246, 200]];
-        for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) {
-          const a = (i / N - 0.5) * 2, b = (j / N - 0.5) * 2, w = fb(a * 2 + 9, b * 2 + 4), n = fb(a * 2.6 + w * 2.4, b * 2.6 - w * 2.2), r = Math.hypot(a, b);
-          const ridge = 1 - Math.abs(2 * n - 1), body = Math.max(0, Math.min(1, (1.02 - r - (n - 0.5) * 1.1) * 2.6)), t2 = Math.max(0, Math.min(1, (ridge * 1.25 - 0.42 + (0.35 - r * 0.55)) * heat + (1 - heat) * ridge * 0.16));
-          let k = 0;
-          while (k < 4 && t2 > R4[k + 1][0]) k++;
-          const A = R4[k], B = R4[k + 1], u = (t2 - A[0]) / (B[0] - A[0]), o = (j * N + i) * 4, edge = Math.max(0, Math.min(1, (0.98 - r) * 6));
-          for (let q = 0; q < 3; q++) D[o + q] = A[q + 1] + (B[q + 1] - A[q + 1]) * u;
-          D[o + 3] = 255 * body * edge;
-        }
-        x.putImageData(im, 0, 0);
-        const t = new CanvasTexture(c);
-        t.colorSpace = SRGBColorSpace;
-        return t;
-      };
-      var FT = [[1, 1], [1, 2], [0.95, 3]].map((a) => fireTex(...a));
-      var FTC = [[0.62, 1], [0.6, 2], [0.58, 3]].map((a) => fireTex(...a));
-      var FTS = [fireTex(0, 5), fireTex(0.12, 6)];
-      function blast(p0, g, K2 = 1) {
-        sfxMyth(g, "impact");
-        const toEye = camera.position.clone().sub(p0).normalize(), p = p0.clone().addScaledVector(toEye, 0.7), rr3 = (a, b) => a + Math.random() * (b - a);
-        const add = (tex2, o) => {
-          const sp = new Sprite(new SpriteMaterial({ map: tex2, transparent: true, depthWrite: false, opacity: 0, rotation: o.rot ?? rr3(0, 6.28), toneMapped: !o.hot, blending: o.add ? AdditiveBlending : NormalBlending }));
-          sp.position.copy(p).add(o.off || v2.set(0, 0, 0));
-          sp.scale.setScalar(0.01);
-          sp.visible = false;
-          scene.add(sp);
-          blasts.push({ sp, t: -(o.at || 0), ...o });
-        };
-        add(flashTex, { kind: "flash", life: 0.11, s0: 4 * K2, s1: 6.5 * K2, add: 1, hot: 1 });
-        add(ringTex, { kind: "ring", life: 0.28, s0: 0.8 * K2, s1: 9 * K2, add: 1, hot: 1 });
-        add(flashTex, { kind: "glow", life: 0.55, s0: 3 * K2, s1: 5.5 * K2, add: 1, hot: 1 });
-        for (let i = 0; i < 9; i++) {
-          const d2 = new Vector3(rr3(-1, 1), rr3(0, 1), rr3(-1, 1)).normalize();
-          add(FTS[i % 2], { kind: "smoke", life: rr3(1.3, 2.3), at: rr3(0.1, 0.3), s0: 1.6 * K2, s1: rr3(3.2, 4.8) * K2, off: d2.clone().multiplyScalar(0.7), vel: d2.multiplyScalar(rr3(0.6, 1.8)).add(new Vector3(0, 1.1, 0)), spin: rr3(-0.5, 0.5) });
-        }
-        for (let i = 0; i < 22; i++) {
-          const d2 = new Vector3(rr3(-1, 1), rr3(-0.4, 1), rr3(-1, 1)).normalize(), m = Math.sqrt(i / 22), life = rr3(0.4, 0.8) * (1.25 - 0.4 * m), v = i % 3, at2 = rr3(0, 0.04), off = d2.clone().multiplyScalar(0.5 * m), vel = d2.multiplyScalar(rr3(3, 5.5) * m * K2), spin = rr3(-1.2, 1.2), s1 = rr3(1.7, 2.9) * (1.15 - 0.45 * m) * K2, rot = rr3(0, 6.28);
-          add(FTC[v], { kind: "cool", life: life * 1.35, at: at2, s0: 0.5 * K2, s1, hot: 1, off, vel: vel.clone(), spin, rot });
-          add(FT[v], { kind: "fire", life, at: at2, s0: 0.5 * K2, s1, hot: 1, off, vel, spin, rot });
-        }
-        for (let i = 0; i < 46; i++) spark(p, v2.set(rr3(-1, 1), rr3(-0.1, 1.2), rr3(-1, 1)).normalize().multiplyScalar(rr3(1, 3.2)), i % 4 === 3 ? 2630688 : i % 2 ? 16756800 : 16738840);
-        const L = lightGet();
-        L.color.setHex(16748600);
-        L.intensity = 900 * K2;
-        L.position.copy(p).addScaledVector(toEye, 0.6);
-        const fb = new Sprite(new SpriteMaterial({ visible: false }));
-        scene.add(fb);
-        booms.push({ fb, L, t: 0, size: 2.2 });
-        const d = p.distanceTo(camera.position);
-        if (d < 18) shakeBlast(1 - d / 18);
+      var BOOM = window.__boom = createBoomFX(scene, camera, { ground: groundAt, sun, light: lightGet, free: lightPut, low: () => QUAL === "low" });
+      function blast(p, g, K2 = 1, o = {}) {
+        if (o.quiet) {
+        } else if (o.snd) sfx2(o.snd);
+        else sfxMyth(g, "impact");
+        BOOM.blast(p, K2, o);
+        const d = p.distanceTo(camera.position), R4 = 14 + 6 * K2;
+        if (d < R4) shakeBlast((1 - d / R4) * Math.min(1.3, 0.5 + 0.5 * K2));
       }
+      var BOOMK = (g) => gunCls(g) === "launcher" ? 1.35 : MICRO.includes(g) ? 0.85 : 1.05;
+      var hitN = (R4) => R4 && R4.h && R4.h.face ? R4.h.face.normal.clone().transformDirection(R4.h.object.matrixWorld) : null;
       function shakeBlast(k) {
         SHK.a = Math.min(0.035, SHK.a + 0.03 * k);
         SHK.f = Math.max(SHK.f, 2.4 * k);
-      }
-      function tickBlasts(dt) {
-        for (let i = blasts.length - 1; i >= 0; i--) {
-          const B = blasts[i];
-          B.t += dt;
-          if (B.t < 0) continue;
-          const u = B.t / B.life;
-          if (u >= 1) {
-            scene.remove(B.sp);
-            B.sp.material.dispose();
-            blasts.splice(i, 1);
-            continue;
-          }
-          const m = B.sp.material, e = 1 - Math.pow(1 - u, 3);
-          B.sp.visible = true;
-          B.sp.scale.setScalar(B.s0 + (B.s1 - B.s0) * e);
-          if (B.vel) {
-            B.sp.position.addScaledVector(B.vel, dt * (1 - u));
-            m.rotation += B.spin * dt;
-            if (B.sp.position.y < 0.3) B.sp.position.y = 0.3;
-          }
-          if (B.kind === "fire") m.opacity = Math.min(1, u * 14) * Math.pow(1 - u, 0.8);
-          else if (B.kind === "cool") {
-            m.opacity = Math.min(1, u * 14) * (u > 0.5 ? (1 - u) / 0.5 : 1);
-            m.color.setScalar(1 - 0.75 * Math.max(0, (u - 0.35) / 0.65));
-          } else if (B.kind === "smoke") m.opacity = 0.42 * Math.min(1, u * 5) * (1 - u);
-          else if (B.kind === "glow") m.opacity = 0.55 * (1 - u) * (1 - u);
-          else m.opacity = B.kind === "ring" ? 0.8 * (1 - u) : 1 - u * u;
-        }
       }
       function puff(p, s0, life) {
         const sp = new Sprite(new SpriteMaterial({ map: smokeTex, transparent: true, depthWrite: false, opacity: 0.55 }));
@@ -61519,7 +61823,7 @@ measured ${marks[0].distanceTo(marks[1]).toFixed(2)} m` : "") + "\n\n" + gunStat
         puffs.push({ sp, s0, life, t: 0 });
       }
       function stepRockets(dt) {
-        tickBlasts(dt);
+        BOOM.tick(dt);
         for (let i = rockets.length - 1; i >= 0; i--) {
           const R4 = rockets[i];
           R4.v = R4.k < 1 ? Math.min(150, R4.v + dt * 420) : Math.min(70, R4.v + dt * 160);
@@ -61535,11 +61839,10 @@ measured ${marks[0].distanceTo(marks[1]).toFixed(2)} m` : "") + "\n\n" + gunStat
           if (R4.s >= R4.dist) {
             scene.remove(R4.grp);
             rockets.splice(i, 1);
-            if (R4.k < 1) blast(R4.end, R4.g);
-            else boomAt(R4.end, 16756848, 1.3, null);
+            blast(R4.end, R4.g, BOOMK(R4.g), { n: hitN(R4.res), snd: R4.k < 1 ? null : "boom" });
             if (R4.res) {
               impact(R4.g, R4.res);
-              splash(R4.g, R4.end, R4.res.h && R4.res.h.object);
+              splash(R4.g, R4.end, R4.res.h && R4.res.h.object, R4.k < 1 ? 3 : 4.5);
             }
           }
         }
@@ -61634,11 +61937,14 @@ measured ${marks[0].distanceTo(marks[1]).toFixed(2)} m` : "") + "\n\n" + gunStat
           t.d.normalize();
         });
         for (const t of tracers.slice(n0)) t.spd = t.dist / Math.max(R4[0].t, 1 / 90);
-        if (MICRO.includes(g)) {
+        if (GL_IDS.includes(g)) {
+          const K2 = grenades[grenades.length - 1];
+          if (K2 && K2.g === g) K2.res = R4[0];
+        } else if (MICRO.includes(g) || cl2 === "launcher") {
           const K2 = rockets[rockets.length - 1];
           if (K2 && K2.g === g) {
             K2.res = R4[0];
-            K2.v = 55;
+            if (K2.k < 1) K2.v = 55;
           }
         } else if (!GL_IDS.includes(g) && cl2 !== "launcher") for (const r of R4) waitT(r.t).then(() => impact(g, r));
       }
@@ -61654,7 +61960,7 @@ measured ${marks[0].distanceTo(marks[1]).toFixed(2)} m` : "") + "\n\n" + gunStat
         m.castShadow = false;
         scene.add(m);
         if (h && !h.object.userData.world) h.object.userData.hit = 1;
-        grenades.push({ m, from: v1.clone(), end, T: Math.max(0.2, v1.distanceTo(end) / 40), t0: S.time });
+        grenades.push({ g: "trusted", m, from: v1.clone(), end, T: Math.max(0.2, v1.distanceTo(end) / 40), t0: S.time });
         if (window.__shotHook) window.__shotHook("trusted");
       }
       function stepGrenades(dt) {
@@ -61666,7 +61972,11 @@ measured ${marks[0].distanceTo(marks[1]).toFixed(2)} m` : "") + "\n\n" + gunStat
           if (u >= 1) {
             scene.remove(g.m);
             grenades.splice(i, 1);
-            boomAt(g.end, g.glow ? 10479871 : 16756848, 1);
+            blast(g.end, g.g, BOOMK(g.g), { n: hitN(g.res), snd: "boom", tint: g.glow && !fireHue(g.glow) ? 1 : 0 });
+            if (g.res) {
+              impact(g.g, g.res);
+              splash(g.g, g.end, g.res.h && g.res.h.object, 4);
+            }
           }
         }
         for (let i = booms.length - 1; i >= 0; i--) {
@@ -61821,10 +62131,34 @@ measured ${marks[0].distanceTo(marks[1]).toFixed(2)} m` : "") + "\n\n" + gunStat
       canvas.addEventListener("contextmenu", (e) => e.preventDefault());
       addEventListener("mousemove", (e) => {
         if (document.pointerLockElement !== canvas) return;
-        S.yaw -= e.movementX * 22e-4;
-        S.pitch = MathUtils.clamp(S.pitch - e.movementY * 22e-4, -0.6, 0.6);
+        const ms = 22e-4 * lookK();
+        S.yaw -= e.movementX * ms;
+        S.pitch = MathUtils.clamp(S.pitch - e.movementY * ms, -0.6, 0.6);
       });
-      addEventListener("wheel", (e) => !INS.on && equip(ORDER[(ORDER.indexOf(S.loadWant || S.want || S.gun) + (e.deltaY > 0 ? 1 : ORDER.length - 1)) % ORDER.length]));
+      function lookK() {
+        return S.ads ? Math.min(1, Math.tan(camera.fov * Math.PI / 360) / Math.tan((S.fp ? 72 : 55) * Math.PI / 360)) : 1;
+      }
+      S.zoomLv = {};
+      var zoomEl = null;
+      var zoomTo = 0;
+      function zoomStep(d) {
+        const n = MathUtils.clamp((S.zoomLv[S.gun] || 0) + d, 0, ZLV.length - 1);
+        if (n === (S.zoomLv[S.gun] || 0)) return;
+        S.zoomLv[S.gun] = n;
+        sfx2("cloth");
+        if (!zoomEl) {
+          zoomEl = document.createElement("div");
+          zoomEl.style.cssText = "position:fixed;left:50%;bottom:16%;transform:translateX(-50%);z-index:6;font:600 15px monospace;color:#fff;background:rgba(0,0,0,.45);padding:4px 10px;border-radius:4px;transition:opacity .25s;pointer-events:none";
+          document.body.appendChild(zoomEl);
+        }
+        zoomEl.textContent = "ZOOM " + ((S.fp ? FP_TUNING[S.gun].zoom : 1.4) * ZLV[n]).toFixed(1) + "x";
+        zoomEl.style.opacity = 1;
+        clearTimeout(zoomTo);
+        zoomTo = setTimeout(() => {
+          zoomEl.style.opacity = 0;
+        }, 900);
+      }
+      addEventListener("wheel", (e) => !INS.on && (S.ads && S.gun) ? zoomStep(e.deltaY < 0 ? 1 : -1) : !INS.on && equip(ORDER[(ORDER.indexOf(S.loadWant || S.want || S.gun) + (e.deltaY > 0 ? 1 : ORDER.length - 1)) % ORDER.length]));
       var toastEl = null;
       var toastT = 0;
       function toast(t) {
@@ -61844,7 +62178,7 @@ measured ${marks[0].distanceTo(marks[1]).toFixed(2)} m` : "") + "\n\n" + gunStat
       function hud() {
         if (!S.gun) return;
         const c = GUNS[S.gun];
-        hudEl.innerHTML = `<b>${c.label}</b><span>${S.ammo[S.gun]} / ${c.mag}${S.loadWant ? " \xB7 loading " + GUNS[S.loadWant].label.split(" \u2014 ")[0] : ""}</span><div class=k>M: music on/off \xB7 , . music volume \xB7 I: animation inspector \xB7 1-9 0 - / Q E / wheel: weapon \xB7 LMB fire${c.auto ? " (hold)" : ""} \xB7 RMB aim \xB7 R reload \xB7 WASD move \xB7 Shift sprint (any direction) \xB7 C crouch / slide while sprinting \xB7 Space jump \xB7 Space again in the air: FLY (hold = fly while held, tap = on / off, floats when empty, lands = refill) \xB7 Space while climbing: wall bounce \xB7 new direction right after a jump: lurch \xB7 jump at the top of a mantle: superglide \xB7 jump into a ledge + W: mantle \xB7 W into a wall in the air: climb \xB7 H hit \xB7 K die/get up \xB7 V first/third person \xB7 F inspect (first person) \xB7 F2 developer tools \xB7 G graphics: ${QUAL}</div><div class=k>arms: ${S.upperAct ? S.upperAct.getClip().name.replace("_up", "") : ""} | ${S.vel.length().toFixed(1)} m/s</div>`;
+        hudEl.innerHTML = `<b>${c.label}</b><span>${S.ammo[S.gun]} / ${c.mag}${S.loadWant ? " \xB7 loading " + GUNS[S.loadWant].label.split(" \u2014 ")[0] : ""}</span><div class=k>M: music on/off \xB7 , . music volume \xB7 I: animation inspector \xB7 1-9 0 - / Q E / wheel: weapon (wheel while aiming: zoom level) \xB7 LMB fire${c.auto ? " (hold)" : ""} \xB7 RMB aim \xB7 R reload \xB7 WASD move \xB7 Shift sprint (any direction) \xB7 C crouch / slide while sprinting \xB7 Space jump \xB7 Space again in the air: FLY (hold = fly while held, tap = on / off, floats when empty, lands = refill) \xB7 Space while climbing: wall bounce \xB7 new direction right after a jump: lurch \xB7 jump at the top of a mantle: superglide \xB7 jump into a ledge + W: mantle \xB7 W into a wall in the air: climb \xB7 H hit \xB7 K die/get up \xB7 V first/third person \xB7 F inspect (first person) \xB7 F2 developer tools \xB7 G graphics: ${QUAL}</div><div class=k>arms: ${S.upperAct ? S.upperAct.getClip().name.replace("_up", "") : ""} | ${S.vel.length().toFixed(1)} m/s</div>`;
       }
       var clock = new Clock();
       var hudT = 0;
@@ -61947,6 +62281,7 @@ measured ${marks[0].distanceTo(marks[1]).toFixed(2)} m` : "") + "\n\n" + gunStat
         }
         const f = (keys.KeyW ? 1 : 0) - (keys.KeyS ? 1 : 0), r = (keys.KeyD ? 1 : 0) - (keys.KeyA ? 1 : 0);
         if (S.dead || S.fullAct) {
+          shoulderUndo();
           slideUndo();
           S.vel.multiplyScalar(Math.exp(-dt * 8));
           locomotion(dt, 0, 0);
@@ -61977,8 +62312,10 @@ measured ${marks[0].distanceTo(marks[1]).toFixed(2)} m` : "") + "\n\n" + gunStat
         climbUndo();
         flyUndo();
         slideUndo();
+        shoulderUndo();
         blend(dt);
         mixer.update(dt);
+        shoulderSave();
         if (S.airborne) {
           const h = bones.mixamorigHips;
           man.updateMatrixWorld(true);
@@ -61999,6 +62336,7 @@ measured ${marks[0].distanceTo(marks[1]).toFixed(2)} m` : "") + "\n\n" + gunStat
         bodyMotion(dt);
         lookForward(S.pitch);
         wrist();
+        shoulderFix();
         hW = MathUtils.damp(hW, handTarget(), 30, dt);
         applyGrips(dt, S.upperAct && S.upperAct.getClip().name, S.upperAct);
         aimAtCrosshair(dt);
@@ -62109,7 +62447,9 @@ measured ${marks[0].distanceTo(marks[1]).toFixed(2)} m` : "") + "\n\n" + gunStat
         if (S.fp && fp) {
           S.eyeH = MathUtils.damp(S.eyeH || 1.62, S.move === "slide" ? 0.95 : 1.62 - 0.47 * (S.ck || 0), 16, dt);
           const cb = fp.cam || { y: 0, roll: 0 };
-          camPos.set(man.position.x, man.position.y + S.eyeH + cb.y + FL_.y, man.position.z);
+          S.stepY = MathUtils.damp(S.stepY || 0, 0, 13, dt);
+          if (S.airborne) S.stepY *= 0.8;
+          camPos.set(man.position.x, man.position.y + S.eyeH + cb.y + FL_.y + S.stepY, man.position.z);
           camera.position.copy(camPos);
           SHK.t += dt * 60;
           SHK.a *= Math.exp(-dt * 18);
@@ -62140,7 +62480,7 @@ measured ${marks[0].distanceTo(marks[1]).toFixed(2)} m` : "") + "\n\n" + gunStat
           const v = Math.hypot(S.vel.x, S.vel.z, S.fly ? S.vy : 0), aw = S.fp && fp && fp.state ? fp.state.ads : S.ads ? 1 : 0;
           S.fovK = MathUtils.damp(S.fovK || 0, (1 - 0.85 * aw) * (MathUtils.clamp((v - MV.sprint) / 5, 0, 1) * 7 + (S.fly ? 3 : 0) + 7 * (S.flyKick || 0)), 7, dt);
         }
-        camera.fov = MathUtils.lerp(camera.fov, (S.fp && fp ? fp.fov() : S.ads ? S.gun === "sniper" ? 25 : 40 : 55) + S.fovK, 1 - Math.exp(-dt * 12)) + SHK.f * (S.ads ? 0.4 : 1) * 0.35;
+        camera.fov = MathUtils.lerp(camera.fov, (S.fp && fp ? fp.fov() : S.ads ? 2 * Math.atan(Math.tan(20 * Math.PI / 180) / ((S.gun === "sniper" ? 1.65 : 1) * ZLV[S.zoomLv[S.gun] || 0])) * 180 / Math.PI : 55) + S.fovK, 1 - Math.exp(-dt * 12)) + SHK.f * (S.ads ? 0.4 : 1) * 0.35;
         camera.updateProjectionMatrix();
         sun.position.set(man.position.x + 4, 8, man.position.z - 3);
         sun.target.position.copy(man.position);
@@ -62354,9 +62694,11 @@ measured ${marks[0].distanceTo(marks[1]).toFixed(2)} m` : "") + "\n\n" + gunStat
         }
       });
       function inspectorFrame(dt) {
+        shoulderUndo();
         mixer.update(INS.playing ? dt * INS.speed : 0);
         if (!/death|jump|hit|boxing/.test(INS.clipName)) {
           lookForward(0);
+          shoulderFix();
           applyGrips(null, INS.clipName, INS.act);
         }
         const c = INS.act.getClip(), f = Math.round(INS.act.time * FPS), n = Math.round(c.duration * FPS);
@@ -62478,6 +62820,8 @@ measured ${marks[0].distanceTo(marks[1]).toFixed(2)} m` : "") + "\n\n" + gunStat
         frame();
         if (location.search.includes("inspect")) setTimeout(() => insToggle(true), 50);
         DBG.start();
+        window.__ORDER = ORDER;
+        window.__rend = renderer;
         window.__S = S;
         window.__man = man;
         window.__mixer = mixer;
