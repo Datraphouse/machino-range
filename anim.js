@@ -51673,7 +51673,7 @@ void main(){ vec4 t = vI == 1 ? texture(uF, vU) : texture(uS, vU); if (t.a < .45
         F.lfix ??= {};
         if (fkey && !drawing && !reloading && !(fkey in F.lfix)) {
           if ((F.lseen?.[fkey] || 0) > 12) {
-            const tg = !best || GUNS[g].wrap ? null : F.lgap > 0.07 ? 0.045 : F.lgap < -0.025 ? 0 : null;
+            const tg = !best || GUNS[g].wrap || GUNS[g].lh ? null : F.lgap > 0.07 ? 0.045 : F.lgap < -0.025 ? 0 : null;
             F.lfix[fkey] = tg === null ? null : best.d.clone().transformDirection(mw.clone().invert()).multiplyScalar(F.lgap - tg);
           }
         }
@@ -52926,6 +52926,7 @@ void main(){ vec4 t = vI == 1 ? texture(uF, vU) : texture(uS, vU); if (t.a < .45
       if (FPG.pru) Object.assign(FPG.pru, { near: 0.03, rlHip: [0.21, -0.13, 0.26], rlAds: [0.32, -0.19, 0.34] });
       if (FPG.ttr) Object.assign(FPG.ttr, { near: 0.03, rlHip: [0.21, -0.13, 0.24], rlAds: [0.33, -0.2, 0.33] });
       if (FPG.tok) Object.assign(FPG.tok, { near: 0.03, rlHip: [0.21, -0.13, 0.28], rlAds: [0.33, -0.2, 0.37] });
+      if (FPG.fsk) Object.assign(FPG.fsk, { near: 0.03, rlHip: [0.25, -0.14, 0.45], rlAds: [0.32, -0.2, 0.56] });
       if (FPG.elk) Object.assign(FPG.elk, { near: 0.03, adsZ: 0.12, clean: 1 });
       if (FPG.wnf) Object.assign(FPG.wnf, { near: 0.03, adsZ: 0.1, clean: 1, pipAds: 1, pip: { r: 0.0112, zoom: 3, gain: 1.7, col: 16752704 } });
       if (FPG.upc) Object.assign(FPG.upc, { near: 0.03, adsZ: 0.27, hip: [0.4, -0.08, -0.27] });
@@ -58027,7 +58028,7 @@ measured ${marks[0].distanceTo(marks[1]).toFixed(2)} m` : "") + "\n\n" + gunStat
         bjx: { label: "BURNING JUSTICE \u2014 Mythic crystal-core assault rifle", base: "rifle", bd: 1, leg: 1, lfx: 1, cls: "ar", gcol: 16747038, fcol: 16747038, anchor: [-727.9, -68.4], lt: [-389.5, -68.4], muzzle: [0, 0], sight: [-706.3, 124.6], auto: 1, flash: 2.2, mag: 30, rate: 0.09, mech: "none", parts: { Trigger: "trigger", Mag: "mag" }, groups: { Receiver: "upper", Shroud: "upper", Optic: "upper", SpinCrystal: "upper", RecoilHandle: "upper", Lower: "lower", Fore: "lower", Trigger: "lower", Mag: "lower", Barrel: "lower", Stock: "attach" }, hide: [] },
         bnm: { label: "BOOMNIMYTE \u2014 Mythic star-map rocket launcher", base: "rifle", bd: 1, leg: 1, lfx: 1, cls: "launcher", gcol: 16747044, fcol: 16747044, anchor: [-736, -137.6], lt: [-461, -163.4], muzzle: [0, 0], sight: [-700.6, 133.9], auto: 0, flash: 3, mag: 3, rate: 0.9, mech: "none", parts: { Trigger: "trigger" }, groups: { Receiver: "upper", Top: "upper", Optic: "upper", SpinOrb: "upper", Lower: "lower", Fore: "lower", Trigger: "lower", PulseCoil: "lower", Rear: "attach" }, hide: [] },
         lsk: { label: "LIL SHOCKA JR \u2014 Mythic arc target sidearm", base: "pistol", bd: 1, leg: 1, lfx: 1, cls: "hcannon", ltf: [-4e-4, 0.2701, -0.0491], pistolClass: 1, gcol: 10636543, fcol: 10636543, anchor: [-343, -58], muzzle: [0, 0], sight: [-338, 36], auto: 0, flash: 1.6, mag: 10, rate: 0.3, mech: "none", parts: { Mag: "mag", Trigger: "trigger" }, groups: { Barrels: "upper", Frame: "upper", RecoilBolt: "upper", Mag: "lower", Trigger: "lower", Grip: "attach" }, hide: [] },
-        fsk: { label: "FLYING SKIES \u2014 Mythic eagle rocket launcher", base: "rifle", bd: 1, leg: 1, lfx: 1, cls: "launcher", gcol: 16752688, fcol: 16752688, anchor: [-725, -185], lt: [-460, -135], muzzle: [0, 0], sight: [-740, 125], auto: 0, flash: 2.6, mag: 1, rate: 1, mech: "none", parts: { Mag: "mag", Trigger: "trigger" }, groups: { Barrels: "upper", Receiver: "upper", Lower: "lower", Mag: "lower", Trigger: "lower", Grip: "attach" }, hide: [] },
+        fsk: { label: "FLYING SKIES \u2014 Mythic eagle rocket launcher", base: "rifle", bd: 1, leg: 1, lfx: 1, env: 0.95, cls: "launcher", gcol: 16752688, fcol: 16752688, gcol2: 16756800, anchor: [-592, -160], lt: [-213, -226], lh: { c: [-213, -226], ax: [0.677, -0.736], r: 21.5 }, muzzle: [0, 0], sight: [-740, 125], auto: 0, flash: 2.6, mag: 1, rate: 1, mech: "none", parts: { Mag: "mag", Trigger: "trigger" }, groups: { Muzzle: "upper", Housing: "upper", Pods: "upper", RearTube: "upper", PlasmaFire: "upper", GlowCyan: "upper", Glow3: "upper", OpticGlass: "upper", Chassis: "lower", Trigger: "lower", Mag: "lower", Eagle: "attach", Grip: "attach" }, hide: [] },
         ppc: { label: "POPCORN POPPER \u2014 Mythic glass-kettle grenade launcher", base: "rifle", bd: 1, leg: 1, lfx: 1, cls: "launcher", gcol: 16753194, fcol: 16753194, gcol2: 16729112, anchor: [-568.8, -108], lt: [-197, -94], muzzle: [0, 0], sight: [-583.2, 86.4], auto: 0, flash: 2.8, mag: 6, rate: 0.55, mech: "none", magAx: [1, 0, 0], magW: 0.215, carry: { GlowDrum: "Drum", Glow2Drum: "Drum", OpticFrostDrum: "Drum" }, parts: { Drum: "mag", Trigger: "trigger" }, groups: { Barrels: "upper", Frame: "upper", Receiver: "upper", Decals: "upper", Stock: "lower", Trigger: "lower", RecoilBolt: "lower", Grip: "lower", Drum: "attach" }, hide: [] },
         pbx: { label: "PROTOTYPE BLASTER \u2014 Mythic twin-rail trace rifle", base: "rifle", bd: 1, leg: 1, lfx: 1, cls: "ar", gcol: 4897023, fcol: 4897023, anchor: [-669.9, -73.2], lt: [-300.3, -80.9], muzzle: [0, 0], sight: [-537.5, 100.9], auto: 1, flash: 2.4, mag: 80, rate: 0.075, mech: "none", parts: { Mag: "mag", Trigger: "trigger" }, groups: { Barrels: "upper", Frame: "upper", SpinCore: "lower", Mag: "lower", Trigger: "lower", RecoilBolt: "lower", Grip: "attach", Stock: "attach" }, hide: [] },
         twl: { label: "THE WALL \u2014 Mythic patrol slug shotgun", base: "rifle", bd: 1, leg: 1, lfx: 1, cls: "pump", gcol: 16751146, fcol: 16751146, anchor: [-812, -88], lt: [-270, -66], muzzle: [0, 0], sight: [-706, 63], auto: 0, flash: 2.8, mag: 5, rate: 0.85, mech: "pump", parts: { Mag: "mag", Trigger: "trigger", Forend: "pump" }, pumpT: 0.068, rcol: 5832586, groups: { Barrels: "upper", Forend: "upper", Harness: "upper", Frame: "lower", Trigger: "lower", Mag: "lower", SpinRing: "lower", Grip: "attach", Optic: "attach", OpticLens: "attach", GlowCable: "attach", GlowRing: "attach" }, hide: [] },
@@ -59847,6 +59848,53 @@ measured ${marks[0].distanceTo(marks[1]).toFixed(2)} m` : "") + "\n\n" + gunStat
           L.elements[14] += cfg.ltf[2];
         }
         GRIPS[name] = { L: L.toArray(), rootLocal: B.rootLocal, F: B.F };
+        if (cfg.lh) handleGrip(name, cfg.lh, bl);
+      }
+      function handleGrip(name, h, bl) {
+        const V3 = (...a) => new Vector3(...a), bn = (n2) => bones["mixamorigLeftHand" + n2], X = V3(1, 0, 0), Z = V3(0, 0, 1), r = h.r / 1e3, QA = (ax, a) => new Quaternion().setFromAxisAngle(ax, a);
+        const mid = bn("Middle1").position, len = mid.length(), f = mid.clone().normalize(), x = X.clone().addScaledVector(f, -X.dot(f)).normalize(), n = x.clone().cross(f), s = f.clone().cross(n);
+        const u = V3(0, h.ax[0], -h.ax[1]).normalize(), q = QA(u, h.phi || 0), f1 = V3(0, -u.z, u.y).applyQuaternion(q), n1 = V3(-1, 0, 0).applyQuaternion(q), s1 = f1.clone().cross(n1);
+        const R4 = new Matrix4().makeBasis(f1, n1, s1).multiply(new Matrix4().makeBasis(f, n, s).transpose()), c = bl(...h.c), cl2 = f.clone().multiplyScalar(len * (h.k ?? 0.82)).addScaledVector(n, r + (h.th ?? 0.017));
+        const L = R4.clone().setPosition(c.sub(cl2.clone().applyMatrix4(R4))), al = u.clone().transformDirection(R4.clone().transpose());
+        const D = (p) => {
+          const d = p.clone().sub(cl2);
+          return d.addScaledVector(al, -d.dot(al)).length();
+        }, F = {}, ft = h.ft ?? 0.0105;
+        const chain = (N, Q) => {
+          const M = new Matrix4(), out = [];
+          for (let i = 1; i <= 4; i++) {
+            const b = bn(N + i);
+            if (!b) break;
+            M.multiply(new Matrix4().compose(b.position, Q[i - 1] || new Quaternion(), V3(1, 1, 1)));
+            out.push(V3().setFromMatrixPosition(M));
+          }
+          if (out.length < 4) out.push(V3(0, out[2].distanceTo(out[1]) * 0.8, 0).applyMatrix4(M));
+          return out;
+        };
+        for (const N of ["Index", "Middle", "Ring", "Pinky"]) {
+          const A = [0, 0, 0], Q = () => A.map((a) => QA(X, a));
+          for (let j = 0; j < 3; j++) for (A[j] = -0.1; A[j] < [1.5, 1.75, 1.2][j]; A[j] += 0.02) {
+            const p = chain(N, Q());
+            if (Math.min(D(p[j + 1]), D(p[j].clone().lerp(p[j + 1], 0.6))) < r + ft) break;
+          }
+          F[N] = Q().map((k) => k.toArray());
+        }
+        const T0 = ((B) => B.map((k) => new Quaternion(...k)))(GRIPS[name].F.Thumb);
+        let best = [1e9];
+        for (let a = -0.9; a <= 0.91; a += 0.15) for (let b = -0.9; b <= 0.91; b += 0.15) for (let e = -0.6; e <= 0.91; e += 0.15) {
+          const Q = [T0[0].clone().multiply(QA(X, a)).multiply(QA(Z, b)), T0[1].clone().multiply(QA(X, e)), T0[2].clone().multiply(QA(X, e))], p = chain("Thumb", Q);
+          let w = 6e-4 * (a * a + b * b + e * e);
+          for (const k of [p[1], p[1].clone().lerp(p[2], 0.5), p[2], p[2].clone().lerp(p[3], 0.5), p[3]]) {
+            const d = D(k) - r - ft - 2e-3;
+            w += d < 0 ? 40 * d * d + 0.02 * -d : 6 * d * d;
+          }
+          for (const k of [p[2], p[3]]) w += 14 * Math.max(0, k.clone().sub(cl2).dot(al) - (h.tu ?? 0.05)) ** 2;
+          w -= 0.012 * p[3].clone().sub(cl2).dot(n);
+          if (w < best[0]) best = [w, Q];
+        }
+        F.Thumb = best[1].map((k) => k.toArray());
+        GRIPS[name] = { ...GRIPS[name], L: L.toArray(), F: { ...GRIPS[name].F, ...F } };
+        (window.__HGRIP = window.__HGRIP || {})[name] = { thumbUp: +bn("Index1").position.clone().sub(bn("Pinky1").position).dot(al).toFixed(4), F, best: best[0] };
       }
       var GS = { sgf: 0.85, response: 1, utr: 1, hxr: 1, hvr: 1, revolver: 1.59, ddn: 1.48, bal: 1.63, hmb: 1.57, wkb: 1.42, cyc: 1.22, hgl: 1.22, jir: 1, mna: 1.11, spz: 1.16, vgd: 1, pain: 1, pat: 1, dyb: 1, vk3: 1, rew: 1.17, kgp: 1.15, gti: 1.26, gdn: 1.35, dgm: 1.63, art: 1, vov: 1.2, rat: 1.2, stn: 1.2, hol: 1.12, r3v: 1.2, icn: 1.47, bmx: 1.1 };
       function scaleGun(name, k) {
