@@ -45624,7 +45624,7 @@ void main(){ vec4 t = vI == 1 ? texture(uF, vU) : texture(uS, vU); if (t.a < .45
   var adsfit_default;
   var init_adsfit = __esm({
     "src/adsfit.json"() {
-      adsfit_default = { tgm: { sy: 4e-3, avf: 17, clean: 1 }, rifle: { sy: 0, avf: 13, clean: 1 }, shotgun: { sy: 0, avf: 13, clean: 1 }, charge: { sy: 0, avf: 32, win: 1 }, pistol: { sy: 0.053, avf: 30, clean: 1 }, revolver: { sy: 0, avf: 13, clean: 1 }, reissue: { sy: 0, avf: 30, win: 1 }, defender: { sy: 0, avf: 20, clean: 1 }, trusted: { sy: -2e-3, avf: 13, clean: 1 }, peb: { sy: 0, avf: 13, clean: 1 }, response: { sy: 4e-3, avf: 17, clean: 1 }, hvr: { sy: 2e-3, avf: 17, clean: 1 }, cba: { sy: 6e-3, avf: 17, clean: 1 }, ae9: { sy: 0, avf: 26, win: 1 }, utr: { sy: -2e-3, avf: 17, clean: 1 }, hxr: { sy: -8e-3, avf: 17, clean: 1 }, cmp: { sy: 0.01, avf: 20, clean: 1 }, bps: { sy: 4e-3, avf: 18.8, clean: 1 }, cga: { sy: 2e-3, avf: 13, clean: 1 }, odr: { sy: 0, avf: 16.6, clean: 1 }, src: { sy: 0, avf: 14.5, clean: 1 }, cgu: { sy: 2e-3, avf: 20, clean: 1 }, cdb: { sy: 0.01, avf: 20, clean: 1 }, fam: { sy: 0, avf: 32, win: 1 }, harrow: { sy: 0, avf: 13, clean: 1 }, b11: { sy: 6e-3, avf: 13, clean: 1 }, lmu: { sy: 4e-3, avf: 13, clean: 1 }, hts: { sy: 6e-3, avf: 20, clean: 1 }, hpp: { sy: 0.02, avf: 20, clean: 1 }, tkd: { sy: 0, avf: 13, clean: 1 }, six: { sy: -2e-3, avf: 13, clean: 1 }, ddn: { sy: 2e-3, avf: 17, clean: 1 }, bfb: { sy: -2e-3, avf: 20, clean: 1 }, dgs: { sy: 2e-3, avf: 13, clean: 1 }, mag: { sy: 0, avf: 13, clean: 1 }, ped: { sy: 2e-3, avf: 13, clean: 1 }, bal: { sy: 6e-3, avf: 17, clean: 1 }, hmb: { sy: 0, avf: 13, clean: 1 }, tim: { sy: 0, avf: 13, clean: 1 }, wkb: { sy: 0, avf: 13, clean: 1 }, wdc: { sy: -2e-3, avf: 13, clean: 1 }, anr: { sy: 0, avf: 13.5, clean: 1 }, bdg: { sy: 0, avf: 13.4, clean: 1 }, cob: { sy: 6e-3, avf: 13, clean: 1 }, cyc: { sy: 0, avf: 13, clean: 1 }, dog: { sy: 0, avf: 13, clean: 1 }, dom: { sy: 2e-3, avf: 13, clean: 1 }, hgl: { sy: 0, avf: 13, clean: 1 }, hns: { sy: 0, avf: 34, win: 1 }, hyl: { sy: 6e-3, avf: 13, clean: 1 }, jir: { sy: 0, avf: 13, clean: 1 }, kbl: { sy: 4e-3, avf: 20, clean: 1 }, lot: { sy: 4e-3, avf: 13, clean: 1 }, ltm: { sy: -2e-3, avf: 13, clean: 1 }, lzb: { sy: 0, avf: 30, win: 1 }, mam: { sy: 4e-3, avf: 13, clean: 1 }, pat: { avf: 26, win: 1 }, rbz: { sy: -0.01, avf: 13.5, clean: 1 }, rwb: { sy: 4e-3, avf: 14.4, clean: 1 }, shi: { sy: 6e-3, avf: 13, clean: 1 }, spz: { sy: 0, avf: 13, clean: 1 }, thc: { sy: -0.024, avf: 13, clean: 1 }, tmk: { sy: 0, avf: 29, win: 1 }, vgd: { sy: 0, avf: 13, clean: 1 }, wke: { sy: 6e-3, avf: 13, clean: 1 }, kgc: { sy: 0.01, avf: 17, clean: 1 }, ems: { sy: 6e-3, avf: 20, clean: 1 }, bhn: { sy: 0, avf: 13, clean: 1 }, lsk: { sy: 4e-3, avf: 17, clean: 1 }, ppc: { sy: 0.01, avf: 20, clean: 1 }, pbx: { avf: 26, win: 1 }, rgl: { avf: 26, win: 1 }, aac: { avf: 26, win: 1 }, bct: { avf: 26, win: 1 }, cpk: { sy: 0, avf: 13, clean: 1 }, dch: { avf: 26, win: 1 }, dyb: { sy: 0, avf: 13, clean: 1 }, fwk: { sy: -6e-3, avf: 20, clean: 1 }, gry: { sy: -6e-3, avf: 16.6, clean: 1 }, mgc: { sy: 0, avf: 34, win: 1 }, smr: { sy: 4e-3, avf: 17, clean: 1 }, obr: { sy: 4e-3, avf: 17, clean: 1 }, tmu: { sy: 4e-3, avf: 17, clean: 1 }, cif: { avf: 26, win: 1 }, csw: { sy: 6e-3, avf: 17, clean: 1 }, gbl: { sy: 0.01, avf: 17, clean: 1 }, cqc: { sy: 0.024, avf: 17, clean: 1 }, bmx: { sy: 0, avf: 13, clean: 1 }, srk: { sy: 6e-3, avf: 20, clean: 1 }, vk3: { sy: 4e-3, avf: 17, clean: 1 }, sho: { sy: 0.01, avf: 20, clean: 1 }, rfd: { sy: 6e-3, avf: 17, clean: 1 }, rsh: { sy: 6e-3, avf: 20, clean: 1 }, phm: { sy: 4e-3, avf: 17, clean: 1 }, prd: { sy: -6e-3, avf: 24.4, clean: 1 }, pdw: { sy: -6e-3, avf: 17, clean: 1 }, ptb: { sy: 0, avf: 13, clean: 1 }, ptl: { sy: 2e-3, avf: 16.7, clean: 1 }, pkp: { sy: 0, avf: 17, clean: 1 }, otb: { sy: 0, avf: 13, clean: 1 }, nmg: { sy: 8e-3, avf: 20, clean: 1 }, nob: { sy: -0.01, avf: 21.8, clean: 1 }, mtd: { sy: 4e-3, avf: 20, clean: 1 }, lkc: { sy: 0.012, avf: 13.8, clean: 1 }, lbt: { sy: 0.01, avf: 13, clean: 1 }, kgp: { sy: -4e-3, avf: 14, clean: 1 }, jsm: { sy: 4e-3, avf: 20.2, clean: 1 }, jkg: { sy: 0, avf: 30, win: 1 }, imc: { avf: 26, win: 1 }, hgg: { sy: 0, avf: 28, win: 1 }, gti: { sy: -2e-3, avf: 13, clean: 1 }, gdn: { sy: 0, avf: 26, win: 1 }, fou: { sy: 0.01, avf: 13, clean: 1 }, ftl: { sy: 0, avf: 32, win: 1 }, ddo: { sy: -8e-3, avf: 20, clean: 1 }, dgm: { sy: 6e-3, avf: 17, clean: 1 }, cnb: { sy: -4e-3, avf: 20, clean: 1 }, brb: { sy: 0.028, avf: 20, clean: 1 }, bdl: { sy: 0.016, avf: 29.5, clean: 1 }, bkc: { sy: 4e-3, avf: 13, clean: 1 }, bcb: { sy: 0.01, avf: 13.6, clean: 1 }, ana: { sy: -0.012, avf: 13, clean: 1 }, art: { sy: -6e-3, avf: 13, clean: 1 }, vov: { sy: 0, avf: 14.5, clean: 1 }, sht: { sy: 0, avf: 13, clean: 1 }, stn: { sy: 0, avf: 14, clean: 1 }, azz: { sy: 0.012, avf: 13, clean: 1 }, bel: { avf: 26, win: 1 }, bls: { sy: 8e-3, avf: 20, clean: 1 }, hol: { avf: 26, win: 1 }, ezm: { sy: 0.012, avf: 20.4, clean: 1 }, crs: { sy: 0, avf: 13.2, clean: 1 }, cel: { sy: -6e-3, avf: 20, clean: 1 }, asm: { sy: 2e-3, avf: 13, clean: 1 }, hpt: { sy: -0.01, avf: 13, clean: 1 }, pain: { sy: 0, avf: 13, clean: 1 }, ofb: { sy: -4e-3, avf: 13, clean: 1 }, mxs: { sy: 4e-3, avf: 13, clean: 1 }, lcf: { sy: 2e-3, avf: 13, clean: 1 }, r3v: { sy: -2e-3, avf: 17, clean: 1 }, pkh: { sy: 0.01, avf: 13, win: 1 }, lhu: { sy: 6e-3, avf: 20, clean: 1 }, lbs: { sy: -0.01, avf: 14.6, clean: 1 }, irbk: { sy: -6e-3, avf: 13, clean: 1 }, icn: { avf: 26, win: 1 }, atm: { avf: 26, win: 1 }, bby: { sy: 0, avf: 32, win: 1 }, mna: { sy: 0, avf: 26, win: 1 }, mgj: { sy: 0.012, avf: 20, clean: 1 }, fcb: { sy: 2e-3, avf: 13, clean: 1 }, pcm: { sy: -2e-3, avf: 14.5, clean: 1 }, snp: { sy: 0, avf: 12, clean: 1 }, sgf: { sy: -2e-3, avf: 14.5, clean: 1 }, rat: { sy: 0, avf: 14.5, clean: 1 } };
+      adsfit_default = { tgm: { sy: 4e-3, avf: 17, clean: 1 }, rifle: { sy: 0, avf: 13, clean: 1 }, shotgun: { sy: 0, avf: 13, clean: 1 }, charge: { sy: 0, avf: 32, win: 1 }, pistol: { sy: 0.053, avf: 30, clean: 1 }, revolver: { sy: 0, avf: 13, clean: 1 }, reissue: { sy: 0, avf: 30, win: 1 }, defender: { sy: 0, avf: 20, clean: 1 }, trusted: { sy: -2e-3, avf: 13, clean: 1 }, peb: { sy: 0, avf: 13, clean: 1 }, response: { sy: 4e-3, avf: 17, clean: 1 }, hvr: { sy: 2e-3, avf: 17, clean: 1 }, cba: { sy: 6e-3, avf: 17, clean: 1 }, ae9: { sy: 0, avf: 26, win: 1 }, utr: { sy: -2e-3, avf: 17, clean: 1 }, hxr: { sy: -8e-3, avf: 17, clean: 1 }, cmp: { sy: 0.01, avf: 20, clean: 1 }, bps: { sy: 4e-3, avf: 18.8, clean: 1 }, cga: { sy: 2e-3, avf: 13, clean: 1 }, odr: { sy: 0, avf: 16.6, clean: 1 }, src: { sy: 0, avf: 14.5, clean: 1 }, cgu: { sy: 2e-3, avf: 20, clean: 1 }, cdb: { sy: 0.01, avf: 20, clean: 1 }, fam: { sy: 0, avf: 32, win: 1 }, harrow: { sy: 0, avf: 13, clean: 1 }, b11: { sy: 6e-3, avf: 13, clean: 1 }, lmu: { sy: 4e-3, avf: 13, clean: 1 }, hts: { sy: 6e-3, avf: 20, clean: 1 }, hpp: { sy: 0.02, avf: 20, clean: 1 }, tkd: { sy: 0, avf: 13, clean: 1 }, six: { sy: -2e-3, avf: 13, clean: 1 }, ddn: { sy: 2e-3, avf: 17, clean: 1 }, bfb: { sy: -2e-3, avf: 20, clean: 1 }, dgs: { sy: 2e-3, avf: 13, clean: 1 }, mag: { sy: 0, avf: 13, clean: 1 }, ped: { sy: 2e-3, avf: 13, clean: 1 }, bal: { sy: 6e-3, avf: 17, clean: 1 }, hmb: { sy: 0, avf: 13, clean: 1 }, tim: { sy: 0, avf: 13, clean: 1 }, wkb: { sy: 0, avf: 13, clean: 1 }, wdc: { sy: -2e-3, avf: 13, clean: 1 }, anr: { sy: 0, avf: 13.5, clean: 1 }, bdg: { sy: 0, avf: 13.4, clean: 1 }, cob: { sy: 6e-3, avf: 13, clean: 1 }, cyc: { sy: 0, avf: 13, clean: 1 }, dog: { sy: 0, avf: 13, clean: 1 }, dom: { sy: 2e-3, avf: 13, clean: 1 }, hgl: { sy: 0, avf: 13, clean: 1 }, hns: { sy: 0, avf: 34, win: 1 }, hyl: { sy: 6e-3, avf: 13, clean: 1 }, jir: { sy: 0, avf: 13, clean: 1 }, kbl: { sy: 4e-3, avf: 20, clean: 1 }, lot: { sy: 4e-3, avf: 13, clean: 1 }, ltm: { sy: -2e-3, avf: 13, clean: 1 }, lzb: { sy: 0, avf: 30, win: 1 }, mam: { sy: 4e-3, avf: 13, clean: 1 }, pat: { avf: 26, win: 1 }, rbz: { sy: -0.01, avf: 13.5, clean: 1 }, rwb: { sy: 4e-3, avf: 14.4, clean: 1 }, shi: { sy: 6e-3, avf: 13, clean: 1 }, spz: { sy: 0, avf: 13, clean: 1 }, thc: { sy: -0.024, avf: 13, clean: 1 }, tmk: { sy: 0, avf: 29, win: 1 }, vgd: { sy: 0, avf: 13, clean: 1 }, wke: { sy: 6e-3, avf: 13, clean: 1 }, kgc: { sy: 0.01, avf: 17, clean: 1 }, ems: { sy: 6e-3, avf: 20, clean: 1 }, bhn: { sy: 0, avf: 13, clean: 1 }, lsk: { sy: 4e-3, avf: 17, clean: 1 }, ppc: { sy: 0.01, avf: 20, clean: 1 }, pbx: { avf: 26, win: 1 }, rgl: { avf: 26, win: 1 }, aac: { avf: 26, win: 1 }, bct: { avf: 26, win: 1 }, cpk: { sy: 0, avf: 13, clean: 1 }, dch: { avf: 26, win: 1 }, dyb: { sy: 0, avf: 13, clean: 1 }, fwk: { sy: -6e-3, avf: 20, clean: 1 }, gry: { sy: -6e-3, avf: 16.6, clean: 1 }, mgc: { sy: 0, avf: 34, win: 1 }, smr: { sy: 4e-3, avf: 17, clean: 1 }, obr: { sy: 4e-3, avf: 17, clean: 1 }, tmu: { sy: 4e-3, avf: 17, clean: 1 }, cif: { avf: 26, win: 1 }, csw: { sy: 6e-3, avf: 17, clean: 1 }, gbl: { sy: 0.01, avf: 17, clean: 1 }, cqc: { sy: 0.024, avf: 17, clean: 1 }, bmx: { sy: 0, avf: 13, clean: 1 }, srk: { sy: 6e-3, avf: 20, clean: 1 }, vk3: { sy: 4e-3, avf: 17, clean: 1 }, sho: { sy: 0.01, avf: 20, clean: 1 }, rfd: { sy: 6e-3, avf: 17, clean: 1 }, rsh: { sy: 6e-3, avf: 20, clean: 1 }, phm: { sy: 4e-3, avf: 17, clean: 1 }, prd: { sy: -6e-3, avf: 24.4, clean: 1 }, pdw: { sy: -6e-3, avf: 17, clean: 1 }, ptb: { sy: 0, avf: 13, clean: 1 }, ptl: { sy: 2e-3, avf: 16.7, clean: 1 }, pkp: { sy: 0, avf: 17, clean: 1 }, otb: { sy: 0, avf: 13, clean: 1 }, nmg: { sy: 8e-3, avf: 20, clean: 1 }, nob: { sy: -0.01, avf: 21.8, clean: 1 }, mtd: { sy: 4e-3, avf: 20, clean: 1 }, lkc: { sy: 0.012, avf: 13.8, clean: 1 }, lbt: { sy: 0.01, avf: 13, clean: 1 }, kgp: { sy: -4e-3, avf: 14, clean: 1 }, jsm: { sy: 4e-3, avf: 20.2, clean: 1 }, jkg: { sy: 0, avf: 30, win: 1 }, imc: { avf: 26, win: 1 }, hgg: { sy: 0, avf: 28, win: 1 }, gti: { sy: -2e-3, avf: 13, clean: 1 }, gdn: { sy: 0, avf: 26, win: 1 }, fou: { sy: 0.01, avf: 13, clean: 1 }, ftl: { sy: 0, avf: 32, win: 1 }, ddo: { sy: -8e-3, avf: 20, clean: 1 }, dgm: { sy: 6e-3, avf: 17, clean: 1 }, cnb: { sy: -4e-3, avf: 20, clean: 1 }, brb: { sy: 0.028, avf: 20, clean: 1 }, bdl: { sy: 0.016, avf: 29.5, clean: 1 }, bkc: { sy: 4e-3, avf: 13, clean: 1 }, bcb: { sy: 0.01, avf: 13.6, clean: 1 }, ana: { sy: -0.012, avf: 13, clean: 1 }, art: { sy: -6e-3, avf: 13, clean: 1 }, vov: { sy: 0, avf: 14.5, clean: 1 }, sht: { sy: 0, avf: 13, clean: 1 }, stn: { sy: 0, avf: 14, clean: 1 }, azz: { sy: 0.012, avf: 13, clean: 1 }, bel: { avf: 26, win: 1 }, bls: { sy: 8e-3, avf: 20, clean: 1 }, hol: { avf: 26, win: 1 }, ezm: { sy: 0.012, avf: 20.4, clean: 1 }, crs: { sy: 0, avf: 13.2, clean: 1 }, cel: { sy: -6e-3, avf: 20, clean: 1 }, asm: { sy: 2e-3, avf: 13, clean: 1 }, hpt: { sy: -0.01, avf: 13, clean: 1 }, pain: { sy: 0, avf: 13, clean: 1 }, ofb: { sy: -4e-3, avf: 13, clean: 1 }, mxs: { sy: 4e-3, avf: 13, clean: 1 }, lcf: { sy: 2e-3, avf: 13, clean: 1 }, r3v: { sy: -2e-3, avf: 17, clean: 1 }, pkh: { sy: 0.01, avf: 13, win: 1 }, lhu: { sy: 6e-3, avf: 20, clean: 1 }, lbs: { sy: -0.01, avf: 14.6, clean: 1 }, irbk: { sy: -6e-3, avf: 13, clean: 1 }, icn: { avf: 26, win: 1 }, atm: { avf: 26, win: 1 }, bby: { sy: 0, avf: 32, win: 1 }, mna: { sy: 0, avf: 26, win: 1 }, mgj: { sy: 0.012, avf: 20, clean: 1 }, fcb: { sy: 2e-3, avf: 13, clean: 1 }, pcm: { sy: -2e-3, avf: 14.5, clean: 1 }, snp: { sy: 0, avf: 12, clean: 1 }, sgf: { sy: -2e-3, avf: 14.5, clean: 1 }, rew: { sy: 0, avf: 14.5, clean: 1 }, rat: { sy: 0, avf: 14.5, clean: 1 } };
     }
   });
 
@@ -47395,6 +47395,7 @@ void main(){ vec4 t = vI == 1 ? texture(uF, vU) : texture(uS, vU); if (t.a < .45
     "src/sights.js"() {
       init_scopes();
       STYLE = {
+        rew: "holo",
         rat: "holo",
         vov: "holo",
         stn: "irons",
@@ -58092,7 +58093,7 @@ measured ${marks[0].distanceTo(marks[1]).toFixed(2)} m` : "") + "\n\n" + gunStat
         sho: { label: "SHINING ONE \u2014 Aurora Vanguard-7", base: "rifle", bd: 1, leg: 1, lfx: 1, cls: "ar", gcol: 7401727, fcol: 7401727, gcol2: 14212332, anchor: [-586.1, -20], lt: [-228.6, -73.6], muzzle: [0, 0], sight: [-598, 105], auto: 1, flash: 1.6, mag: 30, rate: 10, mech: "none", parts: { Trigger: "trigger", Mag: "mag" }, groups: { Front: "upper", Receiver: "upper", Rail: "upper", Lower: "lower", Trigger: "lower", Mag: "lower", Stock: "attach" }, hide: [] },
         rfd: { label: "ROOKIE'S FIRST DEFENDER \u2014 Crime-Killer HK-44", base: "pistol", bd: 1, leg: 1, lfx: 1, cls: "hcannon", ltf: [-4e-4, 0.2701, -0.0491], pistolClass: 1, gcol: 3205368, fcol: 3205368, gcol2: 1976904, anchor: [-183.5, -31.1], muzzle: [0, 0], sight: [-157, 17], auto: 0, flash: 1.4, mag: 12, rate: 0.5, mech: "none", parts: { Trigger: "trigger" }, groups: { Slide: "upper", Cell: "upper", Frame: "lower", Trigger: "lower", Light: "lower", Grip: "attach" }, hide: [] },
         rk3: { label: "ROCKET III \u2014 Celestial Forge launcher", base: "rifle", bd: 1, leg: 1, lfx: 1, cls: "launcher", gcol: 10506495, fcol: 10506495, gcol2: 10131128, anchor: [-579.9, -131.1], lt: [-318.9, -161.8], muzzle: [0, 0], sight: [-680, 146], auto: 0, flash: 3, mag: 1, rate: 0.8, mech: "none", parts: { Trigger: "trigger" }, groups: { Tube: "upper", Top: "upper", Optic: "upper", Lower: "lower", Trigger: "lower", Rear: "lower", Grips: "attach" }, hide: [] },
-        rew: { label: "READ EM N WEEP \u2014 Aegis-6 energy revolver", base: "pistol", bd: 1, leg: 1, lfx: 1, cls: "hcannon", ltf: [-4e-4, 0.2701, -0.0491], pistolClass: 1, gcol: 3207400, fcol: 3207400, gcol2: 5913226, anchor: [-330.6, -35.5], muzzle: [0, 0], sight: [-257, 42], auto: 0, flash: 2.2, mag: 6, rate: 0.9, mech: "none", parts: { Hammer: "aux", Cylinder: "cylinder", Trigger: "trigger" }, groups: { Barrel: "upper", Optic: "upper", Hammer: "upper", Frame: "lower", Cylinder: "lower", Trigger: "lower", Grip: "attach" }, hide: [] },
+        rew: { label: "READ EM N WEEP \u2014 Aegis-6 energy revolver", base: "pistol", bd: 1, leg: 1, lfx: 1, env: 0.95, f90: 0.1, cls: "hcannon", ltf: [-0.013, 0.2701, -0.0491], pistolClass: 1, gcol: 3207400, fcol: 3207400, gcol2: 5913226, anchor: [-357, -92], muzzle: [0, 0], sight: [-262, 40], auto: 0, flash: 0.7, mag: 6, rate: 0.9, mech: "none", parts: { Hammer: "aux", Cylinder: "cylinder", Trigger: "trigger" }, groups: { Barrel: "upper", GlowCyan: "upper", Frame: "lower", Trigger: "lower", Hammer: "lower", Grip: "lower", Cylinder: "attach", Optic: "attach", OpticGlass: "attach" }, hide: [] },
         rat: { label: "RATGUN \u2014 engraved rat-pack pistol", base: "pistol", bd: 1, leg: 1, lfx: 1, env: 0.95, f90: 0.1, cls: "hcannon", ltf: [-4e-4, 0.2701, -0.0491], pistolClass: 1, gcol: 3207423, fcol: 3207423, gcol2: 11045464, anchor: [-288, -80], muzzle: [13, 0], sight: [-265, 57], auto: 0, flash: 0.7, mag: 8, rate: 1, mech: "none", parts: { Trigger: "trigger" }, groups: { Slide: "upper", Rats: "upper", Skull: "upper", GlowCyan: "upper", Frame: "lower", Guard: "lower", Trigger: "lower", Muzzle: "lower", Grip: "attach", Optic: "attach", OpticGlass: "attach" }, hide: [] },
         rsh: { label: "RADICAL SHOTTY \u2014 JR-01 First Timer", base: "shotgun", bd: 1, leg: 1, lfx: 1, cls: "pump", gcol: 4255999, fcol: 4255999, gcol2: 9096232, anchor: [-593.8, -20], lt: [-333, -74.5], muzzle: [0, 0], sight: [-576, 50], auto: 0, flash: 1.8, mag: 6, rate: 1.4, mech: "pump", parts: { Pump: "pump", Trigger: "trigger" }, groups: { Barrel: "upper", Pump: "upper", Receiver: "upper", Lower: "lower", Trigger: "lower", Stock: "attach" }, hide: [] },
         pru: { label: "PROPER USE \u2014 Vulcan IV launcher", base: "rifle", bd: 1, leg: 1, lfx: 1, env: 1.15, pearl: 1, cls: "launcher", gcol: 11029759, fcol: 11559167, gcol2: 11559167, anchor: [-733, -158], lt: [-402, -160], muzzle: [0, 0], sight: [-655, 118.6], auto: 0, flash: 2.8, mag: 1, rate: 0.8, mech: "none", parts: { Trigger: "trigger" }, groups: { Muzzle: "upper", Tube: "upper", Barrel: "upper", Cover: "upper", Rail: "lower", Sight: "lower", Struts: "lower", Keel: "lower", GlowCyan: "lower", Trigger: "lower", Foregrip: "attach", Box: "attach", Receiver: "attach", Spine: "attach", Grip: "attach", OpticGlass: "attach" }, hide: [] },
@@ -58497,6 +58498,7 @@ measured ${marks[0].distanceTo(marks[1]).toFixed(2)} m` : "") + "\n\n" + gunStat
             if (G.userData.screen) frontOnly(G);
             if (cfg.base && F.attributes.uv && F.index) G.setAttribute("tangent", await tangentsOf(F));
           }
+          if (L.drum) drumFill(g);
           const im = await ims;
           for (let i = 0; i < im.length; i++) {
             texUp(L.tex[i], im[i]);
@@ -58519,6 +58521,7 @@ measured ${marks[0].distanceTo(marks[1]).toFixed(2)} m` : "") + "\n\n" + gunStat
         if (!L.on) return;
         L.on = false;
         L.p = null;
+        if (L.drum) drumDrop(g);
         for (const { g: G, s } of L.geo) {
           G.dispose();
           for (const k in G.attributes) G.deleteAttribute(k);
@@ -59649,6 +59652,7 @@ measured ${marks[0].distanceTo(marks[1]).toFixed(2)} m` : "") + "\n\n" + gunStat
             }
           }
           const root = gg.scene.children.length === 1 ? gg.scene.children[0] : gg.scene;
+          if (cfg.base && cfg.lfx && cfg.parts.Cylinder === "cylinder") drumGlow(name, root);
           if (cfg.base) buildRig(name, cfg, root);
           const sock = man.getObjectByName("SOCKET_" + name);
           const moving = [];
@@ -59692,6 +59696,58 @@ measured ${marks[0].distanceTo(marks[1]).toFixed(2)} m` : "") + "\n\n" + gunStat
         computeGrabs();
       }
       var QSOCK = new Quaternion(0.5, -0.5, -0.5, 0.5);
+      function drumGlow(name, root) {
+        const cy = root.getObjectByName("Cylinder"), LZ = LAZY[name], L = [];
+        if (!cy) return;
+        root.updateWorldMatrix(true, true);
+        LZ.drum = [];
+        const inv = root.matrixWorld.clone().invert(), bx = new Box3();
+        cy.traverse((o) => {
+          if (o.isMesh) bx.union(o.geometry.boundingBox.clone().applyMatrix4(inv.clone().multiply(o.matrixWorld)));
+        });
+        root.traverse((o) => {
+          if (o.isMesh && /^Glow/.test(o.name)) L.push(o);
+        });
+        for (const o of L) {
+          const q = new Mesh(new BufferGeometry(), o.material);
+          q.name = o.name + "Drum";
+          q.position.copy(o.position);
+          q.quaternion.copy(o.quaternion);
+          q.scale.copy(o.scale);
+          o.parent.add(q);
+          q.updateWorldMatrix(true, false);
+          q.geometry.setAttribute("position", new BufferAttribute(new Float32Array(9), 3));
+          q.geometry.boundingBox = new Box3().copy(bx).applyMatrix4(q.matrixWorld.clone().invert().multiply(root.matrixWorld));
+          q.geometry.boundingSphere = q.geometry.boundingBox.getBoundingSphere(new Sphere());
+          LZ.drum.push({ src: o.geometry, g: q.geometry, m: inv.clone().multiply(o.matrixWorld), bx });
+          cy.attach(q);
+        }
+      }
+      function drumFill(name) {
+        const v = new Vector3();
+        for (const { src, g, m, bx } of LAZY[name].drum || []) {
+          const c = bx.getCenter(new Vector3()), z = bx.getSize(new Vector3()), R4 = Math.max(z.y, z.z) / 2 + 15e-4, hx = z.x / 2 + 15e-4, ix = src.index.array, P = src.attributes.position, inD = new Uint8Array(P.count), A = [], B = [];
+          for (let i = 0; i < P.count; i++) {
+            v.fromBufferAttribute(P, i).applyMatrix4(m);
+            inD[i] = Math.abs(v.x - c.x) <= hx && Math.hypot(v.y - c.y, v.z - c.z) <= R4 ? 1 : 0;
+          }
+          for (let i = 0; i < ix.length; i += 3) (inD[ix[i]] && inD[ix[i + 1]] && inD[ix[i + 2]] ? A : B).push(ix[i], ix[i + 1], ix[i + 2]);
+          (window.__DRUMGLOW = window.__DRUMGLOW || {})[name] = [A.length / 3, B.length / 3];
+          if (!A.length) continue;
+          g.dispose();
+          for (const k in src.attributes) g.setAttribute(k, src.attributes[k]);
+          g.setIndex(A);
+          src.setIndex(B);
+        }
+      }
+      function drumDrop(name) {
+        for (const { g } of LAZY[name].drum || []) {
+          g.dispose();
+          g.setIndex(null);
+          for (const k in g.attributes) g.deleteAttribute(k);
+          g.setAttribute("position", new BufferAttribute(new Float32Array(9), 3));
+        }
+      }
       function buildRig(name, cfg, root) {
         const b = man.getObjectByName(cfg.base + "_root"), r = new Bone();
         r.name = name + "_root";
@@ -59777,7 +59833,7 @@ measured ${marks[0].distanceTo(marks[1]).toFixed(2)} m` : "") + "\n\n" + gunStat
         }
         GRIPS[name] = { L: L.toArray(), rootLocal: B.rootLocal, F: B.F };
       }
-      var GS = { sgf: 0.85, response: 1, utr: 1, hxr: 1, hvr: 1, revolver: 1.59, ddn: 1.48, bal: 1.63, hmb: 1.57, wkb: 1.42, cyc: 1.22, hgl: 1.22, jir: 1, mna: 1.11, spz: 1.16, vgd: 1, pain: 1, pat: 1, dyb: 1, vk3: 1.54, rew: 1.45, kgp: 1.15, gti: 1.26, gdn: 1.35, dgm: 1.63, art: 1, vov: 1.2, rat: 1.2, stn: 1.2, hol: 1.12, r3v: 1.2, icn: 1.47, bmx: 1.1 };
+      var GS = { sgf: 0.85, response: 1, utr: 1, hxr: 1, hvr: 1, revolver: 1.59, ddn: 1.48, bal: 1.63, hmb: 1.57, wkb: 1.42, cyc: 1.22, hgl: 1.22, jir: 1, mna: 1.11, spz: 1.16, vgd: 1, pain: 1, pat: 1, dyb: 1, vk3: 1.54, rew: 1.17, kgp: 1.15, gti: 1.26, gdn: 1.35, dgm: 1.63, art: 1, vov: 1.2, rat: 1.2, stn: 1.2, hol: 1.12, r3v: 1.2, icn: 1.47, bmx: 1.1 };
       function scaleGun(name, k) {
         const cfg = GUNS[name], A = ANCH[cfg.base || name] || [0, 0], r = bones[name + "_root"] || man.getObjectByName(name + "_root");
         if (!r || k === 1) return;
