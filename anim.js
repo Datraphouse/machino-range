@@ -50909,6 +50909,7 @@ void main(){ vec4 t = vI == 1 ? texture(uF, vU) : texture(uS, vU); if (t.a < .45
         for (const n in handpose_default[g][k]) HP[g][k][n] = new Quaternion().fromArray(handpose_default[g][k][n]);
       }
     }
+    for (const g in GUNS) if (GUNS[g].wrap && HP[g]) HP[g].L = null;
     const _qf = new Quaternion(), _X = V(1, 0, 0);
     const flex = (n, a) => {
       if (a) vb[n].quaternion.multiply(_qf.setFromAxisAngle(_X, a));
@@ -59693,6 +59694,13 @@ measured ${marks[0].distanceTo(marks[1]).toFixed(2)} m` : "") + "\n\n" + gunStat
             console.warn("optic", name, e);
           }
           if (GS[name]) scaleGun(name, GS[name]);
+          if (cfg.wrap && GRIPS[name]) {
+            const L = GRIPS[name].L.slice(), o = cfg.wo || [0, 0, 0];
+            WRAP.forEach((v, i) => {
+              L[12 + i] = v + o[i];
+            });
+            GRIPS[name] = { ...GRIPS[name], L };
+          }
           if (name === "revolver") seatRevolver(piv, GS[name]);
           setGunVisible(name, false);
         }
@@ -59753,6 +59761,7 @@ measured ${marks[0].distanceTo(marks[1]).toFixed(2)} m` : "") + "\n\n" + gunStat
           g.setAttribute("position", new BufferAttribute(new Float32Array(9), 3));
         }
       }
+      var WRAP = [0.035, -0.025, 0.013];
       function buildRig(name, cfg, root) {
         const b = man.getObjectByName(cfg.base + "_root"), r = new Bone();
         r.name = name + "_root";
@@ -61099,6 +61108,12 @@ measured ${marks[0].distanceTo(marks[1]).toFixed(2)} m` : "") + "\n\n" + gunStat
         launcher: [120, 1, 999, 999, 1],
         fusion: [16, 1.3, 15, 35, 0.6]
       };
+      for (const g of "ae9 tkd ddn ped bal hmb wkb cyc hgl jir mna spz vgd kgc lsk bct cpk hlj smr smw sdr sgn obr tmu nhk cif csw gbl cqc bmx vk3 sam rfd rew rat phm pdw pkp kgp gti gdn dgm art sgf hol pkh lhu icn".split(" ")) if (GUNS[g]) GUNS[g].wrap = 1;
+      {
+        const DROP = { tkd: -28, ddn: -28, ped: -27, bal: -20, hmb: -22, wkb: -18, hgl: -14, jir: -28, spz: -6, vgd: -28, kgc: -3, lsk: -13, bct: -11, cpk: -28, hlj: -24, smr: -28, smw: -28, sdr: -26, sgn: -27, obr: -27, nhk: -9, cif: -28, csw: -7, gbl: -7, cqc: -28, bmx: -14, vk3: -12, rfd: -8, rat: -18, phm: -25, pdw: -4, kgp: -3, gdn: -24, dgm: -28, hol: -28, pkh: -14 };
+        for (const g in DROP) if (GUNS[g]) GUNS[g].wo = [0, 0, DROP[g] / 1e3];
+        for (const g of ["bal", "hmb", "vgd", "jir", "dgm", "hol", "icn", "spz", "wkb", "hgl", "smw", "lhu"]) if (GUNS[g]) GUNS[g].wo = [0.018, 0, -0.012];
+      }
       if (GUNS.hlj) GUNS.hlj.ltf = [-0.013, 0.2701, -0.0491];
       if (GUNS.sdr) GUNS.sdr.ltf = [-0.016, 0.2701, -0.0491];
       if (GUNS.sgn) GUNS.sgn.ltf = [-0.013, 0.2701, -0.0491];
