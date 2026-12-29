@@ -73559,7 +73559,7 @@ ${candidateLine}`;
         { n: "OPTIONS", d: T("OPTIONS", "Graphics, sound, view and controls."), go: () => push("options") },
         { n: "CREDITS", d: T("CREDITS", "Who and what made this."), go: () => push("credits") }
       ] },
-      play: { t: "BATTLE ROYALE", it: () => [
+      play: { t: "BATTLE ROYALE", low: true, it: () => [
         { n: "START MATCH", d: T("START MATCH", "The dropship leaves as soon as the island is ready.", `<p><small>${O.total} Machinos \xB7 ${BR.DIFF[O.diff].name} \xB7 ${esc2(HEROES[X.hero()].name)}</small></p>`), go: () => M3.play({ ...O }) },
         { n: "DIFFICULTY", d: T("DIFFICULTY", { easy: "Slower reactions, poor aim, softer hits.", normal: "A fair fight. They look for cover, loot and heal.", hard: "Quick, accurate and they push you when you heal." }[O.diff]), val: () => BR.DIFF[O.diff].name.toUpperCase(), chg: (d) => {
           O.diff = cyc(["easy", "normal", "hard"], O.diff, d);
@@ -73574,7 +73574,7 @@ ${candidateLine}`;
         } },
         { n: "CHARACTER", d: T("CHARACTER", "Choose who you play as."), val: null, go: () => push("chars") }
       ] },
-      online: { t: "ONLINE MATCH", it: () => [
+      online: { t: "ONLINE MATCH", low: true, it: () => [
         { n: "QUICK MATCH", d: T("QUICK MATCH", "Join the open lobby. The first player in it starts the match.", warn3()), go: () => lobby("ARENA") },
         { n: "PRIVATE ROOM", d: T("PRIVATE ROOM", "Type a room name and give it to your friends. Everyone with the same name meets.", `<input class=rm maxlength=16 placeholder="ROOM NAME" value="${esc2(O.room || "")}">` + warn3()), go: () => {
           const v = (pn.querySelector(".rm") || {}).value || O.room || "";
@@ -73636,7 +73636,7 @@ ${candidateLine}`;
         } };
       })] },
       career: { t: "CAREER", small: true, it: () => CH2.map(([n, d, , xp]) => ({ n: n.toUpperCase(), d: cr() + `<h2 style="margin-top:2vh">${n}</h2><div class=d>${d}</div><small>${P2.done.includes(n) ? "Complete" : "+" + xp + " XP"}</small>`, val: () => P2.done.includes(n) ? "\u2714" : "+" + xp, off: !P2.done.includes(n) })) },
-      options: { t: "OPTIONS", small: true, it: () => [
+      options: { t: "OPTIONS", low: true, small: true, it: () => [
         { n: "GRAPHICS", d: T("GRAPHICS", "High has soft shadows and ambient light. Use Low on weak computers."), val: () => ({ low: "LOW", med: "MEDIUM", high: "HIGH" })[X.q()], chg: (d) => {
           const L2 = ["low", "med", "high"], v = L2[Math.max(0, Math.min(2, L2.indexOf(X.q()) + d))];
           if (v !== X.q()) X.setQ(v);
