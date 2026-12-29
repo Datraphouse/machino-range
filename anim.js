@@ -76223,7 +76223,7 @@ ${candidateLine}`;
       flm.style.display = SET.film ? "block" : "none";
     };
     film();
-    const KEYS = [["KeyW", "Move forward"], ["KeyS", "Move back"], ["KeyA", "Move left"], ["KeyD", "Move right"], ["Space", "Jump, fly, release your pod"], ["ShiftLeft", "Sprint, dash in flight"], ["KeyC", "Crouch, slide"], ["KeyR", "Reload"], ["KeyE", "Pick up, open crate, revive"], ["Digit1", "Weapon 1"], ["Digit2", "Weapon 2"], ["Digit3", "Shield cell"], ["Digit4", "Repair kit"], ["Digit5", "Full overhaul"], ["KeyH", "Best heal"], ["KeyG", "Frag grenade (hold to aim)"], ["KeyQ", "Mark a spot"], ["KeyM", "Map"], ["KeyV", "Melee (in the air: kick)"]], kn = (c2) => c2.replace(/^Key|^Digit/, "").replace(/([a-z])([A-Z])/g, "$1 $2").toUpperCase(), curKey = (c2) => {
+    const KEYS = [["KeyW", "Move forward"], ["KeyS", "Move back"], ["KeyA", "Move left"], ["KeyD", "Move right"], ["Space", "Jump, fly, release your pod"], ["ShiftLeft", "Sprint, dash in flight"], ["KeyC", "Crouch, slide"], ["KeyR", "Reload"], ["KeyE", "Pick up, open crate, revive"], ["Digit1", "Weapon 1"], ["Digit2", "Weapon 2"], ["Digit3", "Shield cell"], ["Digit4", "Repair kit"], ["Digit5", "Full overhaul"], ["KeyH", "Best heal"], ["KeyG", "Frag grenade (hold to aim)"], ["KeyQ", "Mark a spot"], ["KeyM", "Map"], ["KeyV", "Melee (in the air: kick)"]].filter(([c2]) => !NOBR || !/^(Digit|Key[EHGQM]$)/.test(c2)).map(([c2, n]) => [c2, NOBR && c2 === "Space" ? "Jump, fly" : n]), kn = (c2) => c2.replace(/^Key|^Digit/, "").replace(/([a-z])([A-Z])/g, "$1 $2").toUpperCase(), curKey = (c2) => {
       for (const k in SET.keymap) if (SET.keymap[k] === c2) return k;
       return SET.keymap[c2] && SET.keymap[c2] !== c2 ? "" : c2;
     };
@@ -76246,18 +76246,20 @@ ${candidateLine}`;
     };
     const PG = {
       main: { t: "MAIN MENU", low: true, it: () => [
-        { n: "BATTLE ROYALE", d: T("BATTLE ROYALE", "Drop on the island with 39 AI Machinos. Loot, fight and stay inside the ring. One Champion."), go: () => push("play") },
-        { n: "ONLINE MATCH", d: T("ONLINE MATCH", "Fight up to 7 other real players. AI Machinos fill the empty places."), go: () => push("online") },
-        { n: "FIRING RANGE", d: T("FIRING RANGE", "The city with every weapon in the game. No timer, no enemies."), go: () => {
+        ...NOBR ? [] : [
+          { n: "BATTLE ROYALE", d: T("BATTLE ROYALE", "Drop on the island with 39 AI Machinos. Loot, fight and stay inside the ring. One Champion."), go: () => push("play") },
+          { n: "ONLINE MATCH", d: T("ONLINE MATCH", "Fight up to 7 other real players. AI Machinos fill the empty places."), go: () => push("online") }
+        ],
+        ...window.__BRONLY ? [] : [{ n: "FIRING RANGE", d: T("FIRING RANGE", "The city with every weapon in the game. No timer, no enemies."), go: () => {
           M3.hide();
           X.island(false);
           X.resetPlayer();
           X.audio();
           lock();
-        } },
+        } }],
         { n: "CHARACTERS", d: T("CHARACTERS", "Choose who you play as, and paint your Machino."), go: () => push("chars") },
-        { n: "ARMORY", d: T("ARMORY", `Look at all ${guns().length} weapons up close. The ${ROSTER.length} marked ones can be found on the island.`), go: () => push("armory") },
-        { n: "CAREER", d: cr(), go: () => push("career") },
+        { n: "ARMORY", d: T("ARMORY", NOBR ? `Look at all ${guns().length} weapons up close.` : window.__BRONLY ? `Look at all ${guns().length} weapons of the island up close.` : `Look at all ${guns().length} weapons up close. The ${ROSTER.length} marked ones can be found on the island.`), go: () => push("armory") },
+        ...NOBR ? [] : [{ n: "CAREER", d: cr(), go: () => push("career") }],
         { n: "OPTIONS", d: T("OPTIONS", "Graphics, sound, view and controls."), go: () => push("options") },
         { n: "CREDITS", d: T("CREDITS", "Who and what made this."), go: () => push("credits") }
       ] },
@@ -76330,7 +76332,7 @@ ${candidateLine}`;
         gt = cyc(["mythic", "legendary", "rare", "uncommon", "common"], gt, d2);
       } }, ...guns().filter((g) => (X.tier[g] || "common") === gt).map((g) => {
         const c2 = X.GUNS[g], L2 = c2.label.split(" \u2014 ");
-        return { n: esc2(L2[0]), val: ROSTER.includes(g) ? () => "ISLAND" : null, g, col: RC[gt], d: `<h2 style="color:${RC[gt]}">${esc2(L2[0])}</h2><div class=d>${gt} ${esc2((L2[1] || X.cls(g)).replace(new RegExp("^" + gt + " ", "i"), ""))}</div><table><tr><td>Damage</td><td>${X.dmg(g, 5, false)}</td></tr><tr><td>Precision damage</td><td>${X.dmg(g, 5, true)}</td></tr><tr><td>Shots per second</td><td>${(1 / X.rate(g)).toFixed(1)}</td></tr><tr><td>Magazine</td><td>${c2.mag}</td></tr><tr><td>Ammunition</td><td>${BR.ammoName(g)}</td></tr></table>`, go: () => X.gunShow(g), foc: () => {
+        return { n: esc2(L2[0]), val: ROSTER.includes(g) && !window.__BRONLY && !NOBR ? () => "ISLAND" : null, g, col: RC[gt], d: `<h2 style="color:${RC[gt]}">${esc2(L2[0])}</h2><div class=d>${gt} ${esc2((L2[1] || X.cls(g)).replace(new RegExp("^" + gt + " ", "i"), ""))}</div><table><tr><td>Damage</td><td>${X.dmg(g, 5, false)}</td></tr><tr><td>Precision damage</td><td>${X.dmg(g, 5, true)}</td></tr><tr><td>Shots per second</td><td>${(1 / X.rate(g)).toFixed(1)}</td></tr><tr><td>Magazine</td><td>${c2.mag}</td></tr><tr><td>Ammunition</td><td>${BR.ammoName(g)}</td></tr></table>`, go: () => X.gunShow(g), foc: () => {
           clearTimeout(armT);
           armT = setTimeout(() => X.gunShow(g), 260);
         } };
@@ -76363,7 +76365,7 @@ ${candidateLine}`;
         X.saveSet();
         draw();
       } }] },
-      credits: { t: "CREDITS", it: () => [{ n: "BACK", d: T("ARMOR WARS ROYALE", "Design, art direction and testing by the creator of Machino.", "<p>Code, models, sound mixing and the island were built with Claude.</p><p><small>Sound recordings: Sonniss GDC Game Audio Bundle and CC0 packs from OpenGameArt and Kenney. Animations: Mixamo. Engine: three.js. Online play: Trystero. The seven arenas that inspired the island were studied for layout ideas only; no geometry, textures or names from them are used.</small></p>"), go: () => pop() }] },
+      credits: { t: "CREDITS", it: () => [{ n: "BACK", d: T("ARMOR WARS ROYALE", "Design, art direction and testing by the creator of Machino.", (NOBR ? "<p>Code, models and sound mixing were built with Claude.</p>" : "<p>Code, models, sound mixing and the island were built with Claude.</p>") + "<p><small>Sound recordings: Sonniss GDC Game Audio Bundle and CC0 packs from OpenGameArt and Kenney. Animations: Mixamo. Engine: three.js." + (NOBR ? "" : " Online play: Trystero. The seven arenas that inspired the island were studied for layout ideas only; no geometry, textures or names from them are used.") + "</small></p>"), go: () => pop() }] },
       pause: { t: "PAUSED", back: () => {
         M3.resume();
         return true;
@@ -76568,6 +76570,12 @@ ${candidateLine}`;
     }
     let spot = null, ready = false;
     async function stage() {
+      if (NOBR) {
+        X.island(false);
+        X.resetPlayer();
+        ready = true;
+        return;
+      }
       try {
         await BR.load();
         if (!M3.open || BR.on) return;
@@ -76743,7 +76751,7 @@ ${candidateLine}`;
     }, 3e3);
     return M3;
   }
-  var esc2, RC, CSS2, TIPS, CH2, lv, RANK;
+  var esc2, RC, CSS2, TIPS, CH2, lv, RANK, NOBR;
   var init_menu = __esm({
     "src/menu.js"() {
       init_three_module();
@@ -76783,6 +76791,7 @@ ${candidateLine}`;
         return [l, xp / n];
       };
       RANK = [[1, "Recruit"], [4, "Scrapper"], [8, "Gunhand"], [14, "Ironclad"], [22, "Warplate"], [32, "Warlord"], [45, "Champion"]];
+      NOBR = !!window.__NOBR;
     }
   });
 
@@ -77213,7 +77222,8 @@ ${candidateLine}`;
         ran: { label: "RUSTY AZZ NUKE \u2014 scrap rocket launcher", base: "rifle", bd: 1, anchor: [-679, -122], lt: [-409, -122], muzzle: [0, 0], sight: [-739.1, 142.5], auto: 0, flash: 0.9, mag: 1, fcol: 16752704, rate: 1.2, mech: "none", parts: { Mag: "mag", Trigger: "trigger" }, groups: { Tube: "upper", Casing: "upper", Armour: "upper", Decals: "upper", Lower: "lower", Grip: "lower", Fore: "lower", Truss: "lower", Straps: "attach" }, hide: [] }
       };
       var ANCH = { rifle: [8, -32], shotgun: [-8, -40], charge: [-34, -36], revolver: [-30, -45], pistol: [20, -11] };
-      var ORDER = Object.keys(GUNS);
+      var BRONLY = !!window.__BRONLY;
+      var ORDER = Object.keys(GUNS).filter((g) => !BRONLY || ROSTER.includes(g));
       var LOWER = /^mixamorig(Hips|(Left|Right)(UpLeg|Leg|Foot|ToeBase|Toe_End))$/;
       var FPS = 60;
       var canvas = document.getElementById("c");
@@ -82503,7 +82513,7 @@ ${candidateLine}`;
       function hud() {
         if (!S2.gun) return;
         const c2 = GUNS[S2.gun];
-        const h = `<b>${c2.label}</b><span>${S2.ammo[S2.gun]} / ${c2.mag}${S2.loadWant ? " \xB7 loading " + GUNS[S2.loadWant].label.split(" \u2014 ")[0] : ""}</span><div class=k>${PAD && PAD.on ? PAD.help() + " \xB7 graphics: " + QUAL : `M: music on/off \xB7 , . music volume \xB7 I: animation inspector \xB7 1-9 0 - / Q E / wheel: weapon (wheel while aiming: zoom level) \xB7 LMB fire${c2.auto ? " (hold)" : ""} \xB7 RMB aim \xB7 R reload \xB7 WASD move \xB7 Shift sprint (any direction) \xB7 C crouch / slide while sprinting \xB7 Space jump \xB7 Space again in the air: FLY (hold = fly while held, tap = on / off, floats when empty, lands = refill) \xB7 C or Shift while flying: AIR DASH in the direction you move (burns half the jet meter) \xB7 jump at a wall while running along it: WALL RUN (Space = jump off, C = drop) \xB7 Space while climbing: wall bounce \xB7 new direction right after a jump: lurch \xB7 jump at the top of a mantle: superglide \xB7 jump into a ledge + W: mantle \xB7 W into a wall in the air: climb \xB7 H hit \xB7 K die/get up \xB7 V melee (in the air: kick) \xB7 F inspect \xB7 F2 developer tools \xB7 G graphics: ${QUAL} \xB7 L frame limit: ${LIM || "off"}`}</div>`;
+        const h = `<b>${c2.label}</b><span>${S2.ammo[S2.gun]} / ${c2.mag}${S2.loadWant ? " \xB7 loading " + GUNS[S2.loadWant].label.split(" \u2014 ")[0] : ""}</span><div class=k>${PAD && PAD.on ? PAD.help() + " \xB7 graphics: " + QUAL : `M: ambient sound on/off \xB7 , . ambient volume \xB7 I: animation inspector \xB7 1-9 0 - / Q E / wheel: weapon (wheel while aiming: zoom level) \xB7 LMB fire${c2.auto ? " (hold)" : ""} \xB7 RMB aim \xB7 R reload \xB7 WASD move \xB7 Shift sprint (any direction) \xB7 C crouch / slide while sprinting \xB7 Space jump \xB7 Space again in the air: FLY (hold = fly while held, tap = on / off, floats when empty, lands = refill) \xB7 C or Shift while flying: AIR DASH in the direction you move (burns half the jet meter) \xB7 jump at a wall while running along it: WALL RUN (Space = jump off, C = drop) \xB7 Space while climbing: wall bounce \xB7 new direction right after a jump: lurch \xB7 jump at the top of a mantle: superglide \xB7 jump into a ledge + W: mantle \xB7 W into a wall in the air: climb \xB7 H hit \xB7 K die/get up \xB7 V melee (in the air: kick) \xB7 F inspect \xB7 F2 developer tools \xB7 G graphics: ${QUAL} \xB7 L frame limit: ${LIM || "off"}`}</div>`;
         if (h !== hudA || !hudB || !hudB.isConnected) {
           hudA = h;
           hudEl.innerHTML = h + "<div class=k></div>";
@@ -83396,7 +83406,7 @@ ${candidateLine}`;
         X.br = BR;
         MENU = window.__menu = createMenu(X);
         const q = location.search;
-        if (!/[?&](range|inspect|debug|char|gun|hq|oldmap|nomenu)/.test(q)) MENU.show("main");
+        if (BRONLY || !/[?&](range|inspect|debug|char|gun|hq|oldmap|nomenu)/.test(q)) MENU.show("main");
       }
       function resize() {
         const w = innerWidth, h = innerHeight;
