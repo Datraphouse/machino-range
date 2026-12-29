@@ -62572,11 +62572,26 @@ void main(){ ivec2 i = ivec2(gl_FragCoord.xy); vec3 e = T(i), b = T(i + ivec2(0,
           pose(a, "lo", S.airborne ? 1 : S.land / J.landT * (S.landK ?? 1) * (P ? 0.45 : 1), 14).manual = true;
           a.time = S.airborne ? J.take + (J.land - J.take) * (S.airU = S.fly ? MathUtils.damp(S.airU || 0, S.fly.out ? 0.2 : 0.06, 8, dt) : S.airT < 0.1 ? S.airT / J.air : Math.max(Math.min(S.airT / J.air, 1) * (S.flyUsed ? 0 : 1), MathUtils.damp(S.airU || 0, S.flyUsed ? MathUtils.clamp(-S.vy / 9, 0.1, 0.95) : 1, 6, dt))) : J.land + (J.end - J.land) * (1 - S.land / J.landT);
         }
+        let rk = 1;
+        const rr8 = (r2) => rk < 1 ? 40 : r2;
         if (S.move === "slide") {
-          const a = mixer.clipAction(lower("mx_omni_slide")), d = a.getClip().duration;
+          const a = mixer.clipAction(lower("mx_omni_slide"));
           pose(a, "lo", 1, 12).manual = true;
-          a.time = Math.min(d - 0.01, d * 0.28 + S.moveT * 0.95);
+          S.slT = a.time = 0.43 + 0.27 * (1 - Math.exp(-S.moveT * 3.5)) + 0.06 * (1 - MathUtils.smoothstep(hsp(), 5, 10));
+          S.slR = 0;
           legsMove = true;
+        } else if (S.slT != null) {
+          S.slR += dt;
+          const u = S.slR / SL_UP;
+          if (u >= 1 || S.airborne) S.slT = null;
+          else {
+            const a = mixer.clipAction(lower("mx_omni_slide"));
+            rk = MathUtils.smoothstep(u, 0.1, 1);
+            pose(a, "lo", 1 - rk, 40).manual = true;
+            a.time = S.slT + ((S.crouch ? 1.2 : 1.45) - S.slT) * MathUtils.smoothstep(u, 0, 1);
+          }
+        }
+        if (S.move === "slide") {
         } else if (!S.airborne || S.wr) {
           if (P) {
             let sv = 0, si = 0;
@@ -62587,7 +62602,7 @@ void main(){ ivec2 i = ivec2(gl_FragCoord.xy); vec3 e = T(i), b = T(i + ivec2(0,
             target = MathUtils.clamp(P.V / sv, 0.75, 2) * sv;
             S.phase = (S.phase + dt * (Math.min(S.vel.length(), S.wr ? 8.6 : 99) / sv) * si) % 1;
             for (const [n, w, u] of P.set) {
-              pose(mixer.clipAction(lower(n)), "lo", w, 9).loco = true;
+              pose(mixer.clipAction(lower(n)), "lo", w * rk, rr8(9)).loco = true;
               if (P.arms) pose(mixer.clipAction(upper(u || n)), "up", w, 9).loco = true;
             }
             armsLoco = P.arms;
@@ -62595,11 +62610,11 @@ void main(){ ivec2 i = ivec2(gl_FragCoord.xy); vec3 e = T(i), b = T(i + ivec2(0,
           } else {
             const lw = S.land > 0 ? 1 - S.land / J.landT : 1, ck = S.ck || 0;
             const up = !S.crouch, tn = up ? "mx_crouch_to_stand" : "mx_stand_to_crouch", tb = ck > 0.02 && ck < 0.98 && clips[tn] ? Math.min(1, 1.6 * Math.sin(Math.PI * ck)) : 0;
-            if (ck < 0.98) pose(mixer.clipAction(lower(pz2)), "lo", lw * (1 - ck) * (1 - tb), 12);
-            if (ck > 0.02) pose(mixer.clipAction(lower(pz2 === "mx_crouch_aim_idle" ? pz2 : "mx_crouch_idle")), "lo", lw * ck * (1 - tb), 12);
+            if (ck < 0.98) pose(mixer.clipAction(lower(pz2)), "lo", rk * lw * (1 - ck) * (1 - tb), rr8(12));
+            if (ck > 0.02) pose(mixer.clipAction(lower(pz2 === "mx_crouch_aim_idle" ? pz2 : "mx_crouch_idle")), "lo", rk * lw * ck * (1 - tb), rr8(12));
             if (clips[tn]) {
               const ta = mixer.clipAction(lower(tn));
-              pose(ta, "lo", lw * tb, 30).manual = true;
+              pose(ta, "lo", rk * lw * tb, rr8(30)).manual = true;
               ta.time = trTime(tn, up ? 1 - ck : ck);
             }
           }
@@ -62620,6 +62635,7 @@ void main(){ ivec2 i = ivec2(gl_FragCoord.xy); vec3 e = T(i), b = T(i + ivec2(0,
         S.upperAct = S.one || best;
         return target;
       }
+      var SL_UP = 0.5;
       var HIPQ = {};
       var Y_UP = new Vector3(0, 1, 0);
       var cfDt = 1 / 60;
@@ -63105,11 +63121,10 @@ void main(){ ivec2 i = ivec2(gl_FragCoord.xy); vec3 e = T(i), b = T(i + ivec2(0,
                 S.vel.z = S.vel.z * cs - x * sn;
               } else accelerate(wd, MV.crouch, MV.slideSteer, dt, 1);
             }
-            if (keys.ShiftLeft && !crouchHeld() && moveAxes()[0] > 0 && !S.ads && !S.trigger && S.moveT > 0.35 && hsp() < MV.slideOut) {
+            if (wd.lengthSq() && !crouchHeld() && S.moveT > 0.35 && hsp() < (S.ads ? LOCO.ads * 1.2 : MV.slideOut)) {
               S.move = "normal";
               S.crouch = false;
-            }
-            if (hsp() < MV.crouch * 1.05) {
+            } else if (hsp() < MV.crouch * 1.05) {
               S.move = "normal";
               S.crouch = true;
               S.ck = 1;
@@ -64280,7 +64295,7 @@ void main(){ ivec2 i = ivec2(gl_FragCoord.xy); vec3 e = T(i), b = T(i + ivec2(0,
         const side = S.vel ? S.vel.x * _bl.x + S.vel.z * _bl.z : 0;
         [BM.lean, BM.leanV] = spr(BM.lean, BM.leanV, ground ? MathUtils.clamp(-side * 0.022, -0.1, 0.1) : 0, 60, 0.6, dt);
         BM.ads = MathUtils.damp(BM.ads, S.ads && S.gun ? 1 : 0, 10, dt);
-        const fwdLean = 0.05 * BM.ads + 0.09 * (S.ck || 0) + (ground ? Math.min(hv, 7) * 8e-3 : 0);
+        const fwdLean = BM.fl = MathUtils.damp(BM.fl || 0, 0.05 * BM.ads + 0.09 * (S.ck || 0) + (ground ? Math.min(hv, 7) * 8e-3 : 0), 12, dt);
         let shot2 = 0;
         const P = S.gun && REC[S.gun];
         if (P && S.kicks.length) {
@@ -65753,13 +65768,21 @@ void main(){ ivec2 i = ivec2(gl_FragCoord.xy); vec3 e = T(i), b = T(i + ivec2(0,
           t.userData.hit = Math.max(0, t.userData.hit - dt * 3);
           t.rotation.x = -t.userData.hit * 0.5;
         }
+        if (S.move === "slide") {
+          S.slLow = MathUtils.damp(S.slLow || 0, 1, 16, dt);
+          S.slL0 = S.slLow;
+          S.slLt = 0;
+        } else if (S.slLow > 0) {
+          S.slLt += dt;
+          S.slLow = S.slL0 * (1 - MathUtils.smoothstep(S.slLt, 0, S.airborne ? 0.25 : SL_UP));
+        } else S.slLow = 0;
         const FL_ = FEEL.tick(dt, { right: -S.vel.x * Math.cos(S.yaw) + S.vel.z * Math.sin(S.yaw), vy: S.vy, air: S.airborne && !S.wr && !S.climbing && !S.mantle, wall: S.wrPre, sliding: S.move === "slide", flying: !!S.fly, floating: !!(S.fly && S.fly.out), ads: S.fp && fp && fp.state ? fp.state.ads : S.ads ? 1 : 0 });
         if (S.fp && fp) {
-          S.eyeH = MathUtils.damp(S.eyeH || 1.62, S.move === "slide" ? 0.95 : 1.62 - 0.47 * (S.ck || 0), 16, dt);
+          S.eyeH = S.slLow > 0.9 ? 1.62 - 0.47 * (S.ck || 0) : MathUtils.damp(S.eyeH || 1.62, 1.62 - 0.47 * (S.ck || 0), 16, dt);
           const cb = fp.cam || { y: 0, roll: 0 };
           S.stepY = MathUtils.damp(S.stepY || 0, 0, 13, dt);
           if (S.airborne) S.stepY *= 0.8;
-          camPos.set(man.position.x, man.position.y + S.eyeH + cb.y + FL_.y + S.stepY, man.position.z);
+          camPos.set(man.position.x, man.position.y + MathUtils.lerp(S.eyeH, 0.95, S.slLow || 0) + cb.y + FL_.y + S.stepY, man.position.z);
           camera.position.copy(camPos);
           SHK.t += dt * 60;
           SHK.a *= Math.exp(-dt * 18);
@@ -65775,7 +65798,7 @@ void main(){ ivec2 i = ivec2(gl_FragCoord.xy); vec3 e = T(i), b = T(i + ivec2(0,
           const dist = (S.ads ? 1.25 : 1.9) + S.tpD, sh = S.ads ? -0.5 : -0.62;
           const fw2 = new Vector3(Math.sin(S.yaw) * Math.cos(S.pitch), Math.sin(S.pitch), Math.cos(S.yaw) * Math.cos(S.pitch));
           const rt2 = new Vector3(-Math.cos(S.yaw), 0, Math.sin(S.yaw));
-          camPos.copy(man.position).add(new Vector3(0, (S.move === "slide" ? 1.05 : 1.66 - 0.46 * (S.ck || 0)) + S.tpY + FL_.y * 0.8, 0)).addScaledVector(fw2, -dist).addScaledVector(rt2, -sh * (1 - 1.75 * (S.wrS = MathUtils.damp(S.wrS || 0, S.wr ? Math.max(0, wallSide(S.wr.n)) : 0, 7, dt))));
+          camPos.copy(man.position).add(new Vector3(0, MathUtils.lerp(1.66 - 0.46 * (S.ck || 0), 1.05, S.slLow || 0) + S.tpY + FL_.y * 0.8, 0)).addScaledVector(fw2, -dist).addScaledVector(rt2, -sh * (1 - 1.75 * (S.wrS = MathUtils.damp(S.wrS || 0, S.wr ? Math.max(0, wallSide(S.wr.n)) : 0, 7, dt))));
           if (CITY) {
             const hd = _shR.set(man.position.x, man.position.y + 1.6, man.position.z), dv = camPos.clone().sub(hd), L = dv.length(), h = CITY.cast(hd, dv.divideScalar(L), 0, L + 0.25);
             if (h) camPos.copy(hd).addScaledVector(dv, Math.max(0.35, h.t - 0.25));
