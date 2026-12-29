@@ -59002,7 +59002,7 @@ void main(){ float d = texture2D(tD, v).x; if (d >= .999999) { gl_FragColor = ve
     function mat(s, a) {
       if (s.mats[a]) return s.mats[a];
       const orm = tex(s, a + "_orm");
-      return s.mats[a] = new MeshStandardMaterial({ name: s.id + "_" + a, map: tex(s, a + "_color", true), normalMap: tex(s, a + "_normal"), aoMap: orm, roughnessMap: orm, metalnessMap: orm, roughness: 1, metalness: a === "cloth" ? 0 : 1, envMapIntensity: a === "cloth" ? 0.8 : 1.1, side: DoubleSide, color: a === "cloth" || !HEROES[s.id].tint ? new Color().setScalar(HEROES[s.id].lift[a] || 1) : new Color().setRGB(...HEROES[s.id].tint).multiplyScalar(HEROES[s.id].lift[a]) });
+      return s.mats[a] = new MeshStandardMaterial({ name: s.id + "_" + a, map: tex(s, a + "_color", true), normalMap: tex(s, a + "_normal"), aoMap: orm, roughnessMap: orm, metalnessMap: orm, roughness: 1, metalness: a === "cloth" ? 0 : 1, envMapIntensity: a === "cloth" ? 0.8 : 1.1, side: DoubleSide, alphaTest: a === "cloth" && HEROES[s.id].fringe ? 0.5 : 0, color: a === "cloth" || !HEROES[s.id].tint ? new Color().setScalar(HEROES[s.id].lift[a] || 1) : new Color().setRGB(...HEROES[s.id].tint).multiplyScalar(HEROES[s.id].lift[a]) });
     }
     H2.mat = (id, a) => mat(mk(id), a);
     const fill2 = (s) => s.on ? Promise.resolve() : (s.on = true, Promise.all(s.tex.map((t) => texFill(t, t.userData.sz).then((im) => texUp(t, im)))));
@@ -59029,8 +59029,9 @@ void main(){ float d = texture2D(tD, v).x; if (d >= .999999) { gl_FragColor = ve
       g.scene.traverse((o) => {
         if (o.isSkinnedMesh) src.push(o);
       });
-      const glow = petals(new MeshStandardMaterial({ name: id + "_glow", color: 16777215, emissive: 16777215, emissiveIntensity: 0.6, roughness: 0.22, metalness: 0, side: DoubleSide, envMapIntensity: 1.1 }));
-      s.glow = glow;
+      if (h.pads) padBones();
+      const glow = h.eye ? new MeshStandardMaterial({ name: id + "_eye", color: 16777215, emissive: h.eye, emissiveIntensity: 0.9, roughness: 0.3 }) : petals(new MeshStandardMaterial({ name: id + "_glow", color: 16777215, emissive: 16777215, emissiveIntensity: 0.6, roughness: 0.22, metalness: 0, side: DoubleSide, envMapIntensity: 1.1 }));
+      if (h.glow) s.glow = glow;
       for (const o of src) {
         const at2 = /_(HEAD|UPPER|ARMS|LEGS)/.exec(o.material.name);
         if (at2) o.material = mat(s, at2[1].toLowerCase());
@@ -59046,14 +59047,41 @@ void main(){ float d = texture2D(tD, v).x; if (d >= .999999) { gl_FragColor = ve
         s.cloth = new ClothSim({ panels, sew: h.sew, bones: mb, bindInv: inv, bodyMeshes: s.tp.filter((o) => /Legs/.test(o.name)), material: mat(s, "cloth"), refine: small() ? 2 : 3 });
         scene.add(s.cloth.mesh);
       }
-      s.sparks = sparks(h.glow);
-      mb.mixamorigLeftArm.add(s.sparks);
+      if (h.glow) {
+        s.sparks = sparks(h.glow);
+        mb.mixamorigLeftArm.add(s.sparks);
+        s.sparks.visible = false;
+      }
       s.loaded = true;
       if (vm) attach(s);
       for (const o of s.tp) o.visible = false;
       if (s.cloth) s.cloth.mesh.visible = false;
-      s.sparks.visible = false;
       return s;
+    }
+    const PAD = [];
+    function padBones() {
+      if (PAD.length) return;
+      for (const [q, S2, x] of [["pad_L", "Left", 1], ["pad_R", "Right", -1]]) {
+        const cl2 = mb["mixamorig" + S2 + "Shoulder"], arm = mb["mixamorig" + S2 + "Arm"], c = new Vector3().setFromMatrixPosition(new Matrix4().copy(inv[arm.name]).invert()), b = new Bone();
+        b.name = q;
+        b.matrixAutoUpdate = false;
+        inv[q] = new Matrix4().makeTranslation(-c.x, -c.y, -c.z);
+        mb[q] = b;
+        cl2.add(b);
+        PAD.push({ b, cl: cl2, arm, base: new Matrix4().copy(inv[cl2.name]).multiply(new Matrix4().makeTranslation(c.x, c.y, c.z)), ax: new Vector3(x, 0, 0), hang: new Vector3(x * Math.cos(1.2915), -Math.sin(1.2915), 0) });
+      }
+    }
+    const _a = new Matrix4(), _b = new Matrix4(), _d = new Vector3(), _q2 = new Quaternion(), _i = new Quaternion();
+    function pads(k) {
+      for (const p of PAD) {
+        _a.multiplyMatrices(p.cl.matrixWorld, inv[p.cl.name]).invert();
+        _b.multiplyMatrices(p.arm.matrixWorld, inv[p.arm.name]).premultiply(_a);
+        _d.copy(p.ax).transformDirection(_b);
+        _q2.setFromUnitVectors(p.hang, _d);
+        _i.identity().slerp(_q2, k);
+        p.b.matrix.copy(p.base).multiply(_a.makeRotationFromQuaternion(_i));
+        p.b.updateMatrixWorld(true);
+      }
     }
     function petals(m) {
       m.defines = { ...m.defines, USE_UV: "" };
@@ -59099,11 +59127,13 @@ void main(){ float d = texture2D(tD, v).x; if (d >= .999999) { gl_FragColor = ve
     }
     function attach(s) {
       for (const o of s.src) if (/Arm_/.test(o.name)) s.fp.push(bindTo(o, vb, vm, false));
-      for (const o of s.src) if (o.userData.glow) {
-        const m = bindTo(o, vb, vm, false);
-        m.material = petals(s.glow.clone());
-        m.material.emissiveIntensity = 0.28;
-        s.fp.push(m);
+      if (s.glow) {
+        for (const o of s.src) if (o.userData.glow) {
+          const m = bindTo(o, vb, vm, false);
+          m.material = petals(s.glow.clone());
+          m.material.emissiveIntensity = 0.28;
+          s.fp.push(m);
+        }
       }
       for (const o of s.src) if (/Arm_/.test(o.name)) sleeve(s, o);
     }
@@ -59119,7 +59149,7 @@ void main(){ float d = texture2D(tD, v).x; if (d >= .999999) { gl_FragColor = ve
       const junk = [];
       vm.traverse((o) => {
         if (/^M2_Arm/.test(o.name) && o.isSkinnedMesh) M2.fp.push(o);
-        if (/^S1_/.test(o.name) || o.name === "HeroSparks") junk.push(o);
+        if (/^[SH]1_/.test(o.name) || o.name === "HeroSparks") junk.push(o);
       });
       for (const o of junk) o.removeFromParent();
       for (const o of M2.fp.slice()) sleeve(M2, o);
@@ -59171,6 +59201,11 @@ void main(){ float d = texture2D(tD, v).x; if (d >= .999999) { gl_FragColor = ve
         H2.sparks.material.uniforms.t.value = t;
         H2.sparks.material.uniforms.s.value = renderer.domElement.height * 0.011;
       }
+      const hp = HEROES[H2.id] && HEROES[H2.id].pads;
+      if (hp) {
+        man.updateMatrixWorld(true);
+        pads(hp);
+      }
       const c = H2.cloth;
       if (!c) return;
       c.mesh.visible = vis;
@@ -59194,7 +59229,8 @@ void main(){ float d = texture2D(tD, v).x; if (d >= .999999) { gl_FragColor = ve
       init_clothsim();
       HEROES = {
         machino: { name: "Machino", pre: "m2_", sleeve: 2826523, lift: { head: 1.45, upper: 2.3, arms: 2, legs: 1.9 } },
-        sundance: { name: "Sundance", pre: "s1_", body: "s1_body.glb", cloth: "s1_cloth.json", tint: [0.95, 0.82, 0.7], lift: { head: 1, upper: 1, arms: 1, legs: 1, cloth: 0.85 }, glow: 16722640, sew: [["coatL", -1, "coatR", -1, 4]] }
+        sundance: { name: "Sundance", pre: "s1_", body: "s1_body.glb", cloth: "s1_cloth.json", tint: [0.95, 0.82, 0.7], lift: { head: 1, upper: 1, arms: 1, legs: 1, cloth: 0.85 }, glow: 16722640, sew: [["coatL", -1, "coatR", -1, 4]] },
+        hardcase: { name: "Hardcase", pre: "h1_", body: "h1_body.glb", cloth: "h1_cloth.json", sleeve: 4865064, lift: { head: 1.45, upper: 1.75, arms: 1.6, legs: 1.8, cloth: 1.5 }, eye: 16767400, fringe: true, pads: 0.6, tint: [1, 0.965, 0.92], slots: { A: [0, 0, -0.075], B: [0, 0, -0.075], H: [-0.085, -0.02, 0.02], H2: [0.075, -0.02, -0.06] } }
       };
     }
   });
@@ -59855,7 +59891,7 @@ void main(){ float d = texture2D(tD, v).x; if (d >= .999999) { gl_FragColor = ve
       var twQ = /* @__PURE__ */ new Map();
       try {
         TW = new Worker(URL.createObjectURL(new Blob([`let C=null,X=null;onmessage=async(e)=>{const{id,b,size}=e.data;try{const o={premultiplyAlpha:'none',colorSpaceConversion:'none'},im=await createImageBitmap(b,o),n=Math.min(size,im.width),h=Math.round(im.height*n/im.width);
-  if(!C||C.width!==n||C.height!==h){C=new OffscreenCanvas(n,h);X=C.getContext('2d',{willReadFrequently:true});X.imageSmoothingQuality='high'}X.drawImage(im,0,0,n,h);im.close();const d=X.getImageData(0,0,n,h).data;postMessage({id,w:n,h,d:d.buffer},[d.buffer])}catch(x){postMessage({id,err:String(x)})}}`], { type: "text/javascript" })));
+  if(!C||C.width!==n||C.height!==h){C=new OffscreenCanvas(n,h);X=C.getContext('2d',{willReadFrequently:true});X.imageSmoothingQuality='high'}X.clearRect(0,0,n,h);X.drawImage(im,0,0,n,h);im.close();const d=X.getImageData(0,0,n,h).data;postMessage({id,w:n,h,d:d.buffer},[d.buffer])}catch(x){postMessage({id,err:String(x)})}}`], { type: "text/javascript" })));
         const dead = () => {
           TW = null;
           for (const q of twQ.values()) q(null);
@@ -60734,6 +60770,7 @@ void main(){ float d = texture2D(tD, v).x; if (d >= .999999) { gl_FragColor = ve
         H2: ["mixamorigLeftUpLeg", [0.2, 0.98, 0.03], [0, -0.97, 0.24], [0, 0.24, 0.97]]
       };
       var SLOTOFF = {};
+      var SLOTH = {};
       function buildSlots() {
         man.updateMatrixWorld(true);
         for (const s in SLOT) {
@@ -60742,10 +60779,15 @@ void main(){ float d = texture2D(tD, v).x; if (d >= .999999) { gl_FragColor = ve
           Z.addScaledVector(Y, -Z.dot(Y)).normalize();
           const X = new Vector3().crossVectors(Y, Z), M2 = new Matrix4().makeBasis(X, Y, Z).setPosition(...pos);
           SLOTOFF[s] = bones[b].matrixWorld.clone().invert().multiply(M2);
+          for (const id in HEROES) {
+            const d = HEROES[id].slots && HEROES[id].slots[s];
+            if (d) (SLOTH[id] ||= {})[s] = bones[b].matrixWorld.clone().invert().multiply(M2.clone().setPosition(pos[0] + d[0], pos[1] + d[1], pos[2] + d[2]));
+          }
         }
       }
       function slotLocal(s, r, p, q) {
-        _m13.copy(bones[SLOT[s][0]].matrixWorld).multiply(SLOTOFF[s]);
+        const hs = HERO && SLOTH[HERO.id];
+        _m13.copy(bones[SLOT[s][0]].matrixWorld).multiply(hs && hs[s] || SLOTOFF[s]);
         _m22.copy(r.parent.matrixWorld).invert().multiply(_m13);
         _m22.decompose(p, q, _sc);
       }
