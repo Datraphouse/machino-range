@@ -56455,7 +56455,7 @@ void main(){ float fl = uT * 0.35 * vH.w; vec3 q = vO * 2.3 + vec3(0.0, fl, fl *
       blending: soft ? NormalBlending : AdditiveBlending,
       uniforms: { uScale: { value: 600 } },
       vertexShader: `attribute float size; attribute float alpha; attribute vec3 color; varying vec3 vC; varying float vA; uniform float uScale;
-      void main(){ vC = color; vA = alpha; vec4 mv = modelViewMatrix * vec4(position, 1.0); gl_PointSize = size * uScale / max(0.05, -mv.z); gl_Position = projectionMatrix * mv; }`,
+      void main(){ vC = color; vA = alpha; vec4 mv = modelViewMatrix * vec4(position, 1.0); vA *= mix(1.0, smoothstep(0.7, 3.6, -mv.z), smoothstep(0.03, 0.07, size)); gl_PointSize = size * uScale / max(0.05, -mv.z); gl_Position = projectionMatrix * mv; }`,
       fragmentShader: `varying vec3 vC; varying float vA;
       void main(){ vec2 p = gl_PointCoord * 2.0 - 1.0; float r = dot(p, p); if (r > 1.0) discard; ${soft ? "float k = 1.0 - r; gl_FragColor = vec4(vC, k * k * vA); return;" : ""} float core = exp(-r * 7.0), halo = (1.0 - r) * 0.45;
         gl_FragColor = vec4(mix(vC, vec3(1.0), core * 0.55) * (core + halo) * vA, 1.0); }`
@@ -56567,7 +56567,7 @@ void main(){ float fl = uT * 0.35 * vH.w; vec3 q = vO * 2.3 + vec3(0.0, fl, fl *
     const L = [];
     for (let i = 0; i < 6; i++) {
       const mat = new ShaderMaterial({
-        vertexShader: "varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }",
+        vertexShader: "varying vec2 vUv; varying float vD; void main(){ vUv = uv; vec4 mv = modelViewMatrix * vec4(position, 1.0); vD = -mv.z; gl_Position = projectionMatrix * mv; }",
         fragmentShader: RING_FS,
         transparent: true,
         depthWrite: false,
@@ -56584,10 +56584,12 @@ void main(){ float fl = uT * 0.35 * vH.w; vec3 q = vO * 2.3 + vec3(0.0, fl, fl *
       L.push({ m, t: 1, T: 0.4, r0: 0.2, r1: 2.5 });
     }
     let k = 0;
-    function spawn(p, r0, r1, T, col) {
+    const _z3 = new Vector3(0, 0, 1), _dn = new Vector3(0, 1, 0);
+    function spawn(p, r0, r1, T, col, dir) {
       const q = L[k];
       k = (k + 1) % L.length;
       q.m.position.copy(p);
+      q.m.quaternion.setFromUnitVectors(_z3, dir || _dn);
       q.t = 0;
       q.T = T;
       q.r0 = r0;
@@ -56619,8 +56621,8 @@ void main(){ float fl = uT * 0.35 * vH.w; vec3 q = vO * 2.3 + vec3(0.0, fl, fl *
     let on2 = false;
     const streaks = [];
     for (let i = 0; i < 34; i++) streaks.push({ a: R3() * Math.PI * 2, d: R3(), s: rr6(0.6, 1.4), w: rr6(0.6, 1.8) });
-    function draw(dt, spd, thrust, look) {
-      const sk = Math.min(1, Math.max(0, (spd - 7.4) / 7)), k = Math.min(0.55, sk * 0.5 + thrust * 0.22);
+    function draw(dt, spd, thrust, look, dash = 0) {
+      const sk = Math.min(1, Math.max(0, (spd - 7.4) / 7)), k = Math.min(0.55 + 0.4 * dash, sk * 0.5 + thrust * 0.22 + 0.6 * dash);
       c.style.opacity = k.toFixed(3);
       if (k < 0.01) {
         if (on2) {
@@ -56639,10 +56641,10 @@ void main(){ float fl = uT * 0.35 * vH.w; vec3 q = vO * 2.3 + vec3(0.0, fl, fl *
           s.d = 0.15 + R3() * 0.2;
           s.a = R3() * Math.PI * 2;
         }
-        const r0 = 130 + s.d * W * 0.6, r1 = r0 + 14 + s.d * 70 * k;
-        const ca = Math.cos(s.a), sa = Math.sin(s.a);
-        x.strokeStyle = `rgba(${200 + 55 * R3() | 0},245,255,${0.55 * s.d})`;
-        x.lineWidth = s.w * (0.3 + 0.5 * s.d);
+        const r0 = 130 - 5 * dash + s.d * W * (0.6 - 0.22 * dash), r1 = r0 + 14 + s.d * 70 * k + 46 * dash;
+        const ca = Math.cos(s.a), sa = Math.sin(s.a) * (1 - 0.36 * dash);
+        x.strokeStyle = `rgba(${200 + 55 * R3() | 0},245,255,${Math.min(1, 0.55 * s.d + 0.5 * dash)})`;
+        x.lineWidth = s.w * (0.3 + 0.5 * s.d) * (1 + 0.8 * dash);
         x.beginPath();
         x.moveTo(cx + ca * r0, cy + sa * r0);
         x.lineTo(cx + ca * r1, cy + sa * r1);
@@ -56682,6 +56684,15 @@ void main(){ float fl = uT * 0.35 * vH.w; vec3 q = vO * 2.3 + vec3(0.0, fl, fl *
         }
         for (let i = 0; i < 30 * k; i++) PT.emit(v.set(p.x + rr6(-0.2, 0.2), p.y, p.z + rr6(-0.2, 0.2)), d.set(rr6(-1.6, 1.6), rr6(-7, -2), rr6(-1.6, 1.6)), rr6(0.2, 0.5), rr6(0.012, 0.024), C_CORE, C_CYAN, 1.6, 9);
         jk = k;
+      },
+      // air dash: a pressure ring punched through at chest height, a second one trailing, and a jet of sparks thrown out behind
+      dash(p, dir) {
+        const b = new Vector3(p.x - dir.x * 0.5, p.y + 0.95, p.z - dir.z * 0.5);
+        RG.spawn(b, 0.3, 2.3, 0.3, C_CYAN, dir);
+        RG.spawn(b.clone().addScaledVector(dir, -0.5), 0.2, 1.3, 0.42, C_VIO, dir);
+        for (let i = 0; i < 46; i++) PT.emit(v.set(b.x + rr6(-0.22, 0.22), p.y + rr6(0.1, 1.2), b.z + rr6(-0.22, 0.22)), d.set(-dir.x * rr6(3, 11) + rr6(-1.3, 1.3), rr6(-1.1, 1.1), -dir.z * rr6(3, 11) + rr6(-1.3, 1.3)), rr6(0.2, 0.5), rr6(0.014, 0.03), C_CORE, C_CYAN, 2.4, 2);
+        for (let i = 0; i < 14; i++) PT.emit(v.set(b.x + rr6(-0.15, 0.15), p.y + rr6(0.1, 0.8), b.z + rr6(-0.15, 0.15)), d.set(-dir.x * rr6(1, 4), rr6(-0.5, 0.5), -dir.z * rr6(1, 4)), rr6(0.3, 0.55), rr6(0.08, 0.16), C_CYAN, C_VIO, 2.2, 0, 1.6);
+        jk = 1.1;
       },
       land(p, power) {
         dust(p.x, p.y, p.z, Math.round(6 + 22 * power), 0.8, 2 + 3 * power, 0.14 + 0.1 * power);
@@ -56761,7 +56772,7 @@ void main(){ float fl = uT * 0.35 * vH.w; vec3 q = vO * 2.3 + vec3(0.0, fl, fl *
         if (v.lengthSq() > 0.01) {
           v.add(st.camera.position).project(st.camera);
         } else v.set(0, 0, 0);
-        SC2.draw(dt, st.fp ? spd : 0, st.fp ? Math.max(th * 0.5, jk) : 0, [MathUtils.clamp(v.x, -0.6, 0.6), MathUtils.clamp(v.y, -0.6, 0.6)]);
+        SC2.draw(dt, st.fp ? spd : 0, st.fp ? Math.max(th * 0.5, jk) : 0, [MathUtils.clamp(v.x, -0.6, 0.6), MathUtils.clamp(v.y, -0.6, 0.6)], st.fp ? st.dash || 0 : 0);
       }
     };
   }
@@ -56791,9 +56802,9 @@ void main(){ float fl = uT * 0.35 * vH.w; vec3 q = vO * 2.3 + vec3(0.0, fl, fl *
     a *= 0.55 + 0.9 * smoothstep(0.7, 1.0, sin((1.0 - y) * 22.0 - uT * 30.0) * 0.5 + 0.5) * (1.0 - uCore);
     gl_FragColor = vec4(c * a * (1.15 + 0.7 * uCore), 1.0); }`;
       _gt = null;
-      RING_FS = `uniform float uU; uniform vec3 uC; varying vec2 vUv;
+      RING_FS = `uniform float uU; uniform vec3 uC; varying vec2 vUv; varying float vD;
   void main(){ float r = length(vUv - 0.5) * 2.0; float w = mix(0.08, 0.02, uU); float band = smoothstep(1.0, 1.0 - w, r) * smoothstep(1.0 - w * 4.0, 1.0 - w, r);
-    float inner = smoothstep(1.0, 0.0, r) * 0.18 * (1.0 - uU); float a = (band + inner) * (1.0 - uU) * (1.0 - uU);
+    float inner = smoothstep(1.0, 0.0, r) * 0.18 * (1.0 - uU); float a = (band + inner) * (1.0 - uU) * (1.0 - uU) * smoothstep(0.8, 2.6, vD);   // the camera can fly through a ring without a white flash
     gl_FragColor = vec4(mix(uC, vec3(1.0), band * 0.5) * a * 2.0, 1.0); }`;
     }
   });
@@ -56854,6 +56865,15 @@ void main(){ float fl = uT * 0.35 * vH.w; vec3 q = vO * 2.3 + vec3(0.0, fl, fl *
         gx.v -= side * 0.5;
         gr.v -= side * 1.2;
       },
+      dash(side, fw) {
+        roll.v -= side * 1.5;
+        gx.v -= side * 1.1;
+        gr.v -= side * 2.2;
+        gz.v += 1.1 * fw;
+        gp.v += 0.9 * fw;
+        camY.v -= 0.5;
+      },
+      // air dash: head tips into it, the gun is left behind and catches up
       bounce(side) {
         roll.v -= side * 0.9;
         camY.v -= 0.6;
@@ -59771,7 +59791,7 @@ void main(){ float d = texture2D(tD, v).x; if (d >= .999999) { gl_FragColor = ve
     const val = (r) => typeof r[2] === "function" ? r[2](C2[r[0]]) : Array.isArray(r[2]) ? r[3][C2[r[0]]] : r[5](C2[r[0]]);
     P.help = () => {
       const L = LABEL[P.name], s = (i) => L[C2.swap ? { 4: 6, 6: 4, 5: 7, 7: 5 }[i] ?? i : i];
-      return `Left stick move \xB7 Right stick look \xB7 ${s(7)} fire \xB7 ${s(6)} aim \xB7 ${L[2]} reload \xB7 ${L[0]} jump, again in the air: FLY (hold) \xB7 ${L[1]} crouch / slide \xB7 ${L[10]} sprint \xB7 ${s(4)} / ${s(5)} weapon \xB7 D-pad left / right: 10 weapons \xB7 D-pad up / down while aiming: zoom \xB7 ${L[3]} first / third person \xB7 ${L[11]} inspect \xB7 ${L[8]} character \xB7 ${L[9]} controller settings`;
+      return `Left stick move \xB7 Right stick look \xB7 ${s(7)} fire \xB7 ${s(6)} aim \xB7 ${L[2]} reload \xB7 ${L[0]} jump, again in the air: FLY (hold) \xB7 ${L[1]} crouch / slide, while flying: AIR DASH \xB7 ${L[10]} sprint \xB7 ${s(4)} / ${s(5)} weapon \xB7 D-pad left / right: 10 weapons \xB7 D-pad up / down while aiming: zoom \xB7 ${L[3]} first / third person \xB7 ${L[11]} inspect \xB7 ${L[8]} character \xB7 ${L[9]} controller settings`;
     };
     function build() {
       el = document.createElement("div");
@@ -62611,7 +62631,14 @@ void main(){ float d = texture2D(tD, v).x; if (d >= .999999) { gl_FragColor = ve
         flySteer: 13,
         flyDrag: 0.22,
         flyMaxH: 11.5,
-        flySoft: 0.35
+        flySoft: 0.35,
+        // Borderlands 4-style air dash (research/air_dash.md): any direction while flying, a hard burst that settles into a faster glide. Each one burns half a jet meter.
+        dashV: 22,
+        dashT: 0.17,
+        dashEase: 0.16,
+        dashOut: 11.5,
+        dashCost: 0.5,
+        dashCD: 0.38
       };
       window.__MV = MV;
       var hsp = () => Math.hypot(S.vel.x, S.vel.z);
@@ -62773,9 +62800,22 @@ void main(){ float d = texture2D(tD, v).x; if (d >= .999999) { gl_FragColor = ve
           }
           if (S.land > 0) S.land = Math.max(0, S.land - dt);
         }
-        man.position.x += S.vel.x * dt;
-        man.position.z += S.vel.z * dt;
-        const hit = collide();
+        let hit = null;
+        for (let n = Math.max(1, Math.ceil(hsp() * dt / 0.22)), i = 0; i < n; i++) {
+          man.position.x += S.vel.x * dt / n;
+          man.position.z += S.vel.z * dt / n;
+          hit = collide() || hit;
+        }
+        if (hit && S.fly && S.fly.dash) {
+          const D = S.fly.dash;
+          D.x = S.vel.x / D.v;
+          D.z = S.vel.z / D.v;
+          if (Math.hypot(D.x, D.z) < 0.25) {
+            S.fly.dash = null;
+            SHK.a = Math.max(SHK.a, 0.012);
+            PAD.pulse(0.6, 0.3, 120);
+          }
+        }
         S.climbing = false;
         if (!S.airborne) {
           const g = groundAt(man.position.x, man.position.z, man.position.y);
@@ -62948,7 +62988,55 @@ void main(){ float d = texture2D(tD, v).x; if (d >= .999999) { gl_FragColor = ve
         S.flyKick = k;
         S.land = 0;
       }
+      function burnJet(c) {
+        const a = S.flyFuel / MV.flyFuel, b = S.flyGl / MV.flyGlide;
+        if (a + b < c + 0.04) return false;
+        const u = Math.min(a, c);
+        S.flyFuel = Math.max(0, (a - u) * MV.flyFuel);
+        S.flyGl = Math.max(0, (b - (c - u)) * MV.flyGlide);
+        return true;
+      }
+      function airDash() {
+        const F = S.fly;
+        if (!F || F.dash || S.dead || S.climbing || S.mantle || S.time - (S.dashAt ?? -9) < MV.dashCD) return false;
+        if (!burnJet(MV.dashCost)) {
+          S.dashNo = S.time;
+          sfx2("dry");
+          PAD.pulse(0, 0.4, 60);
+          return false;
+        }
+        const d = moveDir() || new Vector3(Math.sin(S.yaw), 0, Math.cos(S.yaw)), side = -d.x * Math.cos(S.yaw) + d.z * Math.sin(S.yaw), fw = d.x * Math.sin(S.yaw) + d.z * Math.cos(S.yaw);
+        F.dash = { t: 0, x: d.x, z: d.z, out: Math.max(MV.dashOut, Math.min(hsp(), MV.dashV)) };
+        F.bt = 0;
+        F.out = S.flyFuel <= 0;
+        S.dashAt = S.time;
+        S.dashN = (S.dashN || 0) + 1;
+        FFX.dash(man.position, d);
+        S.flyKick = 0.9;
+        FEEL.dash(side, fw);
+        sfxMove("fly_push", 0.95, 1.4);
+        sfxMove("fly_ign", 0.6, 1.55);
+        sfxMove("fly_pass", 0.6, 1.35);
+        PAD.pulse(0.8, 0.6, 220);
+        return true;
+      }
+      function dashStep(F, dt) {
+        const D = F.dash;
+        D.t += dt;
+        const u = Math.min(1, Math.max(0, (D.t - MV.dashT) / MV.dashEase)), e = u * u * (3 - 2 * u), v = MV.dashV + (D.out - MV.dashV) * e;
+        S.vel.x = D.x * v;
+        S.vel.z = D.z * v;
+        D.v = v;
+        S.vy = MathUtils.damp(S.vy, 0.4, 16, dt);
+        F.thrust = 1 - 0.5 * e;
+        if (u >= 1) F.dash = null;
+      }
       function flyStep(F, dt, wd) {
+        if (F.dash) {
+          F.t += dt;
+          dashStep(F, dt);
+          return;
+        }
         F.t += dt;
         if (F.held && !keys.Space) {
           F.held = false;
@@ -63025,8 +63113,9 @@ void main(){ float d = texture2D(tD, v).x; if (d >= .999999) { gl_FragColor = ve
         const af = dt ? (f - FP_.pf) / dt : 0, as = dt ? (r - FP_.ps) / dt : 0;
         FP_.pf = f;
         FP_.ps = r;
-        FP_.lf = D(FP_.lf, MathUtils.clamp(f * 0.03 + MathUtils.clamp(af, -14, 14) * 0.012, -0.3, 0.38), 6, dt);
-        FP_.ls = D(FP_.ls, MathUtils.clamp(r * 0.028 + MathUtils.clamp(as, -14, 14) * 0.012, -0.32, 0.32), 6, dt);
+        const dk = F && F.dash ? 1 : 0;
+        FP_.lf = D(FP_.lf, MathUtils.clamp(f * 0.03 + MathUtils.clamp(af, -14, 14) * 0.012, -0.3 - 0.16 * dk, 0.38 + 0.24 * dk), 6 + 12 * dk, dt);
+        FP_.ls = D(FP_.ls, MathUtils.clamp(r * 0.028 + MathUtils.clamp(as, -14, 14) * 0.012, -0.32 - 0.2 * dk, 0.32 + 0.2 * dk), 6 + 12 * dk, dt);
         if (FP_.w < 0.01) return;
         FP_.u = FPB.map((n) => [bones[n], bones[n].quaternion.clone()]);
         man.updateMatrixWorld(true);
@@ -64799,7 +64888,8 @@ void main(){ float d = texture2D(tD, v).x; if (d >= .999999) { gl_FragColor = ve
       }
       var keys = {};
       function crouchTap() {
-        if (S.move === "slide") {
+        if (S.fly) airDash();
+        else if (S.move === "slide") {
           S.move = "normal";
           S.crouch = false;
         } else if (!S.airborne && hsp() >= MV.slideMin * 0.97) startSlide();
@@ -64869,6 +64959,7 @@ void main(){ float d = texture2D(tD, v).x; if (d >= .999999) { gl_FragColor = ve
           else reload();
         }
         if ((e.code === "KeyC" || e.code === "ControlLeft") && !S.dead && !e.repeat) crouchTap();
+        if (e.code === "ShiftLeft" && !e.repeat && S.fly && !INS.on) airDash();
         if (e.code === "Space" && !INS.on) {
           e.preventDefault();
           if (!S.dead && !e.repeat) jump();
@@ -64968,7 +65059,7 @@ void main(){ float d = texture2D(tD, v).x; if (d >= .999999) { gl_FragColor = ve
       function hud() {
         if (!S.gun) return;
         const c = GUNS[S.gun];
-        hudEl.innerHTML = `<b>${c.label}</b><span>${S.ammo[S.gun]} / ${c.mag}${S.loadWant ? " \xB7 loading " + GUNS[S.loadWant].label.split(" \u2014 ")[0] : ""}</span><div class=k>${PAD && PAD.on ? PAD.help() + " \xB7 graphics: " + QUAL : `M: music on/off \xB7 , . music volume \xB7 I: animation inspector \xB7 1-9 0 - / Q E / wheel: weapon (wheel while aiming: zoom level) \xB7 LMB fire${c.auto ? " (hold)" : ""} \xB7 RMB aim \xB7 R reload \xB7 WASD move \xB7 Shift sprint (any direction) \xB7 C crouch / slide while sprinting \xB7 Space jump \xB7 Space again in the air: FLY (hold = fly while held, tap = on / off, floats when empty, lands = refill) \xB7 Space while climbing: wall bounce \xB7 new direction right after a jump: lurch \xB7 jump at the top of a mantle: superglide \xB7 jump into a ledge + W: mantle \xB7 W into a wall in the air: climb \xB7 H hit \xB7 K die/get up \xB7 V first/third person \xB7 F inspect (first person) \xB7 F2 developer tools \xB7 G graphics: ${QUAL}`}</div><div class=k>arms: ${S.upperAct ? S.upperAct.getClip().name.replace("_up", "") : ""} | ${S.vel.length().toFixed(1)} m/s</div>`;
+        hudEl.innerHTML = `<b>${c.label}</b><span>${S.ammo[S.gun]} / ${c.mag}${S.loadWant ? " \xB7 loading " + GUNS[S.loadWant].label.split(" \u2014 ")[0] : ""}</span><div class=k>${PAD && PAD.on ? PAD.help() + " \xB7 graphics: " + QUAL : `M: music on/off \xB7 , . music volume \xB7 I: animation inspector \xB7 1-9 0 - / Q E / wheel: weapon (wheel while aiming: zoom level) \xB7 LMB fire${c.auto ? " (hold)" : ""} \xB7 RMB aim \xB7 R reload \xB7 WASD move \xB7 Shift sprint (any direction) \xB7 C crouch / slide while sprinting \xB7 Space jump \xB7 Space again in the air: FLY (hold = fly while held, tap = on / off, floats when empty, lands = refill) \xB7 C or Shift while flying: AIR DASH in the direction you move (burns half the jet meter) \xB7 Space while climbing: wall bounce \xB7 new direction right after a jump: lurch \xB7 jump at the top of a mantle: superglide \xB7 jump into a ledge + W: mantle \xB7 W into a wall in the air: climb \xB7 H hit \xB7 K die/get up \xB7 V first/third person \xB7 F inspect (first person) \xB7 F2 developer tools \xB7 G graphics: ${QUAL}`}</div><div class=k>arms: ${S.upperAct ? S.upperAct.getClip().name.replace("_up", "") : ""} | ${S.vel.length().toFixed(1)} m/s</div>`;
       }
       var clock = new Clock();
       var hudT = 0;
@@ -65186,14 +65277,14 @@ void main(){ float d = texture2D(tD, v).x; if (d >= .999999) { gl_FragColor = ve
         {
           const F = S.fly, th = F ? F.thrust : 0, gl = F && F.out ? 0.25 + 0.75 * S.flyGl / MV.flyGlide : 0;
           S.flyKick = Math.max(0, (S.flyKick || 0) - dt * 2.2);
-          FFX.tick(dt, { fp: S.fp, slide: S.move === "slide" ? hsp() : 0, thrust: th, glide: gl, feet: [footPos(0).clone(), footPos(1).clone()], pos: man.position, vel: _fv.set(S.vel.x, S.vy, S.vel.z), ground: groundAt(man.position.x, man.position.z, man.position.y), camera, res: renderer.domElement.height });
+          FFX.tick(dt, { dash: Math.max(0, 1 - (S.time - (S.dashAt ?? -9)) / 0.4), fp: S.fp, slide: S.move === "slide" ? hsp() : 0, thrust: th, glide: gl, feet: [footPos(0).clone(), footPos(1).clone()], pos: man.position, vel: _fv.set(S.vel.x, S.vy, S.vel.z), ground: groundAt(man.position.x, man.position.z, man.position.y), camera, res: renderer.domElement.height });
           sfxFly(th, Math.hypot(S.vel.x, S.vy, S.vel.z), gl);
           if (th > 0) SHK.a = Math.max(SHK.a, 7e-4 * th);
           if (fp && fp.under) fp.under(th, gl);
           const full = S.flyFuel >= MV.flyFuel - 1e-3 && !F;
           FUEL.style.opacity = full ? 0 : 1;
           FUEL.firstChild.style.width = (100 * (S.flyFuel > 0 ? S.flyFuel / MV.flyFuel : S.flyGl / MV.flyGlide)).toFixed(1) + "%";
-          FUEL.className = S.flyFuel > 0 ? "" : "glide";
+          FUEL.className = (S.flyFuel > 0 ? "" : "glide") + (S.time - (S.dashNo ?? -9) < 0.3 ? " no" : "");
         }
         {
           const sp = Math.hypot(S.vel.x, S.vel.z), grounded = !S.airborne && S.move !== "slide" && !S.climbing && !S.dead;
