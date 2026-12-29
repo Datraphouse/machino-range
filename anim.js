@@ -51364,7 +51364,13 @@ void main(){ vec4 t = vI == 1 ? texture(uF, vU) : texture(uS, vU); if (t.a < .45
       F.exert = MathUtils.clamp((F.exert || 0) + (S.sprint ? dt / 4 : -dt / 6), 0, 1);
       F.crouch = MathUtils.damp(F.crouch, S.crouch ? 1 : 0, 8, dt);
       F.slide = MathUtils.damp(F.slide, S.move === "slide" ? 1 : 0, 10, dt);
-      F.air = MathUtils.damp(F.air, S.airborne ? 1 : 0, 8, dt);
+      F.air = MathUtils.damp(F.air, S.airborne && !S.wr ? 1 : 0, 8, dt);
+      {
+        const on2 = S.wr && (S.wrPre || 0) < -0.4 && F.ads < 0.1 && !S.ads && !S.trigger && !S.busy && !S.one && S.time - (F.shotT ?? -9) > 0.6;
+        F.wl = MathUtils.damp(F.wl || 0, on2 ? 1 : 0, on2 ? 11 : 17, dt);
+        if (F.wl < 4e-3) F.wl = 0;
+        F.wr = MathUtils.damp(F.wr || 0, S.wr ? S.wrPre : 0, 9, dt);
+      }
       F.climb = MathUtils.damp(F.climb || 0, S.climbing && !S.mantle ? 1 : 0, 14, dt);
       {
         const M3 = S.mantle, u = M3 ? Math.min(1, M3.t / M3.T) : 0;
@@ -51412,7 +51418,7 @@ void main(){ vec4 t = vI == 1 ? texture(uF, vU) : texture(uS, vU); if (t.a < .45
       F.inert.x = MathUtils.damp(F.inert.x, MathUtils.clamp(vx, -6, 6), 6, dt);
       F.inert.z = MathUtils.damp(F.inert.z, MathUtils.clamp(vz, -6, 6), 6, dt);
       const sprW = MathUtils.clamp(F.sprint, 0, 1.1), jogW = 1 - Math.min(1, sprW);
-      if (!S.airborne && S.move !== "slide") F.bob += dt * spd * lerp2(1.9, 1.65, Math.min(1, sprW));
+      if ((!S.airborne || S.wr) && S.move !== "slide") F.bob += dt * spd * lerp2(1.9, 1.65, Math.min(1, sprW));
       const bobA = Math.min(spd / 4.4, 1.45) * P.bob * (1 - 0.8 * F.ads) * (1 - F.air) * jogW;
       const sA = Math.min(spd / 6.3, 1.2) * sprW * (P.bob || 1) * (1 - F.air) * (1 - 0.6 * (F.rlInn || 0)), c3 = Math.abs(Math.cos(F.bob)) ** 3;
       const breathe = (1 - 0.6 * F.ads) * (P.scope ? 1.8 : 1);
@@ -51478,6 +51484,10 @@ void main(){ vec4 t = vI == 1 ? texture(uF, vU) : texture(uS, vU); if (t.a < .45
       pos.y += Math.sin(F.cph) * 0.018 * F.climb;
       rr8 += Math.sin(F.cph) * 0.05 * F.climb;
       add([0.02, -0.13, 0.04], [-0.65, 0.1, 0.25], F.mant);
+      {
+        const a2 = Math.abs(F.wr || 0) * (1 - F.ads);
+        add([-0.012 * Math.sign(F.wr || 0), -0.012, 0.012], [0.03, 0, 0.1 * Math.sign(F.wr || 0)], a2);
+      }
       ry += F.sway.x;
       rp += F.sway.y;
       pos.x -= F.sway.x * 0.12;
@@ -51678,7 +51688,8 @@ void main(){ vec4 t = vI == 1 ? texture(uF, vU) : texture(uS, vU); if (t.a < .45
       const lpos = lp.clone().lerp(lt, lw).add(V(-0.05, -0.36, 0.12).multiplyScalar(F.oh * (1 - lw))), lgw = !a || !/equip|holster/.test(a.getClip().name) ? 0 : drawing ? 1 - sm(drawP, 0.5, 0.85) : sm(drawP, 0.05, 0.35);
       {
         const tL = lgw ? lpos.clone().add(V(-0.05, -0.35, 0.1).multiplyScalar(lgw * (1 - F.oh))) : lpos;
-        if (!lgw && lw < 0.5 && F.oh < 0.5 && F.lfix) {
+        if (F.wl) tL.lerp(V(-0.265 + 0.012 * Math.sin(F.bob), -0.075 + 0.02 * Math.cos(F.bob), -0.47 + 0.03 * Math.sin(F.bob)), F.wl);
+        if (!lgw && !F.wl && lw < 0.5 && F.oh < 0.5 && F.lfix) {
           const fh = F.lfix[g + ":h"], fa = F.lfix[g + ":a"], mw0 = vb[g + "_root"].matrixWorld, k = 1 - 2 * lw;
           const add2 = (v, w) => {
             if (v && w > 0) tL.add(v.clone().transformDirection(mw0).multiplyScalar(v.length() * w * k));
@@ -51686,7 +51697,7 @@ void main(){ vec4 t = vI == 1 ? texture(uF, vU) : texture(uS, vU); if (t.a < .45
           add2(fh, 1 - F.ads);
           add2(fa, F.ads);
         }
-        if (lw < 0.5 && F.oh < 0.5 && !lgw) {
+        if (lw < 0.5 && F.oh < 0.5 && !lgw && !(F.wl > 0.5)) {
           const sh2 = vb.mixamorigLeftArm.getWorldPosition(V()), el = vb.mixamorigLeftForeArm.getWorldPosition(V()), wr = vb.mixamorigLeftHand.getWorldPosition(V());
           const R4 = (sh2.distanceTo(el) + el.distanceTo(wr)) * 0.985, d = V().subVectors(tL, sh2), dd = d.lengthSq();
           if (dd > R4 * R4) {
@@ -51702,7 +51713,7 @@ void main(){ vec4 t = vI == 1 ? texture(uF, vU) : texture(uS, vU); if (t.a < .45
       }
       const fkey = F.ads > 0.95 ? g + ":a" : F.ads < 0.05 ? g + ":h" : "";
       let fitNow = !!window.__gapQA;
-      if (fkey && !drawing && !reloading && !lgw && lw < 0.01 && F.oh < 0.5 && !(F.lfix && fkey in F.lfix)) {
+      if (fkey && !F.wl && !drawing && !reloading && !lgw && lw < 0.01 && F.oh < 0.5 && !(F.lfix && fkey in F.lfix)) {
         F.lseen ??= {};
         if ((F.lseen[fkey] = (F.lseen[fkey] || 0) + 1) > 12) fitNow = true;
       }
@@ -51749,6 +51760,13 @@ void main(){ vec4 t = vI == 1 ? texture(uF, vU) : texture(uS, vU); if (t.a < .45
       } else for (const n in G2.fingers) if (n.includes("LeftHand")) {
         vb[n].quaternion.copy(G2.fingers[n]);
         if (!n.includes("Thumb")) flex(n, -0.35 * lw * (1 - F.hold) + 0.6 * F.fist + (window.__curl ?? P.curl ?? 0) * (1 - lw));
+      }
+      if (F.wl) {
+        window.__palmTo(vb, "mixamorigLeftHand", V(0, 1, -0.55), V(0, 0, -1), F.wl);
+        for (const f of ["Index", "Middle", "Ring", "Pinky"]) for (const j of [1, 2, 3]) {
+          const b = vb["mixamorigLeftHand" + f + j];
+          if (b) b.quaternion.slerp(_qf2.set(0, 0, 0, 1), 0.85 * F.wl);
+        }
       }
       if (RL && RL.gesture) gesture(RL.gesture, RL.gw, RL.handQ);
       LOADER.visible = false;
@@ -56671,8 +56689,8 @@ void main(){ float fl = uT * 0.35 * vH.w; vec3 q = vO * 2.3 + vec3(0.0, fl, fl *
       }
     };
     return {
-      kick(p, n) {
-        for (let i = 0; i < 9; i++) DU.emit(v.set(p.x - n.x * 0.3, p.y + rr6(0.2, 0.7), p.z - n.z * 0.3), d.set(n.x * rr6(0.5, 2) + rr6(-0.8, 0.8), rr6(-0.6, 0.6), n.z * rr6(0.5, 2) + rr6(-0.8, 0.8)), rr6(0.35, 0.7), rr6(0.08, 0.16), C_DUST, C_DUST2, 3, 0.4, 2);
+      kick(p, n, N = 9) {
+        for (let i = 0; i < N; i++) DU.emit(v.set(p.x - n.x * 0.3, p.y + rr6(0.2, 0.7), p.z - n.z * 0.3), d.set(n.x * rr6(0.5, 2) + rr6(-0.8, 0.8), rr6(-0.6, 0.6), n.z * rr6(0.5, 2) + rr6(-0.8, 0.8)), rr6(0.35, 0.7), rr6(0.08, 0.16), C_DUST, C_DUST2, 3, 0.4, 2);
       },
       // launch: ground shockwave + air ring at the boots + plasma puff ring + sparks
       burst(p, ground, k = 1) {
@@ -56880,6 +56898,14 @@ void main(){ float fl = uT * 0.35 * vH.w; vec3 q = vO * 2.3 + vec3(0.0, fl, fl *
         gy.v -= 0.8;
         gr.v -= side * 1.8;
       },
+      wall(side) {
+        roll.v += side * 0.7;
+        camY.v -= 0.5;
+        gy.v -= 0.55;
+        gr.v += side * 0.9;
+        gx.v -= side * 0.35;
+      },
+      // feet hit the wall
       // s: right/fwd = speed along the view axes, vy, air, sliding, flying, thrust, floating, ads
       tick(dt, s) {
         t += dt;
@@ -56889,7 +56915,7 @@ void main(){ float fl = uT * 0.35 * vH.w; vec3 q = vO * 2.3 + vec3(0.0, fl, fl *
         flyW = damp2(flyW, s.flying ? 1 : 0, 7, dt);
         hover = damp2(hover, s.floating ? 1 : 0, 4, dt);
         const side = cl(s.right / 7, -1.2, 1.2);
-        out.roll = tickS(roll, -side * (1.1 + 2.5 * flyW) * DEG - slideW * (2.6 + 1.5 * side) * DEG + hover * Math.sin(t * 1.5) * 0.45 * DEG, dt) * hip;
+        out.roll = tickS(roll, -side * (1.1 + 2.5 * flyW) * DEG - slideW * (2.6 + 1.5 * side) * DEG + hover * Math.sin(t * 1.5) * 0.45 * DEG + (s.wall || 0) * 7.5 * DEG, dt) * hip;
         out.y = (tickS(camY, 0, dt) + hover * Math.sin(t * 2.3) * 0.02) * CALM;
         out.pitch = cl(tickS(pit, 0, dt), -0.0105, 0.0105) * (1 - ads) * CALM;
         const vy = s.air ? cl(s.vy, -14, 9) : 0;
@@ -56897,7 +56923,7 @@ void main(){ float fl = uT * 0.35 * vH.w; vec3 q = vO * 2.3 + vec3(0.0, fl, fl *
         out.pos[1] = (tickS(gy, -vy * (vy > 0 ? 55e-4 : 35e-4), dt) + hover * Math.sin(t * 2.3 - 0.7) * 7e-3) * gun;
         out.pos[2] = tickS(gz, 0.018 * flyW, dt) * gun;
         out.rot[0] = (tickS(gp, vy * 7e-3, dt) + hover * Math.sin(t * 2.3 - 1.2) * 0.012) * gun;
-        out.rot[2] = (tickS(gr, -side * (0.05 + 0.07 * flyW), dt) + flyW * 0.06 + hover * Math.sin(t * 1.5 - 0.5) * 0.02) * gun;
+        out.rot[2] = (tickS(gr, -side * (0.05 + 0.07 * flyW) + (s.wall || 0) * 0.09, dt) + flyW * 0.06 + hover * Math.sin(t * 1.5 - 0.5) * 0.02) * gun;
         out.slide = slideW * (1 - ads);
         out.fly = flyW;
         return out;
@@ -59791,7 +59817,7 @@ void main(){ float d = texture2D(tD, v).x; if (d >= .999999) { gl_FragColor = ve
     const val = (r) => typeof r[2] === "function" ? r[2](C2[r[0]]) : Array.isArray(r[2]) ? r[3][C2[r[0]]] : r[5](C2[r[0]]);
     P.help = () => {
       const L = LABEL[P.name], s = (i) => L[C2.swap ? { 4: 6, 6: 4, 5: 7, 7: 5 }[i] ?? i : i];
-      return `Left stick move \xB7 Right stick look \xB7 ${s(7)} fire \xB7 ${s(6)} aim \xB7 ${L[2]} reload \xB7 ${L[0]} jump, again in the air: FLY (hold) \xB7 ${L[1]} crouch / slide, while flying: AIR DASH \xB7 ${L[10]} sprint \xB7 ${s(4)} / ${s(5)} weapon \xB7 D-pad left / right: 10 weapons \xB7 D-pad up / down while aiming: zoom \xB7 ${L[3]} first / third person \xB7 ${L[11]} inspect \xB7 ${L[8]} character \xB7 ${L[9]} controller settings`;
+      return `Left stick move \xB7 Right stick look \xB7 ${s(7)} fire \xB7 ${s(6)} aim \xB7 ${L[2]} reload \xB7 ${L[0]} jump, again in the air: FLY (hold) \xB7 ${L[1]} crouch / slide, while flying: AIR DASH \xB7 jump at a wall while running along it: WALL RUN (${L[0]} jump off) \xB7 ${L[10]} sprint \xB7 ${s(4)} / ${s(5)} weapon \xB7 D-pad left / right: 10 weapons \xB7 D-pad up / down while aiming: zoom \xB7 ${L[3]} first / third person \xB7 ${L[11]} inspect \xB7 ${L[8]} character \xB7 ${L[9]} controller settings`;
     };
     function build() {
       el = document.createElement("div");
@@ -61440,7 +61466,7 @@ void main(){ float d = texture2D(tD, v).x; if (d >= .999999) { gl_FragColor = ve
           for (const n in PH.Ion) bones[n].quaternion.slerp((on2 ? PH.Ion : PH.Ioff)[n], w);
         }
         if (S.rhW > 1e-3 && S.rhF) twoBoneIK(bones.mixamorigRightArm, bones.mixamorigRightForeArm, rh, S.rhF(_vt2), S.rhW);
-        const lw = gripW * hW, ow = S.lhW || 0;
+        const lw = gripW * hW * (1 - (S.fp ? 0 : S.wrH * S.wrW)), ow = S.lhW || 0;
         if (lw < 0.01 && ow < 0.01) {
           man.updateMatrixWorld(true);
           return;
@@ -62458,7 +62484,7 @@ void main(){ float d = texture2D(tD, v).x; if (d >= .999999) { gl_FragColor = ve
       var J = { take: 0.88, land: 1.42, end: 1.9, air: 0.74, landT: 0.4 };
       var CLW = { mx_mantle_high: [0.3, 0.97], mx_mantle_low: [0.15, 0.95], mx_climb_wall: [0, 1, 1.6] };
       function locomotion(dt, f, r) {
-        const P = S.move === "normal" && !S.airborne && (f || r) ? plan(f, r) : null, pz2 = upperPose();
+        const P = S.move === "normal" && !S.airborne && (f || r) ? plan(f, r) : S.wr ? { set: [["mx_rifle_sprint", 1]], V: LOCO.sprint, arms: false } : null, pz2 = upperPose();
         S.poseName = pz2;
         let armsLoco = false, legsMove = false, target = 0;
         const CL = S.mantle ? S.mantle.b.y - S.mantle.a.y > 0.9 ? "mx_mantle_high" : "mx_mantle_low" : S.climbing ? "mx_climb_wall" : null;
@@ -62474,7 +62500,7 @@ void main(){ float d = texture2D(tD, v).x; if (d >= .999999) { gl_FragColor = ve
           S.poseName = CL;
           return 0;
         }
-        if (S.airborne || S.land > 0) {
+        if (S.airborne && !S.wr || S.land > 0) {
           const a = mixer.clipAction(lower("mx_rifle_jump"));
           pose(a, "lo", S.airborne ? 1 : S.land / J.landT * (S.landK ?? 1) * (P ? 0.45 : 1), 14).manual = true;
           a.time = S.airborne ? J.take + (J.land - J.take) * (S.airU = S.fly ? MathUtils.damp(S.airU || 0, S.fly.out ? 0.2 : 0.06, 8, dt) : S.airT < 0.1 ? S.airT / J.air : Math.max(Math.min(S.airT / J.air, 1) * (S.flyUsed ? 0 : 1), MathUtils.damp(S.airU || 0, S.flyUsed ? MathUtils.clamp(-S.vy / 9, 0.1, 0.95) : 1, 6, dt))) : J.land + (J.end - J.land) * (1 - S.land / J.landT);
@@ -62484,7 +62510,7 @@ void main(){ float d = texture2D(tD, v).x; if (d >= .999999) { gl_FragColor = ve
           pose(a, "lo", 1, 12).manual = true;
           a.time = Math.min(d - 0.01, d * 0.28 + S.moveT * 0.95);
           legsMove = true;
-        } else if (!S.airborne) {
+        } else if (!S.airborne || S.wr) {
           if (P) {
             let sv = 0, si = 0;
             for (const [n, w] of P.set) {
@@ -62492,7 +62518,7 @@ void main(){ float d = texture2D(tD, v).x; if (d >= .999999) { gl_FragColor = ve
               si += w / clips[n].duration;
             }
             target = MathUtils.clamp(P.V / sv, 0.75, 2) * sv;
-            S.phase = (S.phase + dt * (S.vel.length() / sv) * si) % 1;
+            S.phase = (S.phase + dt * (Math.min(S.vel.length(), S.wr ? 8.6 : 99) / sv) * si) % 1;
             for (const [n, w, u] of P.set) {
               pose(mixer.clipAction(lower(n)), "lo", w, 9).loco = true;
               if (P.arms) pose(mixer.clipAction(upper(u || n)), "up", w, 9).loco = true;
@@ -62638,7 +62664,34 @@ void main(){ float d = texture2D(tD, v).x; if (d >= .999999) { gl_FragColor = ve
         dashEase: 0.16,
         dashOut: 11.5,
         dashCost: 0.5,
-        dashCD: 0.38
+        dashCD: 0.38,
+        // Titanfall 2-style wall run (research/wall_run.md): grips, then gravity slowly wins; speed builds above a sprint, a jump off keeps it all and adds a kick away from the wall
+        wrT: 1.75,
+        wrGrip: 0.95,
+        wrSpeed: 10.2,
+        wrAccel: 6,
+        wrMax: 14,
+        wrDrag: 1.4,
+        wrMin: 3.6,
+        wrRise: 0.35,
+        wrSag: -3.6,
+        wrReach: 0.46,
+        wrGap: 0.38,
+        wrHigh: 0.45,
+        wrJumpOut: 5,
+        wrJumpUp: 7.2,
+        wrKick: 1.4,
+        wrLate: 1,
+        wrCoyote: 0.2,
+        wrRefuel: 0.5,
+        // momentum (from the Apex ranked footage): nothing on the ground should eat the speed you earned
+        carryT: 0.35,
+        carryK: 0.12,
+        carve: 1,
+        slideOut: 5.4,
+        stepGain: 9,
+        mantleKeep: 0.8,
+        mantleOut: 6.6
       };
       window.__MV = MV;
       var hsp = () => Math.hypot(S.vel.x, S.vel.z);
@@ -62696,14 +62749,15 @@ void main(){ float d = texture2D(tD, v).x; if (d >= .999999) { gl_FragColor = ve
         }
         return res;
       }
-      function startMantle(hit) {
+      function startMantle(hit, sp = 0) {
         const b = hit.b, n = hit.n, rel = b.max.y - man.position.y, P = MV.radius;
         const to = new Vector3(MathUtils.clamp(man.position.x - n.x * (P + 0.3), b.min.x + 0.1, b.max.x - 0.1), b.max.y, MathUtils.clamp(man.position.z - n.z * (P + 0.3), b.min.z + 0.1, b.max.z - 0.1));
-        S.mantle = { t: 0, T: 0.3 + 0.35 * Math.max(0, rel) / MV.mantleReach, a: man.position.clone(), b: to, d: n.clone().negate() };
+        S.mantle = { t: 0, T: (0.3 + 0.35 * Math.max(0, rel) / MV.mantleReach) * (rel < 0.95 && sp > 5.5 ? 0.72 : 1), out: Math.max(MV.walk * 0.6, Math.min(MV.mantleOut, sp * MV.mantleKeep)), a: man.position.clone(), b: to, d: n.clone().negate() };
         S.vel.set(0, 0, 0);
         S.vy = 0;
         S.climbing = false;
         S.crouch = false;
+        endWall();
         endFly(true);
         sfx2("cloth");
       }
@@ -62714,7 +62768,183 @@ void main(){ float d = texture2D(tD, v).x; if (d >= .999999) { gl_FragColor = ve
         for (const [b, q] of CPS) b.quaternion.copy(q);
         CPS = null;
       }
+      S.wr = null;
+      S.wrW = 0;
+      S.wrPre = 0;
+      var WN = [new Vector3(1, 0, 0), new Vector3(-1, 0, 0), new Vector3(0, 0, 1), new Vector3(0, 0, -1)];
+      function wallAt(n, x, z, reach, tall) {
+        let best = null;
+        const y = man.position.y;
+        for (const b of colsNear(x, z)) {
+          if (tall ? b.min.y > y + 0.7 || b.max.y < y + 1.15 : b.max.y <= y + MV.step || b.min.y >= y + 1.8) continue;
+          const d = n.x ? (x - (n.x > 0 ? b.max.x : b.min.x)) * n.x : (z - (n.z > 0 ? b.max.z : b.min.z)) * n.z;
+          if (d < -0.12 || d > reach) continue;
+          if (n.x ? z < b.min.z - 0.05 || z > b.max.z + 0.05 : x < b.min.x - 0.05 || x > b.max.x + 0.05) continue;
+          if (!best || d < best.d) best = { b, d };
+        }
+        return best;
+      }
+      var planeOf = (n, d) => man.position.x * n.x + man.position.z * n.z - d;
+      function tryWall(px2, pz2, wd) {
+        if (S.dead || S.mantle || S.climbing || S.airT < 0.08 || S.vy < -11 || moveAxes()[0] <= 0 || !wd.lengthSq() || S.fly && S.fly.dash || S.time - (S.wrT ?? -9) < 0.12) return;
+        if (man.position.y - groundAt(man.position.x, man.position.z, man.position.y) < MV.wrHigh) return;
+        const sp = Math.hypot(px2, pz2), fx2 = Math.sin(S.yaw), fz = Math.cos(S.yaw);
+        for (const n of WN) {
+          const face = -(fx2 * n.x + fz * n.z), into = -(px2 * n.x + pz2 * n.z), push = -(wd.x * n.x + wd.z * n.z);
+          if (face > 0.72 || face < -0.4 || (S.fly ? push < 0.15 : into < 0.25 && push < 0.1)) continue;
+          const ax = px2 + n.x * into, az = pz2 + n.z * into, al = Math.hypot(ax, az);
+          if (al < MV.wrMin) continue;
+          const dx = ax / al, dz = az / al;
+          if (wd.x * dx + wd.z * dz < 0.3) continue;
+          const w = wallAt(n, man.position.x, man.position.z, MV.wrReach, true);
+          if (!w) continue;
+          const pl = planeOf(n, w.d), L = S.wrLast;
+          if (L && L.n === n && Math.abs(L.p - pl) < 0.6 && man.position.y > L.y - 0.6) continue;
+          if (S.fly) endFly(true);
+          S.climbUsed = true;
+          S.wrC = null;
+          S.wallN = null;
+          S.wr = { t: 0, n, dx, dz, y0: man.position.y, p: pl, v: Math.min(Math.max(al, sp * 0.94), MV.wrMax), lost: 0, top: w.b.max.y };
+          S.vy = S.vy < 0 ? S.vy * 0.3 : Math.min(S.vy, 3.4);
+          S.land = 0;
+          S.crouch = false;
+          S.wrN = (S.wrN || 0) + 1;
+          S.flyFuel = Math.max(S.flyFuel, MV.flyFuel * MV.wrRefuel);
+          S.flyGl = Math.max(S.flyGl, MV.flyGlide * MV.wrRefuel);
+          S.flyUsed = false;
+          S.stepAcc = 0.9;
+          FEEL.wall(wallSide(n));
+          sfxMove("land", 0.6, 1.25);
+          sfxMove("cloth", 0.6);
+          FFX.kick(man.position, n, 6);
+          PAD.pulse(0.35, 0.3, 90);
+          return;
+        }
+      }
+      var wallSide = (n) => n.x * Math.cos(S.yaw) - n.z * Math.sin(S.yaw);
+      function endWall() {
+        const R4 = S.wr;
+        if (!R4) return;
+        S.wr = null;
+        S.wrLast = { n: R4.n, p: R4.p, y: R4.y0 };
+        S.wrT = S.time;
+        S.wrC = R4;
+        S.jumped = true;
+      }
+      function wallStep(R4, dt, wd) {
+        R4.t += dt;
+        const g = Math.max(0, (R4.t - MV.wrGrip) / (MV.wrT - MV.wrGrip)), a = moveAxes();
+        R4.v = R4.v < MV.wrSpeed ? Math.min(MV.wrSpeed, R4.v + MV.wrAccel * dt) : Math.max(MV.wrSpeed, R4.v - MV.wrDrag * dt);
+        S.vy = MathUtils.damp(S.vy, g ? MV.wrRise + (MV.wrSag - MV.wrRise) * g * g * (3 - 2 * g) : MV.wrRise, 7, dt);
+        if (S.vy > 0 && R4.top - man.position.y < 1.4) S.vy = 0;
+        S.vel.x = R4.dx * R4.v;
+        S.vel.z = R4.dz * R4.v;
+        if (R4.t >= MV.wrT || S.dead || a[0] <= 0 || wd.x * R4.dx + wd.z * R4.dz < -0.1 || wd.x * R4.n.x + wd.z * R4.n.z > 0.8) {
+          endWall();
+          S.vel.x += R4.n.x * 1.2;
+          S.vel.z += R4.n.z * 1.2;
+        }
+      }
+      function wallHug(dt) {
+        const R4 = S.wr, p = man.position, al = S.vel.x * R4.dx + S.vel.z * R4.dz;
+        if (al < R4.v * 0.4) {
+          endWall();
+          return;
+        }
+        const w = wallAt(R4.n, p.x, p.z, MV.wrReach + 0.3, true), a = wallAt(R4.n, p.x + R4.dx * 0.55, p.z + R4.dz * 0.55, MV.wrReach, false);
+        if (!w) {
+          R4.lost += dt;
+          if (R4.lost > 0.07) endWall();
+          return;
+        }
+        R4.lost = 0;
+        R4.top = w.b.max.y;
+        R4.p = planeOf(R4.n, w.d);
+        const d = MV.wrGap - Math.min(w.d, a ? a.d : 9), m = Math.sign(d) * Math.min(Math.abs(d), 7 * dt);
+        p.x += R4.n.x * m;
+        p.z += R4.n.z * m;
+      }
+      function wallJump() {
+        const R4 = S.wr || S.wrC;
+        endWall();
+        S.wrC = null;
+        const wd = moveDir(), u = R4.t / MV.wrT, k = R4.t < 0.16 ? MV.wrKick : u > 0.8 && u < 1 ? MV.wrLate : 0, v = Math.min(R4.v + k, MV.wrMax + 1), n = R4.n;
+        S.vel.set(R4.dx * v + n.x * MV.wrJumpOut, 0, R4.dz * v + n.z * MV.wrJumpOut);
+        if (wd) {
+          S.vel.x += wd.x * 0.8;
+          S.vel.z += wd.z * 0.8;
+        }
+        S.vy = MV.wrJumpUp;
+        S.airborne = true;
+        S.airT = 0;
+        S.jumped = true;
+        S.jumpT = S.time;
+        S.wrJ = (S.wrJ || 0) + 1;
+        FEEL.bounce(wallSide(n));
+        sfxMove("jump", 1.15, 0.95);
+        sfxMove("step", 1.2, 0.9);
+        sfxMove("cloth", 0.5);
+        FFX.kick(man.position, n, 12);
+        PAD.pulse(0.5, 0.35, 110);
+      }
+      function wallSense(dt) {
+        let to = 0;
+        if (S.wr) to = wallSide(S.wr.n);
+        else if (S.airborne && !S.mantle && !S.climbing && !S.dead && moveAxes()[0] > 0 && hsp() > MV.wrMin && man.position.y - groundAt(man.position.x, man.position.z, man.position.y) > MV.wrHigh)
+          for (const n of WN) {
+            const s = wallSide(n), into = -(S.vel.x * n.x + S.vel.z * n.z);
+            if (Math.abs(s) < 0.7 || into < 0.6) continue;
+            const w = wallAt(n, man.position.x, man.position.z, 0.32 + into * 0.3, true);
+            if (w && !(S.wrLast && S.wrLast.n === n && Math.abs(S.wrLast.p - planeOf(n, w.d)) < 0.6 && man.position.y > S.wrLast.y - 0.6)) to = s * 0.55 * (1 - Math.max(0, w.d - 0.4) / (into * 0.3));
+          }
+        S.wrPre = MathUtils.damp(S.wrPre, MathUtils.clamp(to, -1, 1), S.wr ? 11 : 8, dt);
+        S.wrW = MathUtils.damp(S.wrW, S.wr ? 1 : 0, S.wr ? 13 : 9, dt);
+        if (S.wr) S.wrV = S.wr;
+      }
+      var WPB = ["mixamorigHips", "mixamorigSpine", "mixamorigSpine1", "mixamorigSpine2", "mixamorigLeftArm", "mixamorigLeftForeArm", "mixamorigLeftHand", ...["Thumb", "Index", "Middle", "Ring", "Pinky"].flatMap((f) => [1, 2, 3].map((i) => "mixamorigLeftHand" + f + i))];
+      var WPS = null;
+      var _wax = new Vector3();
+      var _wq = new Quaternion();
+      var _wt = new Vector3();
+      function wallUndo() {
+        if (!WPS) return;
+        for (const [b, q] of WPS) b.quaternion.copy(q);
+        WPS = null;
+      }
+      function wallPose() {
+        const w = S.wrW, R4 = S.wrV;
+        if (w < 0.01 || !R4 || S.fp) return;
+        WPS = WPB.filter((n) => bones[n]).map((n) => [bones[n], bones[n].quaternion.clone()]);
+        man.updateMatrixWorld(true);
+        let dy = Math.atan2(R4.dx, R4.dz) - man.rotation.y;
+        dy = MathUtils.clamp(Math.atan2(Math.sin(dy), Math.cos(dy)), -0.9, 0.9);
+        rotWorld(bones.mixamorigHips, _wq.setFromAxisAngle(Y_UP, dy * w));
+        _wax.set(R4.dx, 0, R4.dz);
+        const s = Math.sign(R4.dz * -R4.n.x + R4.dx * R4.n.z) || 1;
+        rotWorld(bones.mixamorigHips, _wq.setFromAxisAngle(_wax, s * 0.36 * w));
+        rotWorld(bones.mixamorigSpine, _wq.setFromAxisAngle(_wax, -s * 0.1 * w));
+        rotWorld(bones.mixamorigSpine1, _wq.setFromAxisAngle(_wax, -s * 0.08 * w));
+      }
+      var wallHandOn = () => !!(S.wr && -wallSide(S.wr.n) > 0.45 && !aiming() && !S.trigger && !S.busy && !S.one);
+      S.wrH = 0;
+      function palmTo(B2, wrist2, up, thumb, k) {
+        const p = (n) => B2[wrist2 + n].getWorldPosition(new Vector3()), h = B2[wrist2], a = p("Middle1").sub(h.getWorldPosition(new Vector3())).normalize(), b = p("Index1").sub(p("Pinky1"));
+        b.addScaledVector(a, -b.dot(a)).normalize();
+        const u = up.clone().normalize(), t = thumb.clone().addScaledVector(u, -thumb.dot(u)).normalize(), m = (x, y) => new Matrix4().makeBasis(x, y, new Vector3().crossVectors(x, y)), q = new Quaternion().setFromRotationMatrix(m(u, t).multiply(m(a, b).transpose()));
+        rotWorld(h, new Quaternion().slerp(q, k));
+      }
+      window.__palmTo = palmTo;
+      function wallHand() {
+        const w = S.wrH * S.wrW, R4 = S.wrV;
+        if (w < 0.01 || !R4 || S.fp) return;
+        const p = man.position, ph = (S.phase || 0) * Math.PI * 2;
+        _wt.set(p.x, p.y + 1.52 + 0.05 * Math.sin(ph), p.z).addScaledVector(_wax.set(R4.dx, 0, R4.dz), 0.34 + 0.07 * Math.cos(ph)).addScaledVector(R4.n, 0.05 - MV.wrGap);
+        twoBoneIK(bones.mixamorigLeftArm, bones.mixamorigLeftForeArm, bones.mixamorigLeftHand, _wt, w);
+        palmTo(bones, "mixamorigLeftHand", new Vector3(R4.dx * 0.5, 1, R4.dz * 0.5), new Vector3(R4.dx, 0, R4.dz), w);
+        man.updateMatrixWorld(true);
+      }
       function apexMove(dt, wd, ws) {
+        const preX = S.vel.x, preZ = S.vel.z, preS = Math.hypot(preX, preZ);
         if (S.mantle) {
           const M2 = S.mantle;
           M2.t += dt;
@@ -62727,6 +62957,9 @@ void main(){ float d = texture2D(tD, v).x; if (d >= .999999) { gl_FragColor = ve
           man.position.set(M2.a.x + (M2.b.x - M2.a.x) * fw, M2.a.y + (M2.b.y - M2.a.y) * (1 - (1 - up) ** 2), M2.a.z + (M2.b.z - M2.a.z) * fw);
           if (u >= 1) {
             S.mantle = null;
+            S.wr = null;
+            S.wrLast = null;
+            S.wrC = null;
             S.airborne = false;
             endFly(true);
             refuel();
@@ -62736,7 +62969,12 @@ void main(){ float d = texture2D(tD, v).x; if (d >= .999999) { gl_FragColor = ve
             S.climbT = 0;
             S.climbUsed = false;
             S.land = J.landT * 0.5;
-            S.vel.set(M2.d.x * MV.walk * 0.6, 0, M2.d.z * MV.walk * 0.6);
+            {
+              const o = moveAxes()[0] > 0 ? M2.out : MV.walk * 0.6;
+              S.vel.set(M2.d.x * o, 0, M2.d.z * o);
+            }
+            S.landAt = S.time;
+            S.fatigue = false;
             sfxMove("land", 0.7);
           }
           return;
@@ -62744,13 +62982,14 @@ void main(){ float d = texture2D(tD, v).x; if (d >= .999999) { gl_FragColor = ve
         if (ws > 0 && !S.airborne && S.move === "normal") S.wishV = ws;
         if (S.airborne) {
           const F = S.fly;
-          if (wd.lengthSq() && !S.climbing) {
+          if (wd.lengthSq() && !S.climbing && !S.wr) {
             if (!F) accelerate(wd, S.wishV || MV.walk, MV.airAccel, dt, MV.airCap);
           }
           S.airT += dt;
           S.flySoft = Math.max(0, (S.flySoft || 0) - dt);
           const vy0 = S.vy;
           if (F) flyStep(F, dt, wd);
+          else if (S.wr) wallStep(S.wr, dt, wd);
           else S.vy -= MV.grav * (1 - 0.65 * S.flySoft / MV.flySoft) * dt;
           man.position.y += (F ? S.vy : (vy0 + S.vy) / 2) * dt;
           const g = groundAt(man.position.x, man.position.z, man.position.y);
@@ -62765,6 +63004,9 @@ void main(){ float d = texture2D(tD, v).x; if (d >= .999999) { gl_FragColor = ve
             S.climbUsed = false;
             endFly(true);
             refuel();
+            S.wr = null;
+            S.wrLast = null;
+            S.wrC = null;
             const hard = Math.min(1, fell / 13);
             sfxMove("land", 0.45 + 0.85 * hard, 1.08 - 0.2 * hard);
             FEEL.land(fell);
@@ -62788,14 +63030,25 @@ void main(){ float d = texture2D(tD, v).x; if (d >= .999999) { gl_FragColor = ve
           if (S.move === "slide") {
             S.moveT += dt;
             friction(0.12 + (MV.slideFric - 0.12) * MathUtils.smoothstep(S.moveT, MV.slideFlat * 0.7, MV.slideFlat + 0.45), dt);
-            if (wd.lengthSq()) accelerate(wd, MV.crouch, MV.slideSteer, dt, 1);
+            if (wd.lengthSq()) {
+              const sp = hsp(), c = (S.vel.x * wd.x + S.vel.z * wd.z) / (sp || 1);
+              if (sp > MV.crouch && c > 0.2 && c < 0.9999) {
+                const cr = S.vel.z * wd.x - S.vel.x * wd.z, an = Math.sign(cr) * Math.min(Math.acos(Math.min(1, c)), MV.carve * dt), cs = Math.cos(an), sn = Math.sin(an), x = S.vel.x;
+                S.vel.x = x * cs + S.vel.z * sn;
+                S.vel.z = S.vel.z * cs - x * sn;
+              } else accelerate(wd, MV.crouch, MV.slideSteer, dt, 1);
+            }
+            if (keys.ShiftLeft && !crouchHeld() && moveAxes()[0] > 0 && !S.ads && !S.trigger && S.moveT > 0.35 && hsp() < MV.slideOut) {
+              S.move = "normal";
+              S.crouch = false;
+            }
             if (hsp() < MV.crouch * 1.05) {
               S.move = "normal";
               S.crouch = true;
               S.ck = 1;
             }
           } else {
-            if (S.gT > 1.5 / 60) friction(MV.friction, dt);
+            if (S.gT > 1.5 / 60) friction(MV.friction * (S.time - (S.landAt ?? -9) < MV.carryT && ws > 0 && hsp() > MV.sprint * 0.9 && S.vel.x * wd.x + S.vel.z * wd.z > 0.5 * hsp() ? MV.carryK : 1), dt);
             if (ws > 0) accelerate(wd, ws, MV.accel, dt);
           }
           if (S.land > 0) S.land = Math.max(0, S.land - dt);
@@ -62816,10 +63069,12 @@ void main(){ float d = texture2D(tD, v).x; if (d >= .999999) { gl_FragColor = ve
             PAD.pulse(0.6, 0.3, 120);
           }
         }
+        if (S.wr) wallHug(dt);
+        else if (S.airborne && !S.mantle) tryWall(preX, preZ, wd);
         S.climbing = false;
         if (!S.airborne) {
           const g = groundAt(man.position.x, man.position.z, man.position.y);
-          if (g < man.position.y - 0.06) {
+          if (g < man.position.y - MV.step - 0.02) {
             S.airborne = true;
             S.vy = 0;
             S.airT = 0;
@@ -62828,17 +63083,22 @@ void main(){ float d = texture2D(tD, v).x; if (d >= .999999) { gl_FragColor = ve
             if (S.move === "slide") S.move = "normal";
           } else {
             const st = g - man.position.y;
+            if (st < -0.06 && S.move === "slide") {
+              const sp = hsp(), ns = Math.min(Math.max(sp, 13), Math.sqrt(sp * sp - 2 * MV.stepGain * st));
+              if (sp > 1) S.vel.multiplyScalar(ns / sp);
+            }
             if (Math.abs(st) > 0.03 && Math.abs(st) < 0.6) S.stepY = MathUtils.clamp((S.stepY || 0) - st, -0.6, 0.6);
             man.position.y = g;
           }
-        } else if (hit && (keys.KeyW || PAD && PAD.f > 0) && !S.dead) {
+        } else if (hit && !(S.wr && hit.n.dot(S.wr.n) > 0.9) && (keys.KeyW || PAD && PAD.f > 0) && !S.dead) {
           const fwd = new Vector3(Math.sin(S.yaw), 0, Math.cos(S.yaw)), facing = -fwd.dot(hit.n), rel = hit.b.max.y - man.position.y;
           if (facing > 0.7) {
-            if (rel <= MV.mantleReach && rel > MV.step) startMantle(hit);
+            if (rel <= MV.mantleReach && rel > MV.step) startMantle(hit, preS);
             else if (!S.climbUsed && S.vy > -3) {
               S.climbT = (S.climbT || 0) + dt;
               S.vy = MV.climbV;
               S.climbing = true;
+              endWall();
               S.wallT = S.time;
               S.wallN = hit.n.clone();
               if (S.fly) endFly(true);
@@ -62876,6 +63136,10 @@ void main(){ float d = texture2D(tD, v).x; if (d >= .999999) { gl_FragColor = ve
           return;
         }
         if (S.airborne) {
+          if (S.wr || S.wrC && !S.fly && S.time - (S.wrT ?? -9) <= MV.wrCoyote) {
+            wallJump();
+            return;
+          }
           if (S.wallN && !S.mantle && S.time - (S.wallT ?? -9) <= MV.wbWin) {
             wallBounce();
             return;
@@ -62935,7 +63199,7 @@ void main(){ float d = texture2D(tD, v).x; if (d >= .999999) { gl_FragColor = ve
       }
       function lurch() {
         const t = S.time - (S.jumpT ?? -9), sp = hsp();
-        if (!S.airborne || S.fly || S.climbing || S.mantle || t > MV.lurEnd || sp < 1 || sp > 30) return;
+        if (!S.airborne || S.fly || S.wr || S.climbing || S.mantle || t > MV.lurEnd || sp < 1 || sp > 30) return;
         const d = moveDir();
         if (!d) return;
         const k = MV.lurK * Math.min(1, (MV.lurEnd - t) / (MV.lurEnd - MV.lurFull)), x = S.vel.x / sp + d.x * k, z = S.vel.z / sp + d.z * k, l = Math.hypot(x, z);
@@ -63106,7 +63370,7 @@ void main(){ float d = texture2D(tD, v).x; if (d >= .999999) { gl_FragColor = ve
       }
       function flyPose(dt) {
         const D = MathUtils.damp, yaw = man.rotation.y, sy = Math.sin(yaw), cy = Math.cos(yaw), f = S.vel.x * sy + S.vel.z * cy, r = -S.vel.x * cy + S.vel.z * sy, F = S.fly;
-        const on2 = S.airborne && !S.climbing && !S.mantle && !S.dead;
+        const on2 = S.airborne && !S.wr && !S.climbing && !S.mantle && !S.dead;
         FP_.w = D(FP_.w, on2 ? F ? 1 : 0.45 : 0, on2 ? 9 : 14, dt);
         FP_.fl = D(FP_.fl, F ? 1 : 0, 6, dt);
         FP_.t += dt;
@@ -64888,7 +65152,13 @@ void main(){ float d = texture2D(tD, v).x; if (d >= .999999) { gl_FragColor = ve
       }
       var keys = {};
       function crouchTap() {
-        if (S.fly) airDash();
+        if (S.wr) {
+          const n = S.wr.n;
+          endWall();
+          S.wrC = null;
+          S.vel.x += n.x * 1.5;
+          S.vel.z += n.z * 1.5;
+        } else if (S.fly) airDash();
         else if (S.move === "slide") {
           S.move = "normal";
           S.crouch = false;
@@ -65059,7 +65329,7 @@ void main(){ float d = texture2D(tD, v).x; if (d >= .999999) { gl_FragColor = ve
       function hud() {
         if (!S.gun) return;
         const c = GUNS[S.gun];
-        hudEl.innerHTML = `<b>${c.label}</b><span>${S.ammo[S.gun]} / ${c.mag}${S.loadWant ? " \xB7 loading " + GUNS[S.loadWant].label.split(" \u2014 ")[0] : ""}</span><div class=k>${PAD && PAD.on ? PAD.help() + " \xB7 graphics: " + QUAL : `M: music on/off \xB7 , . music volume \xB7 I: animation inspector \xB7 1-9 0 - / Q E / wheel: weapon (wheel while aiming: zoom level) \xB7 LMB fire${c.auto ? " (hold)" : ""} \xB7 RMB aim \xB7 R reload \xB7 WASD move \xB7 Shift sprint (any direction) \xB7 C crouch / slide while sprinting \xB7 Space jump \xB7 Space again in the air: FLY (hold = fly while held, tap = on / off, floats when empty, lands = refill) \xB7 C or Shift while flying: AIR DASH in the direction you move (burns half the jet meter) \xB7 Space while climbing: wall bounce \xB7 new direction right after a jump: lurch \xB7 jump at the top of a mantle: superglide \xB7 jump into a ledge + W: mantle \xB7 W into a wall in the air: climb \xB7 H hit \xB7 K die/get up \xB7 V first/third person \xB7 F inspect (first person) \xB7 F2 developer tools \xB7 G graphics: ${QUAL}`}</div><div class=k>arms: ${S.upperAct ? S.upperAct.getClip().name.replace("_up", "") : ""} | ${S.vel.length().toFixed(1)} m/s</div>`;
+        hudEl.innerHTML = `<b>${c.label}</b><span>${S.ammo[S.gun]} / ${c.mag}${S.loadWant ? " \xB7 loading " + GUNS[S.loadWant].label.split(" \u2014 ")[0] : ""}</span><div class=k>${PAD && PAD.on ? PAD.help() + " \xB7 graphics: " + QUAL : `M: music on/off \xB7 , . music volume \xB7 I: animation inspector \xB7 1-9 0 - / Q E / wheel: weapon (wheel while aiming: zoom level) \xB7 LMB fire${c.auto ? " (hold)" : ""} \xB7 RMB aim \xB7 R reload \xB7 WASD move \xB7 Shift sprint (any direction) \xB7 C crouch / slide while sprinting \xB7 Space jump \xB7 Space again in the air: FLY (hold = fly while held, tap = on / off, floats when empty, lands = refill) \xB7 C or Shift while flying: AIR DASH in the direction you move (burns half the jet meter) \xB7 jump at a wall while running along it: WALL RUN (Space = jump off, C = drop) \xB7 Space while climbing: wall bounce \xB7 new direction right after a jump: lurch \xB7 jump at the top of a mantle: superglide \xB7 jump into a ledge + W: mantle \xB7 W into a wall in the air: climb \xB7 H hit \xB7 K die/get up \xB7 V first/third person \xB7 F inspect (first person) \xB7 F2 developer tools \xB7 G graphics: ${QUAL}`}</div><div class=k>arms: ${S.upperAct ? S.upperAct.getClip().name.replace("_up", "") : ""} | ${S.vel.length().toFixed(1)} m/s</div>`;
       }
       var clock = new Clock();
       var hudT = 0;
@@ -65182,6 +65452,9 @@ void main(){ float d = texture2D(tD, v).x; if (d >= .999999) { gl_FragColor = ve
         }
         const [f, r, mf, mr, mk] = moveAxes();
         if (S.dead || S.fullAct) {
+          S.wr = null;
+          S.wrW = 0;
+          wallUndo();
           shoulderUndo();
           slideUndo();
           S.vel.multiplyScalar(Math.exp(-dt * 8));
@@ -65195,7 +65468,7 @@ void main(){ float d = texture2D(tD, v).x; if (d >= .999999) { gl_FragColor = ve
           return;
         }
         const moving = f || r;
-        const sprint = S.move === "normal" && !S.fly && keys.ShiftLeft && f > 0 && !S.ads && !S.crouch && !(S.trigger && S.gun) && !(performance.now() / 1e3 < (S.noSprint || 0));
+        const sprint = S.move === "normal" && !S.fly && !S.wr && keys.ShiftLeft && f > 0 && !S.ads && !S.crouch && !(S.trigger && S.gun) && !(performance.now() / 1e3 < (S.noSprint || 0));
         S.sprintFwd = f > 0 && !r;
         if (sprint !== S.sprint) {
           S.sprint = sprint;
@@ -65212,13 +65485,14 @@ void main(){ float d = texture2D(tD, v).x; if (d >= .999999) { gl_FragColor = ve
         if (S.time - (S.bloomT || 0) > 0.12) S.bloom = Math.max(0, (S.bloom || 0) - dt * 2.5);
         if (S.trigger && S.gun && GUNS[S.gun].auto) fire();
         climbUndo();
+        wallUndo();
         flyUndo();
         slideUndo();
         shoulderUndo();
         blend(dt);
         mixer.update(dt);
         shoulderSave();
-        if (S.airborne) {
+        if (S.airborne && !S.wr) {
           const h = bones.mixamorigHips;
           man.updateMatrixWorld(true);
           const wp = h.getWorldPosition(new Vector3());
@@ -65230,6 +65504,9 @@ void main(){ float d = texture2D(tD, v).x; if (d >= .999999) { gl_FragColor = ve
           }
         }
         if (!S.fp || FP_.w > 0.01) flyPose(dt);
+        wallSense(dt);
+        wallPose();
+        S.wrH = MathUtils.damp(S.wrH, wallHandOn() ? 1 : 0, wallHandOn() ? 12 : 16, dt);
         procFrame();
         S.cfix = MathUtils.damp(S.cfix, S.cfixT, 10, dt);
         cfDt = dt;
@@ -65243,6 +65520,7 @@ void main(){ float d = texture2D(tD, v).x; if (d >= .999999) { gl_FragColor = ve
         applyGrips(dt, S.upperAct && S.upperAct.getClip().name, S.upperAct);
         aimAtCrosshair(dt);
         recoil();
+        wallHand();
         placeHolstered();
         enforceGun();
         if (flashT > 0) {
@@ -65299,6 +65577,15 @@ void main(){ float d = texture2D(tD, v).x; if (d >= .999999) { gl_FragColor = ve
                 if (S.sprint || Math.random() < 0.3) sfxMove("gear", S.sprint ? 1 : 0.5);
               }
             }
+          } else if (S.wr) {
+            S.stepAcc += sp * dt;
+            if (S.stepAcc >= 2.05) {
+              S.stepAcc = 0;
+              sfxMove("step", 1.15, 1.06);
+              sfxMove("gear", 0.7);
+              FFX.kick(man.position, S.wr.n, 3);
+              PAD.pulse(0.1, 0.18, 40);
+            }
           } else if (!grounded) S.stepAcc = 0.9;
           if (!!S.crouch !== !!S.wasCrouch) {
             S.wasCrouch = !!S.crouch;
@@ -65349,7 +65636,7 @@ void main(){ float d = texture2D(tD, v).x; if (d >= .999999) { gl_FragColor = ve
           t.userData.hit = Math.max(0, t.userData.hit - dt * 3);
           t.rotation.x = -t.userData.hit * 0.5;
         }
-        const FL_ = FEEL.tick(dt, { right: -S.vel.x * Math.cos(S.yaw) + S.vel.z * Math.sin(S.yaw), vy: S.vy, air: S.airborne && !S.climbing && !S.mantle, sliding: S.move === "slide", flying: !!S.fly, floating: !!(S.fly && S.fly.out), ads: S.fp && fp && fp.state ? fp.state.ads : S.ads ? 1 : 0 });
+        const FL_ = FEEL.tick(dt, { right: -S.vel.x * Math.cos(S.yaw) + S.vel.z * Math.sin(S.yaw), vy: S.vy, air: S.airborne && !S.wr && !S.climbing && !S.mantle, wall: S.wrPre, sliding: S.move === "slide", flying: !!S.fly, floating: !!(S.fly && S.fly.out), ads: S.fp && fp && fp.state ? fp.state.ads : S.ads ? 1 : 0 });
         if (S.fp && fp) {
           S.eyeH = MathUtils.damp(S.eyeH || 1.62, S.move === "slide" ? 0.95 : 1.62 - 0.47 * (S.ck || 0), 16, dt);
           const cb = fp.cam || { y: 0, roll: 0 };
@@ -65371,7 +65658,7 @@ void main(){ float d = texture2D(tD, v).x; if (d >= .999999) { gl_FragColor = ve
           const dist = (S.ads ? 1.25 : 1.9) + S.tpD, sh = S.ads ? -0.5 : -0.62;
           const fw2 = new Vector3(Math.sin(S.yaw) * Math.cos(S.pitch), Math.sin(S.pitch), Math.cos(S.yaw) * Math.cos(S.pitch));
           const rt2 = new Vector3(-Math.cos(S.yaw), 0, Math.sin(S.yaw));
-          camPos.copy(man.position).add(new Vector3(0, (S.move === "slide" ? 1.05 : 1.66 - 0.46 * (S.ck || 0)) + S.tpY + FL_.y * 0.8, 0)).addScaledVector(fw2, -dist).addScaledVector(rt2, -sh);
+          camPos.copy(man.position).add(new Vector3(0, (S.move === "slide" ? 1.05 : 1.66 - 0.46 * (S.ck || 0)) + S.tpY + FL_.y * 0.8, 0)).addScaledVector(fw2, -dist).addScaledVector(rt2, -sh * (1 - 1.75 * (S.wrS = MathUtils.damp(S.wrS || 0, S.wr ? Math.max(0, wallSide(S.wr.n)) : 0, 7, dt))));
           if (CITY) {
             const hd = _shR.set(man.position.x, man.position.y + 1.6, man.position.z), dv = camPos.clone().sub(hd), L = dv.length(), h = CITY.cast(hd, dv.divideScalar(L), 0, L + 0.25);
             if (h) camPos.copy(hd).addScaledVector(dv, Math.max(0.35, h.t - 0.25));
