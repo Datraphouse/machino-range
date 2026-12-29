@@ -59029,7 +59029,7 @@ void main(){ float d = texture2D(tD, v).x; if (d >= .999999) { gl_FragColor = ve
       g.scene.traverse((o) => {
         if (o.isSkinnedMesh) src.push(o);
       });
-      const glow = new MeshStandardMaterial({ name: id + "_glow", color: 10489994, emissive: h.glow, emissiveIntensity: 0.5, roughness: 0.16, metalness: 0.1, flatShading: true, envMapIntensity: 1.4 });
+      const glow = petals(new MeshStandardMaterial({ name: id + "_glow", color: 16777215, emissive: 16777215, emissiveIntensity: 0.6, roughness: 0.22, metalness: 0, side: DoubleSide, envMapIntensity: 1.1 }));
       s.glow = glow;
       for (const o of src) {
         const at2 = /_(HEAD|UPPER|ARMS|LEGS)/.exec(o.material.name);
@@ -59054,6 +59054,14 @@ void main(){ float d = texture2D(tD, v).x; if (d >= .999999) { gl_FragColor = ve
       if (s.cloth) s.cloth.mesh.visible = false;
       s.sparks.visible = false;
       return s;
+    }
+    function petals(m) {
+      m.defines = { ...m.defines, USE_UV: "" };
+      m.onBeforeCompile = (p) => {
+        p.fragmentShader = p.fragmentShader.replace("#include <color_fragment>", "#include <color_fragment>\n float pk = vUv.x; vec3 pc = mix(vec3(.10, .004, .20), vec3(.72, .015, .62), smoothstep(.05, .55, pk)); pc = mix(pc, vec3(1., .34, .92), smoothstep(.74, .97, pk)); pc *= .86 + .14 * sin(pk * 40.); pc = mix(pc, vec3(.05, .01, .12), 1. - vUv.y); diffuseColor.rgb = pc * .75;").replace("#include <emissivemap_fragment>", "#include <emissivemap_fragment>\n float pf = pow(1. - abs(dot(normalize(vViewPosition), normal)), 2.); totalEmissiveRadiance *= pc * (.55 + 1.5 * smoothstep(.35, 1., pk) + 1.3 * pf) * (.2 + .8 * vUv.y);");
+      };
+      m.customProgramCacheKey = () => "petals";
+      return m;
     }
     function sparks(col) {
       const n = 16, G2 = new BufferGeometry(), p = new Float32Array(n * 3), k = new Float32Array(n).map((_, i) => i / n);
@@ -59093,10 +59101,8 @@ void main(){ float d = texture2D(tD, v).x; if (d >= .999999) { gl_FragColor = ve
       for (const o of s.src) if (/Arm_/.test(o.name)) s.fp.push(bindTo(o, vb, vm, false));
       for (const o of s.src) if (o.userData.glow) {
         const m = bindTo(o, vb, vm, false);
-        m.material = s.glow.clone();
-        m.material.emissiveIntensity = 0.1;
-        m.material.color.set(11541138);
-        m.material.roughness = 0.35;
+        m.material = petals(s.glow.clone());
+        m.material.emissiveIntensity = 0.28;
         s.fp.push(m);
       }
       for (const o of s.src) if (/Arm_/.test(o.name)) sleeve(s, o);
@@ -59160,7 +59166,7 @@ void main(){ float d = texture2D(tD, v).x; if (d >= .999999) { gl_FragColor = ve
     };
     let was = false;
     H2.update = (dt, vis, t) => {
-      if (H2.glow) H2.glow.emissiveIntensity = 0.5 + 0.14 * Math.sin(t * 2.3);
+      if (H2.glow) H2.glow.emissiveIntensity = 0.62 + 0.16 * Math.sin(t * 2.3);
       if (H2.sparks) {
         H2.sparks.material.uniforms.t.value = t;
         H2.sparks.material.uniforms.s.value = renderer.domElement.height * 0.011;
