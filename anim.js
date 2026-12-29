@@ -21543,7 +21543,7 @@
           const normal = new Vector3();
           const P1 = new Vector3();
           const P2 = new Vector3();
-          const B = new Vector3();
+          const B2 = new Vector3();
           const T = new Vector3();
           const N = new Vector3();
           for (let i = 0; i <= tubularSegments; ++i) {
@@ -21552,17 +21552,17 @@
             calculatePositionOnCurve(u + 0.01, p, q, radius, P2);
             T.subVectors(P2, P1);
             N.addVectors(P2, P1);
-            B.crossVectors(T, N);
-            N.crossVectors(B, T);
-            B.normalize();
+            B2.crossVectors(T, N);
+            N.crossVectors(B2, T);
+            B2.normalize();
             N.normalize();
             for (let j = 0; j <= radialSegments; ++j) {
               const v = j / radialSegments * Math.PI * 2;
               const cx = -tube * Math.cos(v);
               const cy = tube * Math.sin(v);
-              vertex2.x = P1.x + (cx * N.x + cy * B.x);
-              vertex2.y = P1.y + (cx * N.y + cy * B.y);
-              vertex2.z = P1.z + (cx * N.z + cy * B.z);
+              vertex2.x = P1.x + (cx * N.x + cy * B2.x);
+              vertex2.y = P1.y + (cx * N.y + cy * B2.y);
+              vertex2.z = P1.z + (cx * N.z + cy * B2.z);
               vertices.push(vertex2.x, vertex2.y, vertex2.z);
               normal.subVectors(vertex2, P1).normalize();
               normals.push(normal.x, normal.y, normal.z);
@@ -21658,14 +21658,14 @@
           function generateSegment(i) {
             P = path.getPointAt(i / tubularSegments, P);
             const N = frames.normals[i];
-            const B = frames.binormals[i];
+            const B2 = frames.binormals[i];
             for (let j = 0; j <= radialSegments; j++) {
               const v = j / radialSegments * Math.PI * 2;
               const sin = Math.sin(v);
               const cos = -Math.cos(v);
-              normal.x = cos * N.x + sin * B.x;
-              normal.y = cos * N.y + sin * B.y;
-              normal.z = cos * N.z + sin * B.z;
+              normal.x = cos * N.x + sin * B2.x;
+              normal.y = cos * N.y + sin * B2.y;
+              normal.z = cos * N.z + sin * B2.z;
               normal.normalize();
               normals.push(normal.x, normal.y, normal.z);
               vertex2.x = P.x + radius * normal.x;
@@ -50665,7 +50665,7 @@ void main(){ vec4 t = vI == 1 ? texture(uF, vU) : texture(uS, vU); if (t.a < .45
       x.setTransform(dpr, 0, 0, dpr, 0, 0);
       x.clearRect(0, 0, w, h);
       const cx = Math.round(w / 2) + 0.5, cy = Math.round(h / 2) + 0.5, G2 = gap * s * (0.6 + 0.4 * swap), L = tick * s, A = alpha * adsA;
-      const R4 = Math.round(255), GG = Math.round(255 - 190 * red), B = Math.round(255 - 200 * red), col = `rgba(${R4},${GG},${B},${0.92 * A})`;
+      const R4 = Math.round(255), GG = Math.round(255 - 190 * red), B2 = Math.round(255 - 200 * red), col = `rgba(${R4},${GG},${B2},${0.92 * A})`;
       const low = extra.mag > 1 && extra.ammo !== void 0 && extra.ammo <= Math.ceil(extra.mag * 0.25), dotCol = low ? `rgba(255,190,60,${0.95 * A})` : col;
       if (A > 0.02) {
         stroke((o) => {
@@ -52504,13 +52504,13 @@ void main(){ vec4 t = vI == 1 ? texture(uF, vU) : texture(uS, vU); if (t.a < .45
       return R0;
     }
     function lmgPose(g, P, sp, R0, x, empty, hit) {
-      const Dn = sp.D[empty ? 1 : 0], A = [...sp.offA, ...sp.poseA], B = [...sp.offB, ...sp.poseB], Hs = [-0.02, 0.02, 0, 0.55, 0.1, -0.3];
+      const Dn = sp.D[empty ? 1 : 0], A = [...sp.offA, ...sp.poseA], B2 = [...sp.offB, ...sp.poseB], Hs = [-0.02, 0.02, 0, 0.55, 0.1, -0.3];
       const keys = [
         [0, 0, 0, 0, 0, 0, 0],
         [sp.snap, ...A],
         [sp.grab - 0.12, ...A],
-        [sp.grab + 0.05, ...B],
-        [sp.seat + 0.04, ...B],
+        [sp.grab + 0.05, ...B2],
+        [sp.seat + 0.04, ...B2],
         [sp.belt - 0.1, ...A],
         [sp.slam - 0.05, ...A],
         [sp.slam + 0.06, A[0], A[1] - 0.01, A[2], A[3] - 0.06, A[4], A[5]]
@@ -54027,6 +54027,7 @@ void main(){ vec4 t = vI == 1 ? texture(uF, vU) : texture(uS, vU); if (t.a < .45
     lay("x_" + k, rate * rnd(0.06), 0.7 * v, 0, dist > 20 ? 3e3 : 0, 0.25);
   }
   function sfx(k) {
+    if (SFXHOOK.f) SFXHOOK.f(k);
     if (!AC) return;
     if (k === "pump" && MYS[CURG] && MYS[CURG].real && !MYS[CURG].pump && MYS[CURG].rack) k = "rack";
     if (MYS[CURG] && MYS[CURG][k] && mythPlay(CURG, k) && MYS[CURG].real) return;
@@ -54098,7 +54099,7 @@ void main(){ vec4 t = vI == 1 ? texture(uF, vU) : texture(uS, vU); if (t.a < .45
     g.setTargetAtTime(0.8, t + at2 + 0.4, 0.28);
     return { at: at2, du };
   }
-  var AC, OUT, VERB, GUN, BLAST, rnd, NB, crack, tail, crackle, R, hash2, CLS, energy, SAMP, POOL, BASE_RATE, PUNCH, FOLEY, FAM, CUR, ENER, CURG, MYS, MYB, CATS, CATP, CATF, MOVE, WORLD, SGN, PREP, SPLN, FLS, LASTSTEP, FL, HITT, HITL, TICKT, BOOMS, BLAST_T, BLAST_L, SFX_KEYS;
+  var AC, OUT, VERB, GUN, BLAST, rnd, NB, crack, tail, crackle, R, hash2, CLS, energy, SAMP, POOL, BASE_RATE, PUNCH, FOLEY, FAM, CUR, ENER, CURG, MYS, MYB, CATS, CATP, CATF, MOVE, WORLD, SGN, PREP, SPLN, FLS, LASTSTEP, FL, HITT, HITL, TICKT, SFXHOOK, BOOMS, BLAST_T, BLAST_L, SFX_KEYS;
   var init_sfx = __esm({
     "src/sfx.js"() {
       AC = null;
@@ -55405,6 +55406,7 @@ void main(){ vec4 t = vI == 1 ? texture(uF, vU) : texture(uS, vU); if (t.a < .45
       HITT = [];
       HITL = {};
       TICKT = -1;
+      SFXHOOK = { f: null };
       BOOMS = ["b0", "b1", "b2", "b3", "t0", "t1", "t2", "d0", "d1", "d2", "f0", "f1"];
       BLAST_T = [];
       BLAST_L = {};
@@ -55630,31 +55632,31 @@ void main(){ vec2 p = vP, c0 = vC.xy / vC.w * 0.5 + 0.5, e = vE.xy / vE.w * 0.5 
       }
       bits.push({ p: p.clone(), v: vel.clone(), r, heat: 0.85, seed: Math.random(), t: 0, life: rr2(4.5, 7), ...o });
     };
-    const path = (B, t, out) => {
-      out.copy(B.o).addScaledVector(B.d, B.spd * t);
-      out.y -= 0.5 * B.g * t * t;
+    const path = (B2, t, out) => {
+      out.copy(B2.o).addScaledVector(B2.d, B2.spd * t);
+      out.y -= 0.5 * B2.g * t * t;
       return out;
     };
-    function fire(B) {
-      B.off = B.a.clone().sub(B.o);
-      B.t = 0;
-      B.seed = Math.random();
-      B.p = B.a.clone();
-      B.e = B.o.clone();
-      B.v = B.d.clone();
-      B.drip = 0;
-      B.tr = 0;
-      B.sp = new Sprite(new SpriteMaterial({ map: api.glow, color: 16738842, blending: AdditiveBlending, depthWrite: false, transparent: true, opacity: 0.32, toneMapped: false }));
-      B.sp.frustumCulled = false;
-      B.sp.position.copy(B.p);
-      scene.add(B.sp);
-      if (B.lit) {
-        B.L = api.light();
-        B.L.color.setHex(16738848);
-        B.L.intensity = 60;
-        B.L.position.copy(B.p);
+    function fire(B2) {
+      B2.off = B2.a.clone().sub(B2.o);
+      B2.t = 0;
+      B2.seed = Math.random();
+      B2.p = B2.a.clone();
+      B2.e = B2.o.clone();
+      B2.v = B2.d.clone();
+      B2.drip = 0;
+      B2.tr = 0;
+      B2.sp = new Sprite(new SpriteMaterial({ map: api.glow, color: 16738842, blending: AdditiveBlending, depthWrite: false, transparent: true, opacity: 0.32, toneMapped: false }));
+      B2.sp.frustumCulled = false;
+      B2.sp.position.copy(B2.p);
+      scene.add(B2.sp);
+      if (B2.lit) {
+        B2.L = api.light();
+        B2.L.color.setHex(16738848);
+        B2.L.intensity = 60;
+        B2.L.position.copy(B2.p);
       }
-      globs.push(B);
+      globs.push(B2);
     }
     function spit(a, d, n = 9) {
       for (let i = 0; i < n; i++) bit(a, v.copy(d).multiplyScalar(rr2(3, 9)).add(new Vector3(rr2(-1.3, 1.3), rr2(-0.4, 1.8), rr2(-1.3, 1.3))), rr2(6e-3, 0.016), { life: rr2(0.8, 1.6), noP: 1 });
@@ -55671,43 +55673,43 @@ void main(){ vec2 p = vP, c0 = vC.xy / vC.w * 0.5 + 0.5, e = vE.xy / vE.w * 0.5 
       U.uT.value += dt;
       let w = 0;
       for (let i = globs.length - 1; i >= 0; i--) {
-        const B = globs[i];
-        B.t += dt;
-        const e1 = path(B, B.t, new Vector3()), hit = api.hit(B.e, e1) || (B.t > 3 ? { point: e1.clone(), t: 3, h: null } : null);
-        s3.copy(B.p);
-        B.e.copy(e1);
-        if (hit) B.p.copy(hit.point);
+        const B2 = globs[i];
+        B2.t += dt;
+        const e1 = path(B2, B2.t, new Vector3()), hit = api.hit(B2.e, e1) || (B2.t > 3 ? { point: e1.clone(), t: 3, h: null } : null);
+        s3.copy(B2.p);
+        B2.e.copy(e1);
+        if (hit) B2.p.copy(hit.point);
         else {
-          const k = Math.max(0, 1 - B.t / 0.3);
-          B.p.copy(e1).addScaledVector(B.off, k * k);
+          const k = Math.max(0, 1 - B2.t / 0.3);
+          B2.p.copy(e1).addScaledVector(B2.off, k * k);
         }
-        if (dt > 0) B.v.copy(B.p).sub(s3).divideScalar(Math.max(dt, 1e-3));
-        B.sp.position.copy(B.p);
-        B.sp.scale.setScalar(B.r * rr2(5.4, 6.4));
-        if (B.L) B.L.position.copy(B.p);
-        if ((B.tr -= dt) < 0) {
-          B.tr = api.low() ? 0.04 : 0.022;
-          const c = rr2(0.05, 0.09), bk = Math.min(B.t, 0.012 + B.r * 0.05);
-          api.boom.add({ x: B.p.x - B.v.x * bk, y: B.p.y - B.v.y * bk + B.r * 0.3, z: B.p.z - B.v.z * bk, vx: B.v.x * 0.12 + rr2(-0.4, 0.4), vy: B.v.y * 0.12 + rr2(0, 0.6), vz: B.v.z * 0.12 + rr2(-0.4, 0.4), drag: 3, buoy: 1.4, s0: B.r * 0.7, s1: B.r * rr2(1.3, 2.1), gk: 6, life: rr2(0.14, 0.32), heat: rr2(0.8, 1.05), cool: 4.5, a: 0.3, r: c, g: c * 0.9, b: c * 0.8, e0: 0.12, spin: rr2(-2, 2), gy: -99 });
+        if (dt > 0) B2.v.copy(B2.p).sub(s3).divideScalar(Math.max(dt, 1e-3));
+        B2.sp.position.copy(B2.p);
+        B2.sp.scale.setScalar(B2.r * rr2(5.4, 6.4));
+        if (B2.L) B2.L.position.copy(B2.p);
+        if ((B2.tr -= dt) < 0) {
+          B2.tr = api.low() ? 0.04 : 0.022;
+          const c = rr2(0.05, 0.09), bk = Math.min(B2.t, 0.012 + B2.r * 0.05);
+          api.boom.add({ x: B2.p.x - B2.v.x * bk, y: B2.p.y - B2.v.y * bk + B2.r * 0.3, z: B2.p.z - B2.v.z * bk, vx: B2.v.x * 0.12 + rr2(-0.4, 0.4), vy: B2.v.y * 0.12 + rr2(0, 0.6), vz: B2.v.z * 0.12 + rr2(-0.4, 0.4), drag: 3, buoy: 1.4, s0: B2.r * 0.7, s1: B2.r * rr2(1.3, 2.1), gk: 6, life: rr2(0.14, 0.32), heat: rr2(0.8, 1.05), cool: 4.5, a: 0.3, r: c, g: c * 0.9, b: c * 0.8, e0: 0.12, spin: rr2(-2, 2), gy: -99 });
         }
-        if ((B.drip -= dt) < 0) {
-          B.drip = rr2(0.03, 0.07);
-          bit(B.p, v.copy(B.v).multiplyScalar(0.55).add(new Vector3(rr2(-0.8, 0.8), rr2(-1, 0.5), rr2(-0.8, 0.8))), B.r * rr2(0.14, 0.3), { life: rr2(1.2, 2.4) });
+        if ((B2.drip -= dt) < 0) {
+          B2.drip = rr2(0.03, 0.07);
+          bit(B2.p, v.copy(B2.v).multiplyScalar(0.55).add(new Vector3(rr2(-0.8, 0.8), rr2(-1, 0.5), rr2(-0.8, 0.8))), B2.r * rr2(0.14, 0.3), { life: rr2(1.2, 2.4) });
         }
         if (hit) {
-          scene.remove(B.sp);
-          B.sp.material.dispose();
-          if (B.L) api.free(B.L);
+          scene.remove(B2.sp);
+          B2.sp.material.dispose();
+          if (B2.L) api.free(B2.L);
           globs.splice(i, 1);
-          B.done(hit);
+          B2.done(hit);
         }
       }
-      for (const B of globs) {
-        const l = Math.min(0.55, B.v.length() * 0.012), th = 1 / Math.sqrt(1 + l);
-        q.setFromUnitVectors(Z, s3.copy(B.v).normalize());
-        m4.compose(B.p, q, s3.set(B.r * th, B.r * th, B.r * (1 + l)));
+      for (const B2 of globs) {
+        const l = Math.min(0.55, B2.v.length() * 0.012), th = 1 / Math.sqrt(1 + l);
+        q.setFromUnitVectors(Z, s3.copy(B2.v).normalize());
+        m4.compose(B2.p, q, s3.set(B2.r * th, B2.r * th, B2.r * (1 + l)));
         mesh.setMatrixAt(w, m4);
-        iH.setXYZW(w++, 0.74, B.seed, 0.24, 2.6);
+        iH.setXYZW(w++, 0.74, B2.seed, 0.24, 2.6);
       }
       for (let i = bits.length - 1; i >= 0; i--) {
         const b = bits[i];
@@ -55798,7 +55800,7 @@ void main(){ float fl = uT * 0.35 * vH.w; vec3 q = vO * 2.3 + vec3(0.0, fl, fl *
       return k >= 0.999 ? 9 : -Math.log(1 - k) / DRAG;
     };
     function feed(a, o, f, vel, dt) {
-      const B = api.boom, low = api.low();
+      const B2 = api.boom, low = api.low();
       let R4 = null;
       v.copy(o);
       for (let s = 0; s < RANGE && !R4; s += 2.5) {
@@ -55822,7 +55824,7 @@ void main(){ float fl = uT * 0.35 * vH.w; vec3 q = vO * 2.3 + vec3(0.0, fl, fl *
         acc--;
         const age = (ix++ + Math.random()) / N * dt, q = Math.random(), sp = Math.pow(q, 0.7) * 0.06, th = rr3(0, 6.283), c = Math.cos(th) * sp, s = Math.sin(th) * sp, k = SPD * rr3(0.86, 1.06), x0 = reach(age) - k * dt, core = q < 0.4;
         const life = Math.min(core ? rr3(0.75, 1.2) : rr3(0.5, 0.95), tHit * rr3(0.92, 1.04)), g = rr3(0.05, 0.1);
-        B.add({
+        B2.add({
           x: a.x + d.x * x0,
           y: a.y + d.y * x0,
           z: a.z + d.z * x0,
@@ -55846,15 +55848,15 @@ void main(){ float fl = uT * 0.35 * vH.w; vec3 q = vO * 2.3 + vec3(0.0, fl, fl *
           e1: 0.62
         });
       }
-      if (!low || Math.random() < 0.5) B.add({ x: a.x + d.x * (0.04 - 9 * dt), y: a.y + d.y * (0.04 - 9 * dt), z: a.z + d.z * (0.04 - 9 * dt), vx: d.x * 9, vy: d.y * 9, vz: d.z * 9, kind: 1, s0: rr3(0.05, 0.08), s1: rr3(0.09, 0.13), gk: 30, life: 0.04, a: 0.28, r: 1.6, g: 2.2, b: 5 });
+      if (!low || Math.random() < 0.5) B2.add({ x: a.x + d.x * (0.04 - 9 * dt), y: a.y + d.y * (0.04 - 9 * dt), z: a.z + d.z * (0.04 - 9 * dt), vx: d.x * 9, vy: d.y * 9, vz: d.z * 9, kind: 1, s0: rr3(0.05, 0.08), s1: rr3(0.09, 0.13), gk: 30, life: 0.04, a: 0.28, r: 1.6, g: 2.2, b: 5 });
       for (let i = 0; i < (low ? 2 : 4); i++) {
         const k = SPD * rr3(0.95, 1.05), x0 = reach((i + Math.random()) / 4 * dt) - k * dt, hot = Math.random();
-        B.add({ kind: 2, x: a.x + d.x * x0, y: a.y + d.y * x0, z: a.z + d.z * x0, vx: d.x * k + w.x * rr3(-0.7, 0.7) + vel.x * 0.6, vy: d.y * k + rr3(-0.7, 0.7), vz: d.z * k + w.z * rr3(-0.7, 0.7) + vel.z * 0.6, drag: DRAG, s0: 0.075, s1: 0.2, gk: 5, life: Math.min(0.11, tHit), heat: 0.8 + 0.25 * hot, cool: 0.6, a: 0.42 - 0.2 * api.thin(), r: 1, g: 0.85, b: 0.7 });
+        B2.add({ kind: 2, x: a.x + d.x * x0, y: a.y + d.y * x0, z: a.z + d.z * x0, vx: d.x * k + w.x * rr3(-0.7, 0.7) + vel.x * 0.6, vy: d.y * k + rr3(-0.7, 0.7), vz: d.z * k + w.z * rr3(-0.7, 0.7) + vel.z * 0.6, drag: DRAG, s0: 0.075, s1: 0.2, gk: 5, life: Math.min(0.11, tHit), heat: 0.8 + 0.25 * hot, cool: 0.6, a: 0.42 - 0.2 * api.thin(), r: 1, g: 0.85, b: 0.7 });
       }
       if ((drip -= dt) < 0) {
         drip = rr3(0.02, 0.05);
         const x0 = rr3(0.5, Math.min(L, 9));
-        B.add({ kind: 2, x: a.x + d.x * x0, y: a.y + d.y * x0 - 0.05, z: a.z + d.z * x0, vx: d.x * rr3(5, 13) + rr3(-1.5, 1.5), vy: d.y * 8 + rr3(-1, 1.5), vz: d.z * rr3(5, 13) + rr3(-1.5, 1.5), grav: 9.8, drag: 0.5, s0: rr3(0.012, 0.028), s1: 6e-3, gk: 1, life: rr3(0.5, 1.1), heat: 1.1, cool: 1.1, a: 1.6, r: 1, g: 0.9, b: 0.8 });
+        B2.add({ kind: 2, x: a.x + d.x * x0, y: a.y + d.y * x0 - 0.05, z: a.z + d.z * x0, vx: d.x * rr3(5, 13) + rr3(-1.5, 1.5), vy: d.y * 8 + rr3(-1, 1.5), vz: d.z * rr3(5, 13) + rr3(-1.5, 1.5), grav: 9.8, drag: 0.5, s0: rr3(0.012, 0.028), s1: 6e-3, gk: 1, life: rr3(0.5, 1.1), heat: 1.1, cool: 1.1, a: 1.6, r: 1, g: 0.9, b: 0.8 });
       }
       if (R4) {
         const n = R4.n || Y, pl = Math.max(0, L - 2) / RANGE;
@@ -55864,7 +55866,7 @@ void main(){ float fl = uT * 0.35 * vH.w; vec3 q = vO * 2.3 + vec3(0.0, fl, fl *
           v.set(rr3(-1, 1), rr3(-1, 1), rr3(-1, 1));
           v.addScaledVector(n, -v.dot(n)).normalize().multiplyScalar(rr3(2, 6.5) * (1 - 0.5 * pl)).addScaledVector(d, 0.8).addScaledVector(n, rr3(0.3, 1.8));
           const g = rr3(0.05, 0.09);
-          B.add({ x: end.x + n.x * 0.08, y: end.y + n.y * 0.08, z: end.z + n.z * 0.08, vx: v.x, vy: v.y, vz: v.z, drag: 4.2, buoy: rr3(4, 7), s0: 0.3, s1: rr3(1, 1.7), gk: 4.5, life: rr3(0.4, 0.75), heat: rr3(0.8, 1.05), cool: rr3(1.1, 1.8), a: 0.62, spin: rr3(-2, 2), r: g, g: g * 0.9, b: g * 0.82, e1: 0.7, gy: api.ground(end.x, end.z, end.y + 0.3) });
+          B2.add({ x: end.x + n.x * 0.08, y: end.y + n.y * 0.08, z: end.z + n.z * 0.08, vx: v.x, vy: v.y, vz: v.z, drag: 4.2, buoy: rr3(4, 7), s0: 0.3, s1: rr3(1, 1.7), gk: 4.5, life: rr3(0.4, 0.75), heat: rr3(0.8, 1.05), cool: rr3(1.1, 1.8), a: 0.62, spin: rr3(-2, 2), r: g, g: g * 0.9, b: g * 0.82, e1: 0.7, gy: api.ground(end.x, end.z, end.y + 0.3) });
         }
       }
       if (!L1) {
@@ -58257,9 +58259,9 @@ measured ${marks[0].distanceTo(marks[1]).toFixed(2)} m` : "") + "\n\n" + gunStat
 
   // src/mq.js
   function unpackGLB(ab) {
-    const B = new Uint8Array(ab);
-    if (!(B[0] === 77 && B[1] === 81 && B[2] === 49 && B[3] === 0)) return ab;
-    const dv = new DataView(ab), hl = dv.getUint32(4, true), H2 = JSON.parse(new TextDecoder().decode(B.subarray(8, 8 + hl))), J = H2.j, A = J.accessors;
+    const B2 = new Uint8Array(ab);
+    if (!(B2[0] === 77 && B2[1] === 81 && B2[2] === 49 && B2[3] === 0)) return ab;
+    const dv = new DataView(ab), hl = dv.getUint32(4, true), H2 = JSON.parse(new TextDecoder().decode(B2.subarray(8, 8 + hl))), J = H2.j, A = J.accessors;
     let o = 8 + hl, sz = 0;
     const NC = { SCALAR: 1, VEC2: 2, VEC3: 3 }, W = (a) => a.componentType === 5123 ? 2 : 4;
     J.bufferViews = A.map((a, i) => {
@@ -58285,8 +58287,8 @@ measured ${marks[0].distanceTo(marks[1]).toFixed(2)} m` : "") + "\n\n" + gunStat
         const x = a.componentType === 5123 ? new Uint16Array(out, at2, n) : new Uint32Array(out, at2, n), w = m[1];
         let hw = 0;
         for (let k = 0; k < n; k++) {
-          let u = B[o + k] | B[o + n + k] << 8;
-          if (w === 4) u = (u | B[o + 2 * n + k] << 16 | B[o + 3 * n + k] << 24) >>> 0;
+          let u = B2[o + k] | B2[o + n + k] << 8;
+          if (w === 4) u = (u | B2[o + 2 * n + k] << 16 | B2[o + 3 * n + k] << 24) >>> 0;
           const t = hw - (u >>> 1 ^ -(u & 1));
           x[k] = t;
           if (t >= hw) hw = t + 1;
@@ -58299,7 +58301,7 @@ measured ${marks[0].distanceTo(marks[1]).toFixed(2)} m` : "") + "\n\n" + gunStat
         let q = 0;
         const lo = m[0] === 1 ? m[1][j] : -1, st = m[0] === 1 ? m[2][j] : 2 / 4095;
         for (let k = 0; k < n; k++) {
-          const u = B[o + k] | B[o + n + k] << 8;
+          const u = B2[o + k] | B2[o + n + k] << 8;
           q = q + (u >>> 1 ^ -(u & 1)) & 65535;
           F[k * c + j] = q * st + lo;
         }
@@ -58456,7 +58458,7 @@ void main(){ vec3 d = normalize(p), c = skyc(d) * vec3(1.02, 1., .98); float az 
     qs.add(quad);
     const M2 = (fragmentShader, uniforms, o = {}) => new ShaderMaterial({ vertexShader: QV, fragmentShader, uniforms, depthTest: false, depthWrite: false, toneMapped: false, fog: false, ...o }), U = (value) => ({ value });
     const rt = (o = {}) => new WebGLRenderTarget(4, 4, { type: UnsignedInt101111Type, format: RGBFormat, depthBuffer: false, minFilter: LinearFilter, magFilter: LinearFilter, ...o });
-    const main = rt({ depthBuffer: true, samples, depthTexture: ao ? new DepthTexture(4, 4, FloatType) : null }), aoT = rt({ type: UnsignedByteType, format: RGFormat, minFilter: NearestFilter, magFilter: NearestFilter }), aoS = rt({ type: UnsignedByteType, format: RGFormat }), NB2 = 5, B = Array.from({ length: NB2 }, () => rt());
+    const main = rt({ depthBuffer: true, samples, depthTexture: ao ? new DepthTexture(4, 4, FloatType) : null }), aoT = rt({ type: UnsignedByteType, format: RGFormat, minFilter: NearestFilter, magFilter: NearestFilter }), aoS = rt({ type: UnsignedByteType, format: RGFormat }), NB2 = 5, B2 = Array.from({ length: NB2 }, () => rt());
     const aoM = M2(`varying vec2 v; uniform highp sampler2D tD; uniform mat4 pi; uniform vec2 px; uniform float ps;
 vec3 vp(vec2 u){ vec4 q = pi * vec4(vec3(u, texture2D(tD, u).x) * 2. - 1., 1.); return q.xyz / q.w; }
 void main(){ float d = texture2D(tD, v).x; if (d >= .999999) { gl_FragColor = vec4(1.); return; } vec3 p = vp(v); float z = -p.z;
@@ -58472,7 +58474,7 @@ void main(){ float d = texture2D(tD, v).x; if (d >= .999999) { gl_FragColor = ve
     const fin = M2(`varying vec2 v; uniform sampler2D t, b, a; uniform float bk, dbg, ak; ${AOC} void main(){ vec3 c = texture2D(t, v).rgb; if (ak > 0.) c *= aoc(a, v, ak); c += texture2D(b, v).rgb * bk; vec2 q = v - .5; c *= 1. - dot(q, q) * .30; float lm = dot(c, vec3(.2126, .7152, .0722)); c = mix(vec3(lm), c, 1.06); c *= pow(max(lm, 1e-4) / .22, .10); if (dbg > .5) c = texture2D(a, v).rrr * .6; gl_FragColor = vec4(max(c, 0.), 1.);
  #include <tonemapping_fragment>
  #include <colorspace_fragment>
- gl_FragColor.rgb += (fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(.06711056, .00583715)))) - .5) / 255.; }`, { t: U(main.texture), b: U(B[0].texture), a: U(aoS.texture), ak: U(0), bk: U(0), dbg: U(0) }, { toneMapped: true });
+ gl_FragColor.rgb += (fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(.06711056, .00583715)))) - .5) / 255.; }`, { t: U(main.texture), b: U(B2[0].texture), a: U(aoS.texture), ak: U(0), bk: U(0), dbg: U(0) }, { toneMapped: true });
     const pass = (m, to) => {
       quad.material = m;
       renderer.setRenderTarget(to);
@@ -58491,7 +58493,7 @@ void main(){ float d = texture2D(tD, v).x; if (d >= .999999) { gl_FragColor = ve
         main.setSize(sz.x, sz.y);
         aoT.setSize(sz.x >> 1, sz.y >> 1);
         aoS.setSize(sz.x >> 1, sz.y >> 1);
-        B.forEach((b, i) => b.setSize(Math.max(2, sz.x >> i + 1), Math.max(2, sz.y >> i + 1)));
+        B2.forEach((b, i) => b.setSize(Math.max(2, sz.x >> i + 1), Math.max(2, sz.y >> i + 1)));
       }
       main.resolveDepthBuffer = ao;
       renderer.setRenderTarget(main);
@@ -58518,7 +58520,7 @@ void main(){ float d = texture2D(tD, v).x; if (d >= .999999) { gl_FragColor = ve
     P.end = () => {
       let s = main;
       dn.uniforms.th.value = 1.35;
-      for (const b of B) {
+      for (const b of B2) {
         dn.uniforms.t.value = s.texture;
         dn.uniforms.px.value.set(1 / s.width, 1 / s.height);
         pass(dn, b);
@@ -58526,9 +58528,9 @@ void main(){ float d = texture2D(tD, v).x; if (d >= .999999) { gl_FragColor = ve
         s = b;
       }
       for (let i = NB2 - 1; i > 0; i--) {
-        up.uniforms.t.value = B[i].texture;
-        up.uniforms.px.value.set(1 / B[i].width, 1 / B[i].height);
-        pass(up, B[i - 1]);
+        up.uniforms.t.value = B2[i].texture;
+        up.uniforms.px.value.set(1 / B2[i].width, 1 / B2[i].height);
+        pass(up, B2[i - 1]);
       }
       fin.uniforms.bk.value = P.bloomK;
       fin.uniforms.dbg.value = P.dbg;
@@ -58654,7 +58656,7 @@ void main(){ float d = texture2D(tD, v).x; if (d >= .999999) { gl_FragColor = ve
           for (const s of ["Left", "Right"]) for (const k in seg) {
             const nm = "mixamorig" + s + k, L = pts[nm];
             if (!L) continue;
-            const A = V2().setFromMatrixPosition(this._m.copy(bindInv[nm]).invert()), B = V2().setFromMatrixPosition(this._m.copy(bindInv["mixamorig" + s + seg[k][0]]).invert()), ax = B.clone().sub(A), len = ax.length();
+            const A = V2().setFromMatrixPosition(this._m.copy(bindInv[nm]).invert()), B2 = V2().setFromMatrixPosition(this._m.copy(bindInv["mixamorig" + s + seg[k][0]]).invert()), ax = B2.clone().sub(A), len = ax.length();
             ax.normalize();
             const N = seg[k][1], st = [];
             for (let i = 0; i <= N; i++) {
@@ -59235,6 +59237,717 @@ void main(){ float d = texture2D(tD, v).x; if (d >= .999999) { gl_FragColor = ve
     }
   });
 
+  // src/pad.js
+  function kindOf(id) {
+    return /054c|dualshock|dualsense|playstation|sony/i.test(id) ? "ps" : /057e|nintendo|joy-?con|pro controller/i.test(id) ? "switch" : "xbox";
+  }
+  function stick(x, y, dz, exp = 1) {
+    const m = Math.hypot(x, y);
+    if (m <= dz) return [0, 0, 0];
+    const k = Math.pow(Math.min(1, (m - dz) / (0.96 - dz)), exp);
+    return [x / m * k, y / m * k, k];
+  }
+  function crc32(...parts) {
+    let c = 4294967295;
+    for (const p of parts) for (const b of p) c = CRC[(c ^ b) & 255] ^ c >>> 8;
+    return (c ^ 4294967295) >>> 0;
+  }
+  function parseSony(ds5, id, d) {
+    const u = (i) => d.getUint8(i), s = (i) => d.getInt16(i, true);
+    let o, bt = false;
+    if (id === 1 && d.byteLength >= 40) o = 0;
+    else if (ds5 && id === 49) {
+      o = 1;
+      bt = true;
+    } else if (!ds5 && id >= 17 && id <= 25) {
+      o = 2;
+      bt = true;
+    } else return null;
+    const b = o + (ds5 ? 7 : 4), b0 = u(b), b1 = u(b + 1), b2 = u(b + 2), h = HAT[b0 & 15] || [0, 0, 0, 0], t = o + (ds5 ? 4 : 7), g = o + (ds5 ? 15 : 12);
+    return {
+      bt,
+      ax: [ax8(u(o)), ax8(u(o + 1)), ax8(u(o + 2)), ax8(u(o + 3))],
+      b: [b0 >> 5 & 1, b0 >> 6 & 1, b0 >> 4 & 1, b0 >> 7 & 1, b1 & 1, b1 >> 1 & 1, u(t) / 255, u(t + 1) / 255, b1 >> 4 & 1, b1 >> 5 & 1, b1 >> 6 & 1, b1 >> 7 & 1, ...h, b2 & 1, b2 >> 1 & 1],
+      gyro: [s(g), s(g + 2), s(g + 4)],
+      acc: [s(g + 6) / 8192, s(g + 8) / 8192, s(g + 10) / 8192]
+    };
+  }
+  function parseSwitch(pid, id, d) {
+    if (id !== 48 || d.byteLength < 48) return null;
+    const u = (i) => d.getUint8(i), g = [0, 0, 0], a = [0, 0, 0], r = pid === 8199 ? -1 : 1;
+    for (let k = 0; k < 3; k++) for (let j = 0; j < 3; j++) {
+      a[j] += d.getInt16(12 + k * 12 + j * 2, true) / 3;
+      g[j] += d.getInt16(18 + k * 12 + j * 2, true) / 3;
+    }
+    const R4 = u(2), M2 = u(3), L = u(4), st = (o) => [u(o) | (u(o + 1) & 15) << 8, u(o + 1) >> 4 | u(o + 2) << 4].map((v) => clamp2((v - 2048) / 1500, -1, 1)), l = st(5), q = st(8);
+    return {
+      ax: [l[0], -l[1], q[0], -q[1]],
+      b: [R4 >> 2 & 1, R4 >> 3 & 1, R4 & 1, R4 >> 1 & 1, L >> 6 & 1, R4 >> 6 & 1, L >> 7 & 1, R4 >> 7 & 1, M2 & 1, M2 >> 1 & 1, M2 >> 3 & 1, M2 >> 2 & 1, L >> 1 & 1, L & 1, L >> 3 & 1, L >> 2 & 1, M2 >> 4 & 1, 0],
+      gyro: [-g[1] * r, g[2] * r, -g[0]],
+      acc: [-a[1] * r / 4096, a[2] * r / 4096, -a[0] / 4096]
+    };
+  }
+  function sonyCal(ds5, usb, d) {
+    const s = (i) => d.getInt16(i, true), v = s(19) + s(21), bias = [s(1), s(3), s(5)], pr = ds5 || usb ? [[7, 9], [11, 13], [15, 17]] : [[7, 13], [9, 15], [11, 17]];
+    return pr.map(([p, m], i) => {
+      const k = v / (Math.abs(s(p) - bias[i]) + Math.abs(s(m) - bias[i]));
+      return k > 0.03 && k < 0.13 ? k : 1 / 16.4;
+    });
+  }
+  function sonyRumble(ds5, bt, strong, weak, seq = 0) {
+    const S = Math.round(clamp2(strong, 0, 1) * 255), K = Math.round(clamp2(weak, 0, 1) * 255);
+    if (!bt) {
+      const r2 = new Uint8Array(ds5 ? 47 : 31);
+      if (ds5) {
+        r2[0] = 3;
+        r2[2] = K;
+        r2[3] = S;
+      } else {
+        r2[0] = 1;
+        r2[3] = K;
+        r2[4] = S;
+      }
+      return [ds5 ? 2 : 5, r2];
+    }
+    const r = new Uint8Array(77), id = ds5 ? 49 : 17;
+    if (ds5) {
+      r[0] = (seq & 15) << 4;
+      r[1] = 16;
+      r[2] = 3;
+      r[4] = K;
+      r[5] = S;
+    } else {
+      r[0] = 192;
+      r[2] = 1;
+      r[5] = K;
+      r[6] = S;
+    }
+    const c = crc32([162, id], r.subarray(0, 73));
+    r[73] = c & 255;
+    r[74] = c >>> 8 & 255;
+    r[75] = c >>> 16 & 255;
+    r[76] = c >>> 24;
+    return [id, r];
+  }
+  function createPad(X) {
+    let C2 = { ...DEF };
+    try {
+      C2 = { ...DEF, ...JSON.parse(localStorage.getItem("mr_pad") || "{}") };
+    } catch (e) {
+    }
+    const save = () => {
+      try {
+        localStorage.setItem("mr_pad", JSON.stringify(C2));
+      } catch (e) {
+      }
+    };
+    const P = { C: C2, f: 0, r: 0, mag: 0, on: false, name: "xbox", idx: -1, hid: null, menu: false, connected: false }, prev = new Float32Array(18), S = X.S;
+    let run = false, ramp = 0, gp = null, last = {}, fireOn = false, adsOn = false;
+    const Q2 = [];
+    let sentAt = 0, live = false, seq = 0;
+    P.log = null;
+    P.pulse = (strong, weak, ms, trig = 0) => {
+      if (!P.on || !C2.vib) return;
+      Q2.push({ s: strong, w: weak, r: trig, t: performance.now(), d: ms });
+      if (Q2.length > 24) Q2.shift();
+    };
+    function out(s, w, r) {
+      if (P.log) P.log.push([+performance.now().toFixed(0), +s.toFixed(2), +w.toFixed(2), +r.toFixed(2)]);
+      const h = P.hid;
+      if (h && h.sony) {
+        if (h.bt == null) return;
+        const [id, b] = sonyRumble(h.ds5, h.bt, s, w, seq++);
+        h.dev.sendReport(id, b).catch(() => {
+        });
+        return;
+      }
+      if (!gp) return;
+      const a = gp.vibrationActuator, fx2 = a && a.effects;
+      try {
+        if (a && a.playEffect) {
+          const zero = !s && !w && !r;
+          if (zero && a.reset) {
+            a.reset().catch(() => {
+            });
+            return;
+          }
+          const o = { startDelay: 0, duration: zero ? 1 : 130, strongMagnitude: s, weakMagnitude: w };
+          const tr = r > 0 && (fx2 ? fx2.includes("trigger-rumble") : a.canPlayEffectType && a.canPlayEffectType("trigger-rumble"));
+          const p = tr ? a.playEffect("trigger-rumble", { ...o, leftTrigger: 0, rightTrigger: r }) : a.playEffect("dual-rumble", o);
+          if (p && p.catch) p.catch(() => {
+          });
+        } else {
+          const H3 = gp.hapticActuators && gp.hapticActuators[0];
+          if (H3 && H3.pulse) {
+            const p = H3.pulse(Math.max(s, w * 0.6), s || w ? 130 : 1);
+            if (p && p.catch) p.catch(() => {
+            });
+          }
+        }
+      } catch (e) {
+      }
+    }
+    function haptics(now) {
+      let s = 0, w = 0, r = 0;
+      for (let i = Q2.length - 1; i >= 0; i--) {
+        const q = Q2[i], u = (now - q.t) / q.d;
+        if (u >= 1) {
+          if (q.sent) {
+            Q2.splice(i, 1);
+            continue;
+          }
+        }
+        const k = q.sent ? Math.pow(Math.max(0, 1 - u), 0.7) : 1;
+        s = Math.max(s, q.s * k);
+        w = Math.max(w, q.w * k);
+        r = Math.max(r, q.r * k);
+      }
+      if (now - sentAt < 45) return;
+      const any = s > 0.02 || w > 0.02 || r > 0.02;
+      if (!any && !live) return;
+      for (const q of Q2) q.sent = true;
+      sentAt = now;
+      live = any;
+      const v = C2.vib;
+      out(any ? clamp2(s * v, 0, 1) : 0, any ? clamp2(w * v, 0, 1) : 0, any ? clamp2(r * v, 0, 1) : 0);
+    }
+    const SHOT = { ar: [0.35, 0.5, 80], carbine: [0.35, 0.45, 80], pulse: [0.32, 0.5, 75], battle: [0.6, 0.6, 110], smg: [0.2, 0.45, 60], lmg: [0.5, 0.55, 90], marksman: [0.75, 0.7, 150], sniper: [1, 0.9, 260], pump: [1, 0.85, 230], hcannon: [0.9, 0.8, 180], sidearm: [0.35, 0.5, 90], launcher: [1, 0.8, 280], fusion: [0.8, 0.9, 260] };
+    P.shot = (cls, flame) => {
+      const v = flame ? [0.3, 0.35, 110] : SHOT[cls] || SHOT.ar;
+      P.pulse(v[0], v[1], v[2], Math.min(1, v[0] + 0.2));
+    };
+    P.boom = (k) => P.pulse(clamp2(0.25 + 0.75 * k, 0, 1), clamp2(0.7 * k, 0, 1), 260 + 380 * clamp2(k, 0, 1.3));
+    const TICK = { dry: [0, 0.35, 40], magin: [0.3, 0.6, 70], magout: [0.1, 0.4, 50], rack: [0.35, 0.55, 80], pump: [0.35, 0.55, 90], cell: [0.1, 0.4, 45], shell: [0.1, 0.45, 50], ratchet: [0.15, 0.45, 60], drop: [0.8, 0.6, 260] };
+    P.tick = (k) => {
+      const v = TICK[k];
+      if (v) P.pulse(...v);
+    };
+    P.land = (fell) => {
+      if (fell > 3) P.pulse(clamp2(fell / 13, 0.15, 1), clamp2(fell / 20, 0.1, 0.6), 110 + 14 * fell);
+    };
+    const H2 = { list: [] };
+    P.hidOK = () => {
+      if (!navigator.hid) return false;
+      const p = document.permissionsPolicy || document.featurePolicy;
+      try {
+        return !p || !p.allowsFeature || !p.features || !p.features().includes("hid") || p.allowsFeature("hid");
+      } catch (e) {
+        return true;
+      }
+    };
+    async function attach(dev) {
+      const sony = dev.vendorId === SONY && (DS4.includes(dev.productId) || DS5.includes(dev.productId)), nin = dev.vendorId === NIN && SWP.includes(dev.productId);
+      if (!sony && !nin || H2.list.some((h2) => h2.dev === dev)) return null;
+      if (!(dev.collections || []).some((c) => (c.usage === 5 || c.usage === 4) && c.usagePage === 1) && dev.collections && dev.collections.length) return null;
+      if (!dev.opened) await dev.open();
+      const h = { dev, sony, nin, ds5: DS5.includes(dev.productId), bt: null, scale: [1 / 16.4, 1 / 16.4, 1 / 16.4], m: new Motion(), t: 0, st: null, n: 0 };
+      H2.list.push(h);
+      dev.addEventListener("inputreport", (e) => {
+        const q = sony ? parseSony(h.ds5, e.reportId, e.data) : parseSwitch(dev.productId, e.reportId, e.data);
+        if (!q) return;
+        const t = e.timeStamp || performance.now(), dt = h.t ? clamp2((t - h.t) / 1e3, 0, 0.05) : 0;
+        h.t = t;
+        h.n++;
+        h.st = q;
+        if (sony) h.bt = q.bt;
+        h.m.add(sony ? q.gyro.map((v, i) => v * h.scale[i]) : q.gyro.map((v) => v * 0.0702), q.acc, dt);
+      });
+      try {
+        if (sony) {
+          const id = h.ds5 ? 5 : dev.productId === 2976 ? 2 : 2, read = async (r) => {
+            const d2 = await dev.receiveFeatureReport(r);
+            return new DataView(d2.buffer, d2.byteOffset, d2.byteLength);
+          };
+          let usb = true, d = null;
+          if (h.ds5) d = await read(id);
+          else {
+            try {
+              const b = await read(5);
+              if (b.byteLength >= 41) {
+                d = b;
+                usb = false;
+              }
+            } catch (e) {
+            }
+            if (!d) d = await read(2);
+          }
+          if (d && d.byteLength >= 35) h.scale = sonyCal(h.ds5, usb, d);
+        } else {
+          let c = 0;
+          const sub = async (...a) => {
+            await dev.sendReport(1, new Uint8Array([c++ & 15, 0, 1, 64, 64, 0, 1, 64, 64, ...a, ...new Array(Math.max(0, 48 - 9 - a.length)).fill(0)]));
+            await new Promise((r) => setTimeout(r, 60));
+          };
+          for (const u of [2, 4]) {
+            try {
+              const b = new Uint8Array(63);
+              b[0] = u;
+              await dev.sendReport(128, b);
+              await new Promise((r) => setTimeout(r, 60));
+            } catch (e) {
+            }
+          }
+          await sub(64, 1);
+          await sub(3, 48);
+          await sub(72, 1);
+          h.redo = () => sub(64, 1).then(() => sub(3, 48)).catch(() => {
+          });
+        }
+      } catch (e) {
+        console.warn("controller motion setup", e);
+      }
+      pick();
+      X.toast("Gyro ready: " + (h.ds5 ? "DualSense" : sony ? "DualShock 4" : "Switch controller"));
+      paint();
+      return h;
+    }
+    function pick() {
+      P.hid = H2.list.find((h) => h.sony) || H2.list.find((h) => h.dev.productId !== 8198) || H2.list[0] || null;
+    }
+    P.attach = attach;
+    P.drop = (d) => {
+      H2.list = H2.list.filter((h) => h.dev !== d);
+      pick();
+      paint();
+    };
+    P.connect = async () => {
+      if (!P.hidOK()) {
+        X.toast(navigator.hid ? "Gyro is blocked inside this page. Open the game in its own tab." : "Gyro needs Chrome or Edge on a computer");
+        return;
+      }
+      try {
+        const L = await navigator.hid.requestDevice({ filters: [...DS4, ...DS5].map((p) => ({ vendorId: SONY, productId: p })).concat(SWP.map((p) => ({ vendorId: NIN, productId: p }))) });
+        if (!L.length) return;
+        let ok = 0;
+        for (const d of L) if (await attach(d) || H2.list.some((h) => h.dev === d)) ok++;
+        if (!ok) X.toast("That controller has no gyro the game can read");
+      } catch (e) {
+        X.toast("Could not open the controller: " + e.message);
+      }
+      paint();
+    };
+    P.calibrate = () => {
+      const h = P.hid;
+      if (!h) return X.toast("Connect the gyro first");
+      h.m.force = 1;
+      h.m.win.length = 0;
+      X.toast("Put the controller down and keep it still for a second");
+    };
+    if (P.hidOK()) {
+      navigator.hid.getDevices().then((L) => {
+        for (const d of L) attach(d).catch(() => {
+        });
+      }).catch(() => {
+      });
+      navigator.hid.addEventListener("connect", (e) => attach(e.device).catch(() => {
+      }));
+      navigator.hid.addEventListener("disconnect", (e) => P.drop(e.device));
+    }
+    addEventListener("gamepadconnected", (e) => {
+      X.toast("Controller connected");
+      paint();
+    });
+    addEventListener("gamepaddisconnected", (e) => {
+      if (e.gamepad.index === P.idx) {
+        P.idx = -1;
+        release();
+      }
+      paint();
+    });
+    addEventListener("blur", () => release());
+    for (const t of ["keydown", "mousedown"]) addEventListener(t, (e) => {
+      if (e.isTrusted && P.on) {
+        P.on = false;
+        release();
+        X.hud();
+      }
+    }, true);
+    function norm(g) {
+      const b = g.buttons, v = (i) => b[i] ? b[i].value || +b[i].pressed : 0, a = g.axes;
+      if (g.mapping === "standard" || kindOf(g.id) !== "ps") return { ax: [a[0] || 0, a[1] || 0, a[2] || 0, a[3] || 0], b: Array.from({ length: 18 }, (_, i) => v(i)) };
+      const h = a.length > 9 ? Math.round((a[9] + 1) * 3.5) : 8, H4 = HAT[h] || [0, 0, 0, 0];
+      return { ax: [a[0], a[1], a[2], a[5] || 0], b: [v(1), v(2), v(0), v(3), v(4), v(5), v(6), v(7), v(8), v(9), v(10), v(11), ...a.length > 9 ? H4 : [v(14), v(15), v(16), v(17)], v(12), v(13)] };
+    }
+    const busy = (q) => q.b.some((v) => v > 0.4) || q.ax.some((v) => Math.abs(v) > 0.45);
+    function snap() {
+      let L = [];
+      try {
+        L = [...navigator.getGamepads ? navigator.getGamepads() : []].filter((g) => g && g.connected && g.buttons.length >= 6);
+      } catch (e) {
+      }
+      const h = P.hid, raw = h && h.st && performance.now() - h.t < 1500 && (h.sony || !L.some((g) => kindOf(g.id) === "switch"));
+      if (raw && h.sony) L = L.filter((g) => kindOf(g.id) !== "ps");
+      P.connected = L.length > 0 || !!raw;
+      let best = null;
+      for (const g of L) {
+        const q = norm(g);
+        q.g = g;
+        q.name = kindOf(g.id);
+        q.idx = g.index;
+        if (busy(q) && g.index !== P.idx) {
+          best = q;
+          break;
+        }
+        if (g.index === P.idx) best = q;
+      }
+      if (raw) {
+        const q = { ...h.st, name: h.sony ? "ps" : "switch", idx: 99, g: null };
+        if (!best || busy(q) || P.idx === 99 && !busy(best)) best = q;
+      }
+      if (!best && L[0]) {
+        best = norm(L[0]);
+        best.g = L[0];
+        best.name = kindOf(L[0].id);
+        best.idx = L[0].index;
+      }
+      return best;
+    }
+    function release() {
+      P.f = P.r = P.mag = 0;
+      run = false;
+      ramp = 0;
+      const k = X.keys;
+      if (prev[B.A] > 0.5) k.Space = false;
+      if (prev[B.B] > 0.5) k.KeyC = false;
+      k.ShiftLeft = k.ShiftLeft && !P.sprinting;
+      P.sprinting = false;
+      if (fireOn) S.trigger = false;
+      if (adsOn) X.setAds(false);
+      fireOn = adsOn = false;
+      prev.fill(0);
+      if (P.hid) P.hid.m.take();
+    }
+    P.release = release;
+    P.poll = (dt) => {
+      const now = performance.now(), q = document.hasFocus() || P.test ? snap() : null;
+      if (!q) {
+        if (P.f || P.r || fireOn || adsOn) release();
+        haptics(now);
+        return;
+      }
+      gp = q.g;
+      if (busy(q) && (!P.on || P.idx !== q.idx || P.name !== q.name)) {
+        P.on = true;
+        P.idx = q.idx;
+        P.name = q.name;
+        X.audio();
+        X.hud();
+        paint();
+      }
+      if (!P.on) {
+        prev.set(q.b);
+        if (P.hid) P.hid.m.take();
+        return;
+      }
+      const b = q.b.slice();
+      if (C2.swap) {
+        [b[4], b[6]] = [b[6], b[4]];
+        [b[5], b[7]] = [b[7], b[5]];
+      }
+      const hit = (i) => b[i] > 0.5 && prev[i] <= 0.5, up = (i) => b[i] <= 0.5 && prev[i] > 0.5, held = (i) => b[i] > 0.5, k = X.keys;
+      if (hit(B.START)) toggle(!P.menu);
+      if (P.menu) {
+        menuInput(hit, q);
+        if (P.hid) P.hid.m.take();
+        prev.set(b);
+        haptics(now);
+        return;
+      }
+      if (X.blocked()) {
+        release();
+        prev.set(b);
+        haptics(now);
+        return;
+      }
+      const [mx, my, mm] = stick(q.ax[0], q.ax[1], C2.dead), was = P.mag;
+      if (mm > 0) {
+        const a = Math.round(Math.atan2(mx, -my) / (Math.PI / 4));
+        P.f = [1, 1, 0, -1, -1, -1, 0, 1][(a + 8) % 8];
+        P.r = [0, 1, 1, 1, 0, -1, -1, -1][(a + 8) % 8];
+        P.vx = mx / mm;
+        P.vy = -my / mm;
+        P.mag = mm;
+        if (was < 0.3 && mm > 0.6) X.lurch();
+        if (P.mag <= 0.3) P.mag = Math.max(P.mag, 0.2);
+      } else {
+        P.f = P.r = P.mag = 0;
+      }
+      if (hit(B.L3)) run = !run;
+      if (run && (-my < 0.45 || adsOn)) run = false;
+      if (run !== !!P.sprinting) {
+        P.sprinting = run;
+        k.ShiftLeft = run;
+      }
+      if (S.dead) {
+        if (hit(B.X) || hit(B.A)) X.die();
+        prev.set(b);
+        haptics(now);
+        return;
+      }
+      if (hit(B.A)) {
+        k.Space = true;
+        X.jump();
+      }
+      if (up(B.A)) k.Space = false;
+      if (hit(B.B)) {
+        k.KeyC = true;
+        X.crouch();
+      }
+      if (up(B.B)) k.KeyC = false;
+      if (hit(B.X)) X.reload();
+      if (hit(B.Y)) X.view();
+      if (hit(B.R3)) X.inspect();
+      if (hit(B.LB)) X.gun(-1);
+      if (hit(B.RB)) X.gun(1);
+      if (hit(B.BACK)) X.hero();
+      if (S.ads) {
+        if (hit(B.UP)) X.zoom(1);
+        if (hit(B.DOWN)) X.zoom(-1);
+      }
+      if (hit(B.LEFT)) X.gun(-10);
+      if (hit(B.RIGHT)) X.gun(10);
+      const lt = b[B.LT] > (adsOn ? 0.2 : 0.35), rt = b[B.RT] > (fireOn ? 0.2 : 0.35);
+      if (lt && !adsOn) {
+        run = false;
+        P.sprinting = false;
+        k.ShiftLeft = false;
+        X.unsprint();
+      }
+      if (lt && !S.ads) X.setAds(true);
+      if (!lt && adsOn) X.setAds(false);
+      adsOn = lt;
+      if (rt && !fireOn) {
+        S.trigger = true;
+        X.fire();
+      }
+      if (!rt && fireOn) S.trigger = false;
+      fireOn = rt;
+      const [lx, ly, lm] = stick(q.ax[2], q.ax[3], C2.dead, 1.8);
+      ramp = lm > 0.92 ? Math.min(1, ramp + dt / 0.35) : 0;
+      const zk = X.lookK(), as = S.ads ? C2.ads : 1, slow = C2.assist && lm > 0 && X.over() ? 0.55 : 1, v = C2.look * 42 * as * zk * slow * dt * DEG2;
+      let yaw = -lx * v * (1 + (S.ads ? 0.15 : 0.55) * ramp), pit = -ly * v * C2.vert * (C2.invert ? -1 : 1);
+      if (P.hid) {
+        const g = P.hid.m.take(), on3 = C2.gyro === "always" || C2.gyro === "aim" && S.ads;
+        if (on3 && !held(B.TOUCH)) {
+          yaw += g[0] * DEG2 * C2.gsens * zk;
+          pit += g[1] * DEG2 * C2.gsens * zk * (C2.ginv ? -1 : 1);
+        }
+        if (P.hid.redo && performance.now() - P.hid.t > 2500 && now - (P.hid.rt || 0) > 3e3) {
+          P.hid.rt = now;
+          P.hid.redo();
+        }
+      }
+      if (yaw || pit) X.look(yaw, pit);
+      prev.set(b);
+      haptics(now);
+    };
+    let el = null, btn = null, sel = 0, rep = 0;
+    const pct = (v) => Math.round(v * 100) + "%", on2 = (v) => v ? "On" : "Off";
+    const ROW = [
+      ["look", "Look speed", 1, 12, 0.5, (v) => v.toFixed(1)],
+      ["vert", "Up / down speed", 0.3, 1.2, 0.05, pct],
+      ["ads", "Look speed while aiming", 0.3, 1.5, 0.05, pct],
+      ["invert", "Invert up / down", on2],
+      ["dead", "Stick dead zone", 0.02, 0.3, 0.01, pct],
+      ["assist", "Slow down over targets", on2],
+      ["swap", "Swap bumpers and triggers", on2],
+      ["vib", "Vibration", 0, 1.5, 0.1, (v) => v ? pct(v) : "Off"],
+      ["gyro", "Gyro aiming", ["off", "aim", "always"], { off: "Off", aim: "While aiming", always: "Always" }],
+      ["gsens", "Gyro speed", 0.5, 10, 0.5, (v) => v.toFixed(1) + "x"],
+      ["ginv", "Invert gyro up / down", on2]
+    ];
+    const change = (i, d) => {
+      const r = ROW[i], k = r[0];
+      if (typeof r[2] === "function") C2[k] = !C2[k];
+      else if (Array.isArray(r[2])) C2[k] = r[2][(r[2].indexOf(C2[k]) + d + r[2].length) % r[2].length];
+      else C2[k] = +clamp2(C2[k] + d * r[4], r[2], r[3]).toFixed(3);
+      save();
+      if (k === "vib") {
+        Q2.length = 0;
+        P.pulse(0.7, 0.7, 220);
+      }
+      paint();
+    };
+    const val = (r) => typeof r[2] === "function" ? r[2](C2[r[0]]) : Array.isArray(r[2]) ? r[3][C2[r[0]]] : r[5](C2[r[0]]);
+    P.help = () => {
+      const L = LABEL[P.name], s = (i) => L[C2.swap ? { 4: 6, 6: 4, 5: 7, 7: 5 }[i] ?? i : i];
+      return `Left stick move \xB7 Right stick look \xB7 ${s(7)} fire \xB7 ${s(6)} aim \xB7 ${L[2]} reload \xB7 ${L[0]} jump, again in the air: FLY (hold) \xB7 ${L[1]} crouch / slide \xB7 ${L[10]} sprint \xB7 ${s(4)} / ${s(5)} weapon \xB7 D-pad left / right: 10 weapons \xB7 D-pad up / down while aiming: zoom \xB7 ${L[3]} first / third person \xB7 ${L[11]} inspect \xB7 ${L[8]} character \xB7 ${L[9]} controller settings`;
+    };
+    function build() {
+      el = document.createElement("div");
+      el.id = "pad";
+      el.style.cssText = "display:none;position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(460px,calc(100% - 32px));max-height:calc(100% - 32px);overflow:auto;background:#0b0d10f2;border:1px solid #ffd27a55;border-radius:8px;padding:14px;box-sizing:border-box;z-index:12";
+      document.body.append(el);
+      for (const t of ["mousedown", "wheel", "keydown", "keyup"]) el.addEventListener(t, (e) => {
+        if (e.code === "Escape") toggle(false);
+        e.stopPropagation();
+      });
+      el.addEventListener("click", (e) => {
+        const t = e.target.closest("[data-i],[data-a]");
+        if (!t) return;
+        if (t.dataset.a) return { x: () => toggle(false), g: P.connect, c: P.calibrate, r: () => {
+          Object.assign(C2, DEF);
+          save();
+          paint();
+        } }[t.dataset.a]();
+        sel = +t.dataset.i;
+        change(sel, +t.dataset.d);
+      });
+    }
+    function paint() {
+      if (btn) btn.textContent = P.connected || P.on ? "CONTROLLER: " + { xbox: "XBOX / PC", ps: "PLAYSTATION", switch: "SWITCH" }[P.name] : "CONTROLLER";
+      if (!el || !P.menu) return;
+      const bs = "background:#22272e;color:#dfe6ea;border:1px solid #3a414a;border-radius:4px;padding:5px 10px;font:inherit;cursor:pointer", n = ROW.length, act = [["g", P.hid ? "Gyro connected" : "Connect gyro"], ["c", "Calibrate gyro"], ["r", "Reset settings"], ["x", "Close"]];
+      el.innerHTML = `<b style="font-size:16px;color:#ffd27a">Controller</b><div style="opacity:.75;margin:4px 0 10px">${P.connected ? P.on ? "In use" : "Connected, press any button" : "Plug in or pair a controller, then press any button"}. ${P.hid ? "Gyro is on." : P.hidOK() ? "Gyro works on PlayStation and Switch controllers: click Connect gyro and choose yours. Xbox controllers have no gyro." : navigator.hid ? "Gyro is blocked here. Open the game in its own tab." : "Gyro needs Chrome or Edge on a computer."}</div>` + ROW.map((r, i) => `<div style="display:flex;align-items:center;gap:6px;padding:3px 6px;border-radius:4px;${sel === i ? "background:#ffd27a22" : ""}"><span style="flex:1">${r[1]}</span><button style="${bs}" data-i="${i}" data-d="-1" aria-label="${r[1]} down">\u2039</button><span style="width:104px;text-align:center">${val(r)}</span><button style="${bs}" data-i="${i}" data-d="1" aria-label="${r[1]} up">\u203A</button></div>`).join("") + `<div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:10px">${act.map(([a, t], i) => `<button data-a="${a}" style="${bs}${sel === n + i ? ";outline:2px solid #ffd27a" : ""}">${t}</button>`).join("")}</div><div style="opacity:.7;margin-top:10px">${P.help()}</div>`;
+      const s = el.querySelectorAll("[data-i],[data-a]");
+      if (P.on && s.length) {
+        const t = sel < n ? s[sel * 2] : s[n * 2 + sel - n];
+        if (t) t.scrollIntoView({ block: "nearest" });
+      }
+    }
+    function toggle(show) {
+      if (!el) build();
+      if (show) {
+        release();
+        if (document.pointerLockElement) document.exitPointerLock();
+      }
+      P.menu = show;
+      el.style.display = show ? "block" : "none";
+      paint();
+    }
+    P.toggle = toggle;
+    function menuInput(hit, q) {
+      const n = ROW.length + 4, t = performance.now(), y = q.ax[1], x = q.ax[0], st = Math.abs(y) > 0.6 || Math.abs(x) > 0.6;
+      let dy = +hit(B.DOWN) - +hit(B.UP), dx = +hit(B.RIGHT) - +hit(B.LEFT);
+      if (st && t > rep) {
+        rep = t + 170;
+        if (Math.abs(y) > Math.abs(x)) dy = Math.sign(y);
+        else dx = Math.sign(x);
+      }
+      if (!st) rep = 0;
+      if (hit(B.B)) return toggle(false);
+      if (dy) {
+        sel = (sel + dy + n) % n;
+        paint();
+      }
+      if (sel < ROW.length) {
+        if (dx) change(sel, dx);
+        else if (hit(B.A)) change(sel, 1);
+      } else {
+        if (dx) {
+          sel = clamp2(sel + dx, ROW.length, n - 1);
+          paint();
+        }
+        if (hit(B.A)) [() => P.hid ? 0 : X.toast("Click Connect gyro with the mouse: the browser asks for a real click"), P.calibrate, () => {
+          Object.assign(C2, DEF);
+          save();
+          paint();
+        }, () => toggle(false)][sel - ROW.length]();
+      }
+    }
+    P.button = () => {
+      btn = document.createElement("button");
+      btn.id = "padbtn";
+      btn.style.cssText = "position:fixed;left:16px;top:90px;background:#0009;color:#ffd27a;border:1px solid #ffd27a55;border-radius:6px;padding:7px 12px;font:inherit;cursor:pointer;z-index:4";
+      btn.onclick = (e) => {
+        e.stopPropagation();
+        btn.blur();
+        toggle(!P.menu);
+      };
+      document.body.append(btn);
+      document.addEventListener("pointerlockchange", () => {
+        btn.style.display = document.pointerLockElement ? "none" : "";
+      });
+      paint();
+    };
+    return P;
+  }
+  var clamp2, DEG2, DEF, B, LABEL, SONY, NIN, DS4, DS5, SWP, CRC, HAT, ax8, Motion;
+  var init_pad = __esm({
+    "src/pad.js"() {
+      clamp2 = (v, a, b) => v < a ? a : v > b ? b : v;
+      DEG2 = Math.PI / 180;
+      DEF = { look: 5, vert: 0.7, ads: 0.75, invert: false, dead: 0.1, assist: true, swap: false, vib: 1, gyro: "aim", gsens: 3, ginv: false };
+      B = { A: 0, B: 1, X: 2, Y: 3, LB: 4, RB: 5, LT: 6, RT: 7, BACK: 8, START: 9, L3: 10, R3: 11, UP: 12, DOWN: 13, LEFT: 14, RIGHT: 15, HOME: 16, TOUCH: 17 };
+      LABEL = {
+        xbox: ["A", "B", "X", "Y", "LB", "RB", "LT", "RT", "View", "Menu", "L3", "R3"],
+        ps: ["\u2715", "\u25CB", "\u25A1", "\u25B3", "L1", "R1", "L2", "R2", "Create / Share", "Options", "L3", "R3"],
+        switch: ["B", "A", "Y", "X", "L", "R", "ZL", "ZR", "\u2212", "+", "L stick", "R stick"]
+      };
+      SONY = 1356;
+      NIN = 1406;
+      DS4 = [1476, 2508, 2976];
+      DS5 = [3302, 3570];
+      SWP = [8201, 8198, 8199];
+      CRC = (() => {
+        const t = new Uint32Array(256);
+        for (let i = 0; i < 256; i++) {
+          let c = i;
+          for (let k = 0; k < 8; k++) c = c & 1 ? c >>> 1 ^ 3988292384 : c >>> 1;
+          t[i] = c >>> 0;
+        }
+        return t;
+      })();
+      HAT = [[1, 0, 0, 0], [1, 0, 0, 1], [0, 0, 0, 1], [0, 1, 0, 1], [0, 1, 0, 0], [0, 1, 1, 0], [0, 0, 1, 0], [1, 0, 1, 0]];
+      ax8 = (v) => Math.abs(v - 128) < 3 ? 0 : clamp2((v - 127.5) / 127.5, -1, 1);
+      Motion = class {
+        constructor() {
+          this.bias = [0, 0, 0];
+          this.up = null;
+          this.win = [];
+          this.yaw = this.pitch = 0;
+          this.force = 0;
+          this.n = 0;
+        }
+        add(g, a, dt) {
+          const raw = g.slice();
+          this.n++;
+          const W = this.win;
+          W.push([...raw, ...a, dt]);
+          let T = 0;
+          for (const w2 of W) T += w2[6];
+          while (T - W[0][6] > 0.7 && W.length > 8) T -= W.shift()[6];
+          if (T > 0.6 && this.n % 8 === 0) {
+            let still = true;
+            const m = [0, 0, 0];
+            for (let i = 0; i < 6; i++) {
+              let lo = 1e9, hi = -1e9;
+              for (const w2 of W) {
+                lo = Math.min(lo, w2[i]);
+                hi = Math.max(hi, w2[i]);
+                if (i < 3) m[i] += w2[i] / W.length;
+              }
+              if (hi - lo > (i < 3 ? 1.6 : 0.04)) still = false;
+            }
+            const off = Math.hypot(...m.map((v, i) => v - this.bias[i]));
+            if (still && off < (this.force > 0 ? 15 : this.ok ? 0.8 : 4)) {
+              for (let i = 0; i < 3; i++) this.bias[i] += (m[i] - this.bias[i]) * (this.force > 0 || !this.ok ? 1 : 0.35);
+              this.force = 0;
+              this.ok = true;
+            }
+          }
+          const w = raw.map((v, i) => v - this.bias[i]), al = Math.hypot(...a) || 1;
+          let u = this.up;
+          if (!u) u = this.up = a.map((v) => v / al);
+          const r = w.map((v) => v * DEG2 * dt);
+          let n = [u[0] - (r[1] * u[2] - r[2] * u[1]), u[1] - (r[2] * u[0] - r[0] * u[2]), u[2] - (r[0] * u[1] - r[1] * u[0])];
+          const k = al > 0.7 && al < 1.3 ? Math.min(1, dt * 2) : 0;
+          n = n.map((v, i) => v + (a[i] / al - v) * k);
+          const nl = Math.hypot(...n) || 1;
+          this.up = n.map((v) => v / nl);
+          const wy = w[1] * this.up[1] + w[2] * this.up[2], yaw = Math.sign(wy) * Math.min(Math.abs(wy) * 1.41, Math.hypot(w[1], w[2])), mag = Math.hypot(yaw, w[0]), t = mag < 2.5 ? mag / 2.5 : 1;
+          this.yaw += yaw * t * dt;
+          this.pitch += w[0] * t * dt;
+        }
+        take() {
+          const r = [this.yaw, this.pitch];
+          this.yaw = this.pitch = 0;
+          return r;
+        }
+      };
+    }
+  });
+
   // src/anim.js
   var require_anim = __commonJS({
     "src/anim.js"() {
@@ -59263,16 +59976,17 @@ void main(){ float d = texture2D(tD, v).x; if (d >= .999999) { gl_FragColor = ve
       init_belt();
       init_post();
       init_heroes();
+      init_pad();
       var fp = null;
       var BUILD = typeof __BUILD__ !== "undefined" ? __BUILD__ : document.currentScript && (/v=(\w+)/.exec(document.currentScript.src) || [])[1] || Date.now();
       function frontOnly(g) {
         if (!g.index) return;
-        const p = g.attributes.position, ix = g.index.array, A = new Vector3(), B = new Vector3(), C2 = new Vector3(), N = [], sum = new Vector3();
+        const p = g.attributes.position, ix = g.index.array, A = new Vector3(), B2 = new Vector3(), C2 = new Vector3(), N = [], sum = new Vector3();
         for (let i = 0; i < ix.length; i += 3) {
           A.fromBufferAttribute(p, ix[i]);
-          B.fromBufferAttribute(p, ix[i + 1]).sub(A);
+          B2.fromBufferAttribute(p, ix[i + 1]).sub(A);
           C2.fromBufferAttribute(p, ix[i + 2]).sub(A);
-          const n = B.cross(C2).clone();
+          const n = B2.cross(C2).clone();
           N.push(n);
           sum.add(n);
         }
@@ -59843,7 +60557,7 @@ void main(){ float d = texture2D(tD, v).x; if (d >= .999999) { gl_FragColor = ve
       var STREAM = 0;
       var gunReady = (g) => !LAZY[g] || LAZY[g].on;
       async function tangentsOf(G2) {
-        const ix = G2.index.array, P = G2.attributes.position.array, N = G2.attributes.normal.array, U = G2.attributes.uv.array, n = P.length / 3, A = new Float32Array(n * 3), B = new Float32Array(n * 3), T = new Int8Array(n * 4);
+        const ix = G2.index.array, P = G2.attributes.position.array, N = G2.attributes.normal.array, U = G2.attributes.uv.array, n = P.length / 3, A = new Float32Array(n * 3), B2 = new Float32Array(n * 3), T = new Int8Array(n * 4);
         let t0 = performance.now();
         for (let i = 0; i < ix.length; i += 3) {
           const a = ix[i], b = ix[i + 1], c = ix[i + 2], a3 = a * 3, b3 = b * 3, c3 = c * 3;
@@ -59856,9 +60570,9 @@ void main(){ float d = texture2D(tD, v).x; if (d >= .999999) { gl_FragColor = ve
             A[v] += sx;
             A[v + 1] += sy;
             A[v + 2] += sz;
-            B[v] += tx;
-            B[v + 1] += ty;
-            B[v + 2] += tz;
+            B2[v] += tx;
+            B2[v + 1] += ty;
+            B2[v + 2] += tz;
           }
           if ((i & 8190) === 0 && performance.now() - t0 > 5) {
             await tick0();
@@ -59873,7 +60587,7 @@ void main(){ float d = texture2D(tD, v).x; if (d >= .999999) { gl_FragColor = ve
             T[i * 4] = 127;
             T[i * 4 + 3] = 127;
           } else {
-            const w = (ny * az - nz * ay) * B[k] + (nz * ax - nx * az) * B[k + 1] + (nx * ay - ny * ax) * B[k + 2];
+            const w = (ny * az - nz * ay) * B2[k] + (nz * ax - nx * az) * B2[k + 1] + (nx * ay - ny * ax) * B2[k + 2];
             T[i * 4] = x / l * 127;
             T[i * 4 + 1] = y / l * 127;
             T[i * 4 + 2] = z / l * 127;
@@ -60795,7 +61509,7 @@ void main(){ float d = texture2D(tD, v).x; if (d >= .999999) { gl_FragColor = ve
       function computeGrabs() {
         const v = new Vector3(), sp = new Vector3();
         for (const g of ORDER) for (const kind of ["equip", "unequip"]) {
-          const [n, ts] = PG[g]?.[kind] || DEF[K(g)][kind], key = n + (ts < 0 ? "-" : "+");
+          const [n, ts] = PG[g]?.[kind] || DEF2[K(g)][kind], key = n + (ts < 0 ? "-" : "+");
           if (key in GRAB) continue;
           const a = mixer.clipAction(clips[n]);
           a.reset().play();
@@ -60831,6 +61545,7 @@ void main(){ float d = texture2D(tD, v).x; if (d >= .999999) { gl_FragColor = ve
         S.reachW = S.drawing ? ramp(p, pg - 0.2, pg - 0.04) - ramp(p, pg + 0.04, pg + 0.2) : ramp(p, pg - 0.2, pg - 0.04) - ramp(p, pg + 0.04, pg + 0.2);
         return S.drawing ? p >= pg ? 1 : 0 : p < pg ? 1 : 0;
       }
+      var PAD = null;
       var _hp = new Vector3();
       var _hq = new Quaternion();
       function placeHolstered() {
@@ -61279,18 +61994,18 @@ void main(){ float d = texture2D(tD, v).x; if (d >= .999999) { gl_FragColor = ve
       function drumFill(name) {
         const v = new Vector3();
         for (const { src, g, m, bx } of LAZY[name].drum || []) {
-          const c = bx.getCenter(new Vector3()), z = bx.getSize(new Vector3()), R4 = Math.max(z.y, z.z) / 2 + 15e-4, hx = z.x / 2 + 15e-4, ix = src.index.array, P = src.attributes.position, inD = new Uint8Array(P.count), A = [], B = [];
+          const c = bx.getCenter(new Vector3()), z = bx.getSize(new Vector3()), R4 = Math.max(z.y, z.z) / 2 + 15e-4, hx = z.x / 2 + 15e-4, ix = src.index.array, P = src.attributes.position, inD = new Uint8Array(P.count), A = [], B2 = [];
           for (let i = 0; i < P.count; i++) {
             v.fromBufferAttribute(P, i).applyMatrix4(m);
             inD[i] = Math.abs(v.x - c.x) <= hx && Math.hypot(v.y - c.y, v.z - c.z) <= R4 ? 1 : 0;
           }
-          for (let i = 0; i < ix.length; i += 3) (inD[ix[i]] && inD[ix[i + 1]] && inD[ix[i + 2]] ? A : B).push(ix[i], ix[i + 1], ix[i + 2]);
-          (window.__DRUMGLOW = window.__DRUMGLOW || {})[name] = [A.length / 3, B.length / 3];
+          for (let i = 0; i < ix.length; i += 3) (inD[ix[i]] && inD[ix[i + 1]] && inD[ix[i + 2]] ? A : B2).push(ix[i], ix[i + 1], ix[i + 2]);
+          (window.__DRUMGLOW = window.__DRUMGLOW || {})[name] = [A.length / 3, B2.length / 3];
           if (!A.length) continue;
           g.dispose();
           for (const k in src.attributes) g.setAttribute(k, src.attributes[k]);
           g.setIndex(A);
-          src.setIndex(B);
+          src.setIndex(B2);
         }
       }
       function drumDrop(name) {
@@ -61371,7 +62086,7 @@ void main(){ float d = texture2D(tD, v).x; if (d >= .999999) { gl_FragColor = ve
           r.add(vm);
           bones[vm.name] = vm;
         }
-        const B = GRIPS[cfg.base], L = new Matrix4().fromArray(B.L);
+        const B2 = GRIPS[cfg.base], L = new Matrix4().fromArray(B2.L);
         if (cfg.lt) {
           const t = bl(...cfg.lt);
           L.elements[13] = t.y;
@@ -61385,7 +62100,7 @@ void main(){ float d = texture2D(tD, v).x; if (d >= .999999) { gl_FragColor = ve
           L.elements[13] += cfg.ltf[1];
           L.elements[14] += cfg.ltf[2];
         }
-        GRIPS[name] = { L: L.toArray(), rootLocal: B.rootLocal, F: B.F };
+        GRIPS[name] = { L: L.toArray(), rootLocal: B2.rootLocal, F: B2.F };
         if (cfg.lh) handleGrip(name, cfg.lh, bl);
       }
       function handleGrip(name, h, bl) {
@@ -61417,7 +62132,7 @@ void main(){ float d = texture2D(tD, v).x; if (d >= .999999) { gl_FragColor = ve
           }
           F[N] = Q2().map((k) => k.toArray());
         }
-        const T0 = ((B) => B.map((k) => new Quaternion(...k)))(GRIPS[name].F.Thumb);
+        const T0 = ((B2) => B2.map((k) => new Quaternion(...k)))(GRIPS[name].F.Thumb);
         let best = [1e9];
         for (let a = -0.9; a <= 0.91; a += 0.15) for (let b = -0.9; b <= 0.91; b += 0.15) for (let e = -0.6; e <= 0.91; e += 0.15) {
           const Q2 = [T0[0].clone().multiply(QA(X, a)).multiply(QA(Z, b)), T0[1].clone().multiply(QA(X, e)), T0[2].clone().multiply(QA(X, e))], p = chain("Thumb", Q2);
@@ -61583,12 +62298,12 @@ void main(){ float d = texture2D(tD, v).x; if (d >= .999999) { gl_FragColor = ve
         O = Math.min(O, 1);
         for (const [a, e] of W) a.setEffectiveWeight(e.g === "full" ? e.w : e.g === "one" ? e.w * (1 - F) : e.g === "lo" ? sl ? e.w / sl * (1 - F) : 0 : su ? e.w / su * (1 - F) * (1 - O) : 0);
       }
-      function playUpper(name, fade = 0.15, once = false, clamp2 = false) {
+      function playUpper(name, fade = 0.15, once = false, clamp3 = false) {
         const a = mixer.clipAction(upper(name)), rate = 3 / Math.max(fade, 0.03);
         if (S.one && S.one !== a && W.get(S.one)) Object.assign(W.get(S.one), { t: 0, rate });
         a.reset();
         a.setLoop(once ? LoopOnce : LoopRepeat, Infinity);
-        a.clampWhenFinished = clamp2;
+        a.clampWhenFinished = clamp3;
         a.timeScale = 1;
         a.play();
         W.set(a, Object.assign(W.get(a) || { w: 0 }, { g: "one", t: 1, rate }));
@@ -61622,7 +62337,7 @@ void main(){ float d = texture2D(tD, v).x; if (d >= .999999) { gl_FragColor = ve
         revolver: { idle: "mx_revolver_idle", equip: ["mx_revolver_holster", -2.6], unequip: ["mx_revolver_holster", 2.6] }
       };
       for (const g of ORDER) if (GUNS[g].base && PG[GUNS[g].base]) PG[g] = PG[GUNS[g].base];
-      var DEF = { rifle: { equip: ["mx_rifle_equip", 1.4], unequip: ["mx_rifle_unequip", 1.6] }, pistol: { equip: ["mx_pistol_equip", 1.4], unequip: ["mx_pistol_equip", -1.6] } };
+      var DEF2 = { rifle: { equip: ["mx_rifle_equip", 1.4], unequip: ["mx_rifle_unequip", 1.6] }, pistol: { equip: ["mx_pistol_equip", 1.4], unequip: ["mx_pistol_equip", -1.6] } };
       var HEAVY = /* @__PURE__ */ new Set(["sniper", "charge", "trusted", "peb", "amr", "cgs", "lch", "fam"]);
       PG.cqc = PG.revolver;
       function drawTime(g) {
@@ -61630,7 +62345,7 @@ void main(){ float d = texture2D(tD, v).x; if (d >= .999999) { gl_FragColor = ve
       }
       window.__drawTime = drawTime;
       function playMove(g, kind, fade) {
-        const [n, ts] = PG[g]?.[kind] || DEF[K(g)][kind];
+        const [n, ts] = PG[g]?.[kind] || DEF2[K(g)][kind];
         const u = playUpper(n, fade, true, true);
         if (ts < 0) u.time = u.getClip().duration;
         u.timeScale = ts;
@@ -61684,10 +62399,10 @@ void main(){ float d = texture2D(tD, v).x; if (d >= .999999) { gl_FragColor = ve
         mx_pistol_run: 3.07,
         mx_rifle_sprint: 4.04
       };
-      function four(f, r, F, B, L, R4) {
+      function four(f, r, F, B2, L, R4) {
         const s = [];
         if (f > 0) s.push([F, f]);
-        if (f < 0) s.push([B, -f]);
+        if (f < 0) s.push([B2, -f]);
         if (r > 0) s.push([R4, r]);
         if (r < 0) s.push([L, -r]);
         const t = s.reduce((a, x) => a + x[1], 0);
@@ -61828,7 +62543,7 @@ void main(){ float d = texture2D(tD, v).x; if (d >= .999999) { gl_FragColor = ve
       S.vel = new Vector3();
       S.phase = 0;
       function moveDir() {
-        const f = (keys.KeyW ? 1 : 0) - (keys.KeyS ? 1 : 0), r = (keys.KeyD ? 1 : 0) - (keys.KeyA ? 1 : 0);
+        const A = moveAxes(), f = A[2], r = A[3];
         const v = new Vector3(Math.sin(S.yaw) * f - Math.cos(S.yaw) * r, 0, Math.cos(S.yaw) * f + Math.sin(S.yaw) * r);
         return v.lengthSq() ? v.normalize() : null;
       }
@@ -62026,6 +62741,7 @@ void main(){ float d = texture2D(tD, v).x; if (d >= .999999) { gl_FragColor = ve
             const hard = Math.min(1, fell / 13);
             sfxMove("land", 0.45 + 0.85 * hard, 1.08 - 0.2 * hard);
             FEEL.land(fell);
+            PAD.land(fell);
             S.landK = MathUtils.clamp(fell / 10, 0.3, 1);
             S.landAt = S.time;
             S.fatigue = !!S.jumped;
@@ -62075,7 +62791,7 @@ void main(){ float d = texture2D(tD, v).x; if (d >= .999999) { gl_FragColor = ve
             if (Math.abs(st) > 0.03 && Math.abs(st) < 0.6) S.stepY = MathUtils.clamp((S.stepY || 0) - st, -0.6, 0.6);
             man.position.y = g;
           }
-        } else if (hit && keys.KeyW && !S.dead) {
+        } else if (hit && (keys.KeyW || PAD && PAD.f > 0) && !S.dead) {
           const fwd = new Vector3(Math.sin(S.yaw), 0, Math.cos(S.yaw)), facing = -fwd.dot(hit.n), rel = hit.b.max.y - man.position.y;
           if (facing > 0.7) {
             if (rel <= MV.mantleReach && rel > MV.step) startMantle(hit);
@@ -62172,6 +62888,10 @@ void main(){ float d = texture2D(tD, v).x; if (d >= .999999) { gl_FragColor = ve
         sfxMove("jump", 1.1, 0.95);
         sfxMove("land", 0.5, 1.2);
         FFX.kick(man.position, n);
+      }
+      function moveAxes() {
+        const f = (keys.KeyW ? 1 : 0) - (keys.KeyS ? 1 : 0), r = (keys.KeyD ? 1 : 0) - (keys.KeyA ? 1 : 0);
+        return f || r || !PAD || !PAD.mag ? [f, r, f, r, 1] : [PAD.f, PAD.r, PAD.vy, PAD.vx, PAD.mag];
       }
       function lurch() {
         const t = S.time - (S.jumpT ?? -9), sp = hsp();
@@ -62639,9 +63359,9 @@ void main(){ float d = texture2D(tD, v).x; if (d >= .999999) { gl_FragColor = ve
       window.__BAL = BAL;
       var adsAmt = () => S.fp && window.__fp && window.__fp.state ? window.__fp.state.ads : S.ads ? 1 : 0;
       function coneDeg(g) {
-        const B = BAL[gunCls(g)] || BAL.ar, sp = hsp(), m = Math.min(1.5, sp / MV.sprint);
-        const hip = B[2] * (1 + m * 0.7 + (S.airborne ? 0.9 : 0) - (S.crouch ? 0.2 : 0)) * (1 + (S.bloom || 0) * 0.5);
-        const ad = B[3] * (1 + (S.airborne ? 2 : 0) + m);
+        const B2 = BAL[gunCls(g)] || BAL.ar, sp = hsp(), m = Math.min(1.5, sp / MV.sprint);
+        const hip = B2[2] * (1 + m * 0.7 + (S.airborne ? 0.9 : 0) - (S.crouch ? 0.2 : 0)) * (1 + (S.bloom || 0) * 0.5);
+        const ad = B2[3] * (1 + (S.airborne ? 2 : 0) + m);
         return hip + (ad - hip) * adsAmt();
       }
       function dirAt(f, deg, th) {
@@ -62683,11 +63403,11 @@ void main(){ float d = texture2D(tD, v).x; if (d >= .999999) { gl_FragColor = ve
         return { point: p, t: 2, h: null };
       }
       function kickAim(g) {
-        const B = BAL[gunCls(g)] || BAL.ar;
-        if (S.time - (S.sprayT ?? -9) > B[7] + (RATE[g] || 0.1)) S.sprayN = 0;
+        const B2 = BAL[gunCls(g)] || BAL.ar;
+        if (S.time - (S.sprayT ?? -9) > B2[7] + (RATE[g] || 0.1)) S.sprayN = 0;
         S.sprayT = S.time;
         const n = S.sprayN++;
-        const up = B[4] * (n < 4 ? 1.25 : 0.85) * (0.92 + Math.random() * 0.16), side = B[5] * Math.sin(n / B[6] * Math.PI * 2 + 0.6) * (n < 2 ? 0.3 : 1) + B[5] * 0.2 * (Math.random() * 2 - 1);
+        const up = B2[4] * (n < 4 ? 1.25 : 0.85) * (0.92 + Math.random() * 0.16), side = B2[5] * Math.sin(n / B2[6] * Math.PI * 2 + 0.6) * (n < 2 ? 0.3 : 1) + B2[5] * 0.2 * (Math.random() * 2 - 1);
         S.pitch = MathUtils.clamp(S.pitch + up * Math.PI / 180, -0.6, 0.6);
         S.yaw -= side * Math.PI / 180;
         S.bloom = Math.min(1, (S.bloom || 0) + 0.15);
@@ -63479,26 +64199,26 @@ void main(){ float d = texture2D(tD, v).x; if (d >= .999999) { gl_FragColor = ve
       }
       function stepSolars(dt) {
         for (let i = solars.length - 1; i >= 0; i--) {
-          const B = solars[i];
-          B.t += dt;
-          const u = Math.min(1, B.t / B.T);
-          B.sp.position.lerpVectors(B.a, B.end, u);
-          B.sp.position.y += Math.sin(u * Math.PI) * 0.12;
-          B.sp.material.rotation += dt * 9;
-          B.sp.scale.setScalar(0.3 + Math.random() * 0.12);
-          B.trailT -= dt;
-          if (B.trailT <= 0) {
-            B.trailT = 0.02;
-            spark(B.sp.position.clone(), v2.set(Math.random() - 0.5, -0.3, Math.random() - 0.5).normalize(), SOLAR[B.g][Math.random() * 3 | 0]);
+          const B2 = solars[i];
+          B2.t += dt;
+          const u = Math.min(1, B2.t / B2.T);
+          B2.sp.position.lerpVectors(B2.a, B2.end, u);
+          B2.sp.position.y += Math.sin(u * Math.PI) * 0.12;
+          B2.sp.material.rotation += dt * 9;
+          B2.sp.scale.setScalar(0.3 + Math.random() * 0.12);
+          B2.trailT -= dt;
+          if (B2.trailT <= 0) {
+            B2.trailT = 0.02;
+            spark(B2.sp.position.clone(), v2.set(Math.random() - 0.5, -0.3, Math.random() - 0.5).normalize(), SOLAR[B2.g][Math.random() * 3 | 0]);
           }
           if (u >= 1) {
-            scene.remove(B.sp);
-            B.sp.material.dispose();
+            scene.remove(B2.sp);
+            B2.sp.material.dispose();
             solars.splice(i, 1);
-            solarBurst(B.g, B.end);
+            solarBurst(B2.g, B2.end);
             if (S.time - (S.solB || -9) > 0.12) {
               S.solB = S.time;
-              blast(B.end, B.g, 0.5, { quiet: 1 });
+              blast(B2.end, B2.g, 0.5, { quiet: 1 });
             }
           }
         }
@@ -63807,7 +64527,11 @@ void main(){ float d = texture2D(tD, v).x; if (d >= .999999) { gl_FragColor = ve
         }
         BOOM.blast(p, K2, o);
         const R4 = 14 + 6 * K2;
-        if (d < R4) shakeBlast((1 - d / R4) * Math.min(1.3, 0.5 + 0.5 * K2));
+        if (d < R4) {
+          const kk = (1 - d / R4) * Math.min(1.3, 0.5 + 0.5 * K2);
+          shakeBlast(kk);
+          PAD.boom(kk);
+        }
       }
       window.__blast = blast;
       window.__sfxQA = { sfx: sfx2, sfxGun, sfxBoom };
@@ -63883,6 +64607,7 @@ void main(){ float d = texture2D(tD, v).x; if (d >= .999999) { gl_FragColor = ve
       }
       function shot(g) {
         shot0(g);
+        PAD.shot(gunCls(g), !!FLAME[g]);
         if (window.__shotHook) window.__shotHook(g);
       }
       function shot0(g) {
@@ -63913,7 +64638,7 @@ void main(){ float d = texture2D(tD, v).x; if (d >= .999999) { gl_FragColor = ve
         if (EJECT_EVERY(g)) casing(g);
         camera.updateMatrixWorld();
         const o = camera.getWorldPosition(new Vector3()), fwd = camera.getWorldDirection(new Vector3());
-        const cl2 = gunCls(g), B = BAL[cl2] || BAL.ar, shotgun = cl2 === "pump" || g === "shotgun" || g === "defender";
+        const cl2 = gunCls(g), B2 = BAL[cl2] || BAL.ar, shotgun = cl2 === "pump" || g === "shotgun" || g === "defender";
         if (cfg.beam) {
           ray.set(o, dirAt(fwd, coneDeg(g) * Math.sqrt(Math.random()), Math.random() * 6.283));
           const h = ray.intersectObjects(targets, false)[0];
@@ -63927,7 +64652,7 @@ void main(){ float d = texture2D(tD, v).x; if (d >= .999999) { gl_FragColor = ve
         const n = shotgun ? 9 : 1, R4 = [];
         for (let i = 0; i < n; i++) {
           const d = shotgun ? dirAt(fwd, i ? 3.2 - 1 * adsAmt() : 0, (i - 1) / 8 * 6.283) : dirAt(fwd, coneDeg(g) * Math.sqrt(Math.random()), Math.random() * 6.283);
-          R4.push(flight(o, d, B[0] * HU, B[1]));
+          R4.push(flight(o, d, B2[0] * HU, B2[1]));
         }
         if (SOLAR[g]) {
           const a0 = beamStart(g, new Vector3());
@@ -64073,6 +64798,63 @@ void main(){ float d = texture2D(tD, v).x; if (d >= .999999) { gl_FragColor = ve
         sfx(k);
       }
       var keys = {};
+      function crouchTap() {
+        if (S.move === "slide") {
+          S.move = "normal";
+          S.crouch = false;
+        } else if (!S.airborne && hsp() >= MV.slideMin * 0.97) startSlide();
+        else if (S.move === "normal" && !S.airborne) S.crouch = !S.crouch;
+      }
+      var wake = () => {
+        if (AC2 && AC2.state === "suspended") AC2.resume().catch(() => {
+        });
+      };
+      for (const t of ["mousedown", "keydown"]) addEventListener(t, wake, true);
+      var gunStep = (n) => {
+        if (ORDER.length) equip(ORDER[(ORDER.indexOf(S.loadWant || S.want || S.gun) + n + ORDER.length * 2) % ORDER.length]);
+      };
+      PAD = window.__pad = createPad({
+        S,
+        keys,
+        toast: (t) => toast(t),
+        hud: () => hud(),
+        lurch,
+        jump,
+        fire,
+        reload,
+        die,
+        setAds,
+        zoom: zoomStep,
+        gun: gunStep,
+        crouch: crouchTap,
+        lookK,
+        over: () => _xhOver,
+        hero: () => HERO && HERO.next(),
+        audio: () => {
+          if (!AC2) {
+            AC2 = audioStart();
+            music.start(AC2);
+          }
+          wake();
+        },
+        view: () => {
+          S.fp = !S.fp;
+          if (!S.fp && fp) fp.hide();
+        },
+        inspect: () => {
+          if (S.fp && fp) fp.inspect();
+        },
+        blocked: () => INS.on || !!(DBG.on && DBG.cam),
+        unsprint: () => {
+          S.noSprint = performance.now() / 1e3 + 0.25;
+          S.sprint = false;
+        },
+        look: (yaw, pit) => {
+          S.yaw += yaw;
+          S.pitch = MathUtils.clamp(S.pitch + pit, -0.6, 0.6);
+        }
+      });
+      SFXHOOK.f = (k) => PAD.tick(k);
       addEventListener("keydown", (e) => {
         if (!mixer) return;
         const fresh = !keys[e.code];
@@ -64086,13 +64868,7 @@ void main(){ float d = texture2D(tD, v).x; if (d >= .999999) { gl_FragColor = ve
           if (S.dead) die();
           else reload();
         }
-        if ((e.code === "KeyC" || e.code === "ControlLeft") && !S.dead && !e.repeat) {
-          if (S.move === "slide") {
-            S.move = "normal";
-            S.crouch = false;
-          } else if (!S.airborne && hsp() >= MV.slideMin * 0.97) startSlide();
-          else if (S.move === "normal" && !S.airborne) S.crouch = !S.crouch;
-        }
+        if ((e.code === "KeyC" || e.code === "ControlLeft") && !S.dead && !e.repeat) crouchTap();
         if (e.code === "Space" && !INS.on) {
           e.preventDefault();
           if (!S.dead && !e.repeat) jump();
@@ -64192,7 +64968,7 @@ void main(){ float d = texture2D(tD, v).x; if (d >= .999999) { gl_FragColor = ve
       function hud() {
         if (!S.gun) return;
         const c = GUNS[S.gun];
-        hudEl.innerHTML = `<b>${c.label}</b><span>${S.ammo[S.gun]} / ${c.mag}${S.loadWant ? " \xB7 loading " + GUNS[S.loadWant].label.split(" \u2014 ")[0] : ""}</span><div class=k>M: music on/off \xB7 , . music volume \xB7 I: animation inspector \xB7 1-9 0 - / Q E / wheel: weapon (wheel while aiming: zoom level) \xB7 LMB fire${c.auto ? " (hold)" : ""} \xB7 RMB aim \xB7 R reload \xB7 WASD move \xB7 Shift sprint (any direction) \xB7 C crouch / slide while sprinting \xB7 Space jump \xB7 Space again in the air: FLY (hold = fly while held, tap = on / off, floats when empty, lands = refill) \xB7 Space while climbing: wall bounce \xB7 new direction right after a jump: lurch \xB7 jump at the top of a mantle: superglide \xB7 jump into a ledge + W: mantle \xB7 W into a wall in the air: climb \xB7 H hit \xB7 K die/get up \xB7 V first/third person \xB7 F inspect (first person) \xB7 F2 developer tools \xB7 G graphics: ${QUAL}</div><div class=k>arms: ${S.upperAct ? S.upperAct.getClip().name.replace("_up", "") : ""} | ${S.vel.length().toFixed(1)} m/s</div>`;
+        hudEl.innerHTML = `<b>${c.label}</b><span>${S.ammo[S.gun]} / ${c.mag}${S.loadWant ? " \xB7 loading " + GUNS[S.loadWant].label.split(" \u2014 ")[0] : ""}</span><div class=k>${PAD && PAD.on ? PAD.help() + " \xB7 graphics: " + QUAL : `M: music on/off \xB7 , . music volume \xB7 I: animation inspector \xB7 1-9 0 - / Q E / wheel: weapon (wheel while aiming: zoom level) \xB7 LMB fire${c.auto ? " (hold)" : ""} \xB7 RMB aim \xB7 R reload \xB7 WASD move \xB7 Shift sprint (any direction) \xB7 C crouch / slide while sprinting \xB7 Space jump \xB7 Space again in the air: FLY (hold = fly while held, tap = on / off, floats when empty, lands = refill) \xB7 Space while climbing: wall bounce \xB7 new direction right after a jump: lurch \xB7 jump at the top of a mantle: superglide \xB7 jump into a ledge + W: mantle \xB7 W into a wall in the air: climb \xB7 H hit \xB7 K die/get up \xB7 V first/third person \xB7 F inspect (first person) \xB7 F2 developer tools \xB7 G graphics: ${QUAL}`}</div><div class=k>arms: ${S.upperAct ? S.upperAct.getClip().name.replace("_up", "") : ""} | ${S.vel.length().toFixed(1)} m/s</div>`;
       }
       var clock = new Clock();
       var hudT = 0;
@@ -64297,6 +65073,7 @@ void main(){ float d = texture2D(tD, v).x; if (d >= .999999) { gl_FragColor = ve
       function step(dt) {
         if (!mixer) return;
         lastDt = dt;
+        PAD.poll(dt);
         shN++;
         renderer.shadowMap.autoUpdate = INS.on || !(S.fp || QUAL === "low") || shN % (S.fp ? 4 : 2) === 0;
         if (INS.on) {
@@ -64312,7 +65089,7 @@ void main(){ float d = texture2D(tD, v).x; if (d >= .999999) { gl_FragColor = ve
           S.timers.splice(i, 1);
           res();
         }
-        const f = (keys.KeyW ? 1 : 0) - (keys.KeyS ? 1 : 0), r = (keys.KeyD ? 1 : 0) - (keys.KeyA ? 1 : 0);
+        const [f, r, mf, mr, mk] = moveAxes();
         if (S.dead || S.fullAct) {
           shoulderUndo();
           slideUndo();
@@ -64334,13 +65111,13 @@ void main(){ float d = texture2D(tD, v).x; if (d >= .999999) { gl_FragColor = ve
           if (sprint) S.ads = false;
         }
         const fw = new Vector3(Math.sin(S.yaw), 0, Math.cos(S.yaw)), rt = new Vector3(-Math.cos(S.yaw), 0, Math.sin(S.yaw));
-        const dir = fw.clone().multiplyScalar(f).addScaledVector(rt, r);
+        const dir = fw.clone().multiplyScalar(mf).addScaledVector(rt, mr);
         if (moving) dir.normalize();
         man.rotation.y = S.yaw;
         S.ck = MathUtils.damp(S.ck || 0, S.crouch && S.move === "normal" ? 1 : 0, 9, dt);
         if (Math.abs(S.ck - (S.crouch ? 1 : 0)) < 4e-3) S.ck = S.crouch ? 1 : 0;
         const speed = locomotion(dt, f, r);
-        apexMove(dt, dir, moving ? speed : 0);
+        apexMove(dt, dir, moving ? speed * (S.sprint ? 1 : mk) : 0);
         if (S.time - (S.bloomT || 0) > 0.12) S.bloom = Math.max(0, (S.bloom || 0) - dt * 2.5);
         if (S.trigger && S.gun && GUNS[S.gun].auto) fire();
         climbUndo();
@@ -64865,6 +65642,7 @@ void main(){ float d = texture2D(tD, v).x; if (d >= .999999) { gl_FragColor = ve
         } catch (e) {
         }
         loadEl.style.display = "none";
+        PAD.button();
         holsterTo("pistol", "H");
         equip("rifle");
         frame();
