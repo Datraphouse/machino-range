@@ -76313,7 +76313,23 @@ ${candidateLine}`;
     const flm = document.createElement("div");
     flm.id = "flm";
     document.body.append(flm);
-    el.innerHTML = '<div class=tint></div><div class=shade></div><div class=arc></div><div class=ln style="left:24vh;right:4vw;top:13.6vh"></div><div class=ln style="left:20vh;right:4vw;bottom:10.4vh"></div><div class=hd></div><div class=ls></div><div class=pn></div><div class=lg><b>ARMOR WARS</b><i>ROYALE</i></div><div class=ft><span class=X><b>\u25C4\u25BA</b>CHANGE</span><span class=B><b>B</b>BACK</span><span class=A><b>A</b>SELECT</span></div>';
+    el.innerHTML = "<div class=tint></div><div class=shade></div><div class=bk>" + Array.from({ length: 16 }, (_, i) => `<i style="left:${34 + i * 37 % 64}%;animation-delay:${-(i * 2.7) % 11}s;animation-duration:${9 + i * 5 % 7}s"></i>`).join("") + '</div><div class=arc></div><div class=ln style="left:24vh;right:4vw;top:13.6vh"></div><div class=ln style="left:20vh;right:4vw;bottom:10.4vh"></div><div class=lo></div><div class=hd></div><div class=ls></div><div class=pn></div><div class=lg><b>ARMOR WARS</b><i>ROYALE</i></div><div class=ft><span class=X><b>\u25C4\u25BA</b>CHANGE</span><span class=B><b>B</b>BACK</span><span class=A><b>A</b>SELECT</span></div>';
+    const lo = el.querySelector(".lo");
+    fetch("logo.webp").then((r) => {
+      if (!r.ok) throw new Error(r.status);
+      return r.blob();
+    }).then((b3) => {
+      const u = URL.createObjectURL(b3);
+      lo.style.setProperty("--lg", `url(${u})`);
+      lo.innerHTML = `<img src="${u}" alt="Armor Wars Royale"><b></b>`;
+    }).catch((e) => console.warn("logo", e));
+    const fit = () => {
+      if (!M3.logo) return;
+      const top = innerHeight * 0.03, h = Math.min(innerHeight * 0.7, pn.offsetTop - innerHeight * 0.02 - top), dim = h < innerHeight * 0.3;
+      lo.classList.toggle("dim", dim);
+      lo.style.height = (dim ? innerHeight * 0.8 : h) + "px";
+    };
+    addEventListener("resize", () => fit());
     const $ = (q) => el.querySelector(q), ls = $(".ls"), pn = $(".pn");
     let P2 = {};
     try {
@@ -76562,6 +76578,9 @@ ${candidateLine}`;
       };
       el.classList.toggle("clear", !!p.clear);
       el.classList.toggle("low", !!p.low);
+      M3.logo = !p.clear && !BR.on && M3.root !== "pauser";
+      el.classList.toggle("logo", M3.logo);
+      fit();
       const o = ls.children[sel];
       if (o && foc) {
         const t2 = o.offsetTop - ls.offsetTop, h = ls.clientHeight;
@@ -76700,12 +76719,13 @@ ${candidateLine}`;
       } catch (e) {
       }
     }
-    let spot = null;
+    let spot = null, ready = false;
     async function stage() {
       try {
         await BR.load();
         if (!M3.open || BR.on) return;
         const I2 = await X.island(true);
+        ready = true;
         spot ||= findSpot(I2);
         if (spot) {
           X.man.position.copy(spot);
@@ -76725,7 +76745,7 @@ ${candidateLine}`;
       const was = M3.open;
       M3.open = true;
       stack.length = 0;
-      M3.page = p;
+      M3.root = M3.page = p;
       sel = 0;
       el.style.display = "block";
       X.hud(true);
@@ -76845,12 +76865,14 @@ ${candidateLine}`;
       s.xp = xp;
       s.career = { level: l, was: l > l0 ? 0 : f0, now: f, done };
     };
-    let t = 0;
+    let t = 0, seen = 0;
+    M3.still = () => M3.open && M3.logo && seen > 90;
     const a2 = new Vector3(), b2 = new Vector3(), cur = new Vector3(), cl2 = new Vector3();
     let first = true;
     M3.cam = (dt) => {
       if (BR.on) return;
       t += dt;
+      seen = ready ? seen + 1 : 0;
       const p = X.man.position, c2 = X.camera, pg = M3.page, near = pg === "chars" ? [4, 1.3, 0.66] : pg === "armory" ? [1.9, 1.35, 1.1] : [3.4, 1.35, 1.25], w = pg === "armory" ? 0.95 + Math.sin(t * 0.3) * 0.35 : 0.45 + Math.sin(t * 0.13) * 0.16, ya = S2.yaw + w;
       a2.set(p.x + Math.sin(ya) * near[0], p.y + near[1], p.z + Math.cos(ya) * near[0]);
       const k = first || cur.distanceTo(a2) > 60 ? 1 : 1 - Math.exp(-dt * 4);
@@ -76887,6 +76909,9 @@ ${candidateLine}`;
       RC = { common: "#b8c0c8", uncommon: "#4fd35a", rare: "#3aa0ff", legendary: "#ffa51e", mythic: "#ff3a5e" };
       CSS2 = `#mn{position:fixed;inset:0;z-index:20;display:none;font-family:"Bahnschrift","DIN Alternate","Roboto Condensed","Arial Narrow",Arial,sans-serif;font-stretch:condensed;color:#eef3f8;user-select:none;overflow:hidden}
 #mn .tint{position:absolute;inset:0;background:#2456b8;mix-blend-mode:color;opacity:.5;transition:opacity .4s}#mn.clear .tint{opacity:.12}#mn .shade{position:absolute;inset:0;background:radial-gradient(120% 110% at 68% 46%,#0000 45%,#020817a0 100%),linear-gradient(90deg,#030a1ce8 0,#04102a99 34%,#0000 60%),linear-gradient(0deg,#020714e0 0,#0000 22%,#0000 82%,#020714c0)}
+#mn .bk{position:absolute;inset:0;display:none;overflow:hidden;background:radial-gradient(60vh 52vh at 72% 38%,#ff6a1a3d,#ff4a0a14 55%,#0000 75%),radial-gradient(130vh 100vh at 70% 40%,#1d3f78 0,#0d2048 45%,#050b1c 82%),#050b1c}#mn .bk:before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(118deg,#ffffff07 0 2px,#0000 2px 9vh),repeating-linear-gradient(62deg,#00000038 0 3px,#0000 3px 13vh)}#mn .bk:after{content:'';position:absolute;inset:0;background:linear-gradient(0deg,#02050fe0,#0000 26%,#0000 80%,#02050fa0)}
+#mn.logo .bk{display:block}#mn.logo .tint,#mn.logo .shade,#mn.logo .lg{display:none}#mn .bk i{position:absolute;bottom:-3vh;width:.45vh;height:.45vh;border-radius:50%;background:#ffa04a;box-shadow:0 0 1.2vh #ff5a10;opacity:0;animation:emb 11s linear infinite}@keyframes emb{0%{transform:none;opacity:0}12%{opacity:.85}70%{opacity:.5}100%{transform:translate(9vh,-92vh) scale(.3);opacity:0}}
+#mn .lo{position:absolute;display:none;right:0;width:calc(100vw - min(62vh,46vw) - 15vh);top:3vh;height:66vh;transition:height .22s,opacity .22s}#mn.logo .lo{display:block}#mn .lo.dim{opacity:.22}#mn .lo img,#mn .lo b{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}#mn .lo img{filter:drop-shadow(0 1.4vh 2.2vh #000c)}#mn .lo b{background:linear-gradient(112deg,#0000 42%,#fff9 50%,#0000 58%) 160% 0/280% 100% no-repeat;-webkit-mask:var(--lg) center/contain no-repeat;mask:var(--lg) center/contain no-repeat;mix-blend-mode:screen;animation:swp 7s ease-in-out infinite}@keyframes swp{0%,62%{background-position:160% 0}92%,100%{background-position:-60% 0}}@media (prefers-reduced-motion:reduce){#mn .bk i,#mn .lo b{animation:none}}
 #mn .arc{position:absolute;left:-74vh;top:-22vh;width:92vh;height:144vh;border-radius:50%;border:3.4vh solid #2a3140;box-shadow:inset 0 0 0 3px #aebccb,inset 0 0 3vh #000,0 0 0 2px #dfe9f2,0 0 0 7px #39424f,0 0 5vh #000;background:repeating-linear-gradient(90deg,#0d121b 0 3px,#121926 3px 6px)}
 #mn .hd,#mn .lg b,#mn .pn h2{padding-right:.35em}#mn.clear .pn,#mn.low .pn{top:auto;bottom:13vh;max-height:46vh}#mn .hd{position:absolute;left:27vh;top:5vh;font-size:6.4vh;font-weight:700;font-style:italic;letter-spacing:.02em;background:linear-gradient(#fff 20%,#c6d3e0 47%,#66788c 54%,#e8f1f9);-webkit-background-clip:text;color:transparent;filter:drop-shadow(0 3px 2px #000c)}#mn .ln{position:absolute;height:2px;background:linear-gradient(90deg,#0000,#cfe0f0 12%,#7f95ab 70%,#0000)}
 #mn .ls{position:absolute;left:calc(17vh + var(--in,0vh));top:16.5vh;width:min(62vh,46vw);max-height:66vh;overflow-y:auto;overflow-x:hidden;scrollbar-width:none;padding:4px 5vh 4px 4vh}
@@ -83110,6 +83135,7 @@ ${candidateLine}`;
         if (fp && fp.tpsSight) fp.tpsSight(S2.gun);
         if (fp && !S2.fp && window.__fpWas) fp.hide();
         window.__fpWas = S2.fp;
+        if (menuOn() && MENU.still() && !DBG.on && !window.__cam) return;
         if (fp && !fp.props0) {
           fp.props0 = 1;
           fp.setProps(createProps(fp.vmScene));
