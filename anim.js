@@ -45624,7 +45624,7 @@ void main(){ vec4 t = vI == 1 ? texture(uF, vU) : texture(uS, vU); if (t.a < .45
   var adsfit_default;
   var init_adsfit = __esm({
     "src/adsfit.json"() {
-      adsfit_default = { tgm: { sy: 4e-3, avf: 17, clean: 1 }, rifle: { sy: 0, avf: 13, clean: 1 }, shotgun: { sy: 0, avf: 13, clean: 1 }, charge: { sy: 0, avf: 32, win: 1 }, pistol: { sy: 0.053, avf: 30, clean: 1 }, revolver: { sy: 0, avf: 13, clean: 1 }, reissue: { sy: 0, avf: 30, win: 1 }, defender: { sy: 0, avf: 20, clean: 1 }, trusted: { sy: -2e-3, avf: 13, clean: 1 }, peb: { sy: 0, avf: 13, clean: 1 }, response: { sy: 4e-3, avf: 17, clean: 1 }, hvr: { sy: 2e-3, avf: 17, clean: 1 }, cba: { sy: 6e-3, avf: 17, clean: 1 }, ae9: { sy: 0, avf: 26, win: 1 }, utr: { sy: -2e-3, avf: 17, clean: 1 }, hxr: { sy: -8e-3, avf: 17, clean: 1 }, cmp: { sy: 0.01, avf: 20, clean: 1 }, bps: { sy: 4e-3, avf: 18.8, clean: 1 }, cga: { sy: 2e-3, avf: 13, clean: 1 }, odr: { sy: 0, avf: 16.6, clean: 1 }, src: { sy: 0, avf: 14.5, clean: 1 }, cgu: { sy: 2e-3, avf: 20, clean: 1 }, cdb: { sy: 0.01, avf: 20, clean: 1 }, fam: { sy: 0, avf: 32, win: 1 }, harrow: { sy: 0, avf: 13, clean: 1 }, b11: { sy: 6e-3, avf: 13, clean: 1 }, lmu: { sy: 4e-3, avf: 13, clean: 1 }, hts: { sy: 6e-3, avf: 20, clean: 1 }, hpp: { sy: 0.02, avf: 20, clean: 1 }, tkd: { sy: 0, avf: 13, clean: 1 }, six: { sy: -2e-3, avf: 13, clean: 1 }, ddn: { sy: 2e-3, avf: 17, clean: 1 }, bfb: { sy: -2e-3, avf: 20, clean: 1 }, dgs: { sy: 2e-3, avf: 13, clean: 1 }, mag: { sy: 0, avf: 13, clean: 1 }, ped: { sy: 2e-3, avf: 13, clean: 1 }, bal: { sy: 6e-3, avf: 17, clean: 1 }, hmb: { sy: 0, avf: 13, clean: 1 }, tim: { sy: 0, avf: 13, clean: 1 }, wkb: { sy: 0, avf: 13, clean: 1 }, wdc: { sy: -2e-3, avf: 13, clean: 1 }, anr: { sy: 0, avf: 13.5, clean: 1 }, bdg: { sy: 0, avf: 13.4, clean: 1 }, cob: { sy: 6e-3, avf: 13, clean: 1 }, cyc: { sy: 0, avf: 13, clean: 1 }, dog: { sy: 0, avf: 13, clean: 1 }, dom: { sy: 2e-3, avf: 13, clean: 1 }, hgl: { sy: 0, avf: 13, clean: 1 }, hns: { sy: 0, avf: 34, win: 1 }, hyl: { sy: 6e-3, avf: 13, clean: 1 }, jir: { sy: 0, avf: 13, clean: 1 }, kbl: { sy: 4e-3, avf: 20, clean: 1 }, lot: { sy: 4e-3, avf: 13, clean: 1 }, ltm: { sy: -2e-3, avf: 13, clean: 1 }, lzb: { sy: 0, avf: 30, win: 1 }, mam: { sy: 4e-3, avf: 13, clean: 1 }, pat: { avf: 26, win: 1 }, rbz: { sy: -0.01, avf: 13.5, clean: 1 }, rwb: { sy: 4e-3, avf: 14.4, clean: 1 }, shi: { sy: 6e-3, avf: 13, clean: 1 }, spz: { sy: 0, avf: 13, clean: 1 }, thc: { sy: -0.024, avf: 13, clean: 1 }, tmk: { sy: 0, avf: 29, win: 1 }, vgd: { sy: 0, avf: 13, clean: 1 }, wke: { sy: 6e-3, avf: 13, clean: 1 }, kgc: { sy: 0.01, avf: 17, clean: 1 }, ems: { sy: 6e-3, avf: 20, clean: 1 }, bhn: { sy: 0, avf: 13, clean: 1 }, lsk: { sy: 4e-3, avf: 17, clean: 1 }, ppc: { sy: 0.01, avf: 20, clean: 1 }, pbx: { avf: 26, win: 1 }, rgl: { avf: 26, win: 1 }, aac: { sy: 0, avf: 16, clean: 1 }, bct: { sy: 0, avf: 14, clean: 1 }, cpk: { sy: 0, avf: 13, clean: 1 }, dch: { avf: 26, win: 1 }, dyb: { sy: 0, avf: 13, clean: 1 }, fwk: { sy: 0, avf: 15, clean: 1 }, gry: { sy: -6e-3, avf: 16.6, clean: 1 }, mgc: { sy: 0, avf: 34, win: 1 }, smr: { sy: 4e-3, avf: 17, clean: 1 }, obr: { sy: 4e-3, avf: 17, clean: 1 }, tmu: { sy: 4e-3, avf: 17, clean: 1 }, cif: { avf: 26, win: 1 }, csw: { sy: 0, avf: 15, clean: 1 }, gbl: { sy: 0.01, avf: 17, clean: 1 }, cqc: { sy: 8e-3, avf: 17, clean: 1 }, bmx: { sy: 0, avf: 13, clean: 1 }, srk: { sy: 6e-3, avf: 20, clean: 1 }, vk3: { sy: 4e-3, avf: 17, clean: 1 }, sam: { sy: 4e-3, avf: 20, clean: 1 }, sho: { sy: 5e-3, avf: 20, clean: 1 }, rfd: { sy: 4e-3, avf: 17, clean: 1 }, rsh: { sy: 4e-3, avf: 20, clean: 1 }, phm: { sy: 4e-3, avf: 17, clean: 1 }, prd: { sy: -6e-3, avf: 24.4, clean: 1 }, pdw: { sy: -6e-3, avf: 17, clean: 1 }, ptb: { sy: 0, avf: 13, clean: 1 }, ptl: { sy: 2e-3, avf: 16.7, clean: 1 }, pkp: { sy: 0, avf: 17, clean: 1 }, otb: { sy: 0, avf: 13, clean: 1 }, nmg: { sy: 8e-3, avf: 20, clean: 1 }, nob: { sy: -0.01, avf: 21.8, clean: 1 }, mtd: { sy: 4e-3, avf: 20, clean: 1 }, lkc: { sy: 0.012, avf: 13.8, clean: 1 }, lbt: { sy: 0.01, avf: 13, clean: 1 }, kgp: { sy: -4e-3, avf: 14, clean: 1 }, jsm: { sy: 4e-3, avf: 20.2, clean: 1 }, jkg: { sy: 0, avf: 30, win: 1 }, imc: { avf: 26, win: 1 }, hgg: { sy: 0, avf: 28, win: 1 }, gti: { sy: -2e-3, avf: 13, clean: 1 }, gdn: { sy: 0, avf: 26, win: 1 }, fou: { sy: 0.01, avf: 13, clean: 1 }, ftl: { sy: 0, avf: 32, win: 1 }, ddo: { sy: -8e-3, avf: 20, clean: 1 }, dgm: { sy: 6e-3, avf: 17, clean: 1 }, cnb: { sy: -4e-3, avf: 20, clean: 1 }, brb: { sy: 0.028, avf: 20, clean: 1 }, bdl: { sy: 0.016, avf: 29.5, clean: 1 }, bkc: { sy: 4e-3, avf: 13, clean: 1 }, bcb: { sy: 0.01, avf: 13.6, clean: 1 }, ana: { sy: -0.012, avf: 13, clean: 1 }, art: { sy: -6e-3, avf: 13, clean: 1 }, vov: { sy: 0, avf: 14.5, clean: 1 }, sht: { sy: 0, avf: 13, clean: 1 }, stn: { sy: 0, avf: 14, clean: 1 }, azz: { sy: 0.012, avf: 13, clean: 1 }, bel: { avf: 26, win: 1 }, bls: { sy: 8e-3, avf: 20, clean: 1 }, hol: { avf: 26, win: 1 }, ezm: { sy: 0.012, avf: 20.4, clean: 1 }, crs: { sy: 0, avf: 13.2, clean: 1 }, cel: { sy: -6e-3, avf: 20, clean: 1 }, asm: { sy: 2e-3, avf: 13, clean: 1 }, hpt: { sy: -0.01, avf: 13, clean: 1 }, pain: { sy: 0, avf: 13, clean: 1 }, ofb: { sy: -4e-3, avf: 13, clean: 1 }, mxs: { sy: 4e-3, avf: 13, clean: 1 }, lcf: { sy: 2e-3, avf: 13, clean: 1 }, r3v: { sy: -2e-3, avf: 17, clean: 1 }, pkh: { sy: 0.01, avf: 13, win: 1 }, lhu: { sy: 6e-3, avf: 20, clean: 1 }, lbs: { sy: -0.01, avf: 14.6, clean: 1 }, irbk: { sy: -6e-3, avf: 13, clean: 1 }, icn: { avf: 26, win: 1 }, atm: { avf: 26, win: 1 }, bby: { sy: 0, avf: 32, win: 1 }, mna: { sy: 0, avf: 26, win: 1 }, mgj: { sy: 0.012, avf: 20, clean: 1 }, fcb: { sy: 2e-3, avf: 13, clean: 1 }, pcm: { sy: -2e-3, avf: 14.5, clean: 1 }, snp: { sy: 0, avf: 12, clean: 1 }, sgf: { sy: -2e-3, avf: 14.5, clean: 1 }, rew: { sy: 0, avf: 14.5, clean: 1 }, rat: { sy: 0, avf: 14.5, clean: 1 }, upc: { clean: 1 }, wnf: { sy: 0, avf: 19, clean: 1 }, elk: { sy: 0, avf: 19, clean: 1 }, dlt: { sy: 0, avf: 19, clean: 1 }, eac: { sy: 0, avf: 19, clean: 1 }, fac: { sy: 0, avf: 19, clean: 1 }, bjx: { sy: 0, avf: 19, clean: 1 }, lsw: { sy: 6e-3, avf: 16.8, clean: 1 }, hhr: { sy: 0, avf: 15, clean: 1 }, dmf: { sy: 0, avf: 15, clean: 1 }, djd: { sy: 0, avf: 13, clean: 1 }, ltl: { sy: 0, avf: 14, clean: 1 } };
+      adsfit_default = { tgm: { sy: 4e-3, avf: 17, clean: 1 }, rifle: { sy: 0, avf: 13, clean: 1 }, shotgun: { sy: 0, avf: 13, clean: 1 }, charge: { sy: 0, avf: 32, win: 1 }, pistol: { sy: 0.053, avf: 30, clean: 1 }, revolver: { sy: 0, avf: 13, clean: 1 }, reissue: { sy: 0, avf: 30, win: 1 }, defender: { sy: 0, avf: 20, clean: 1 }, trusted: { sy: -2e-3, avf: 13, clean: 1 }, peb: { sy: 0, avf: 13, clean: 1 }, response: { sy: 4e-3, avf: 17, clean: 1 }, hvr: { sy: 2e-3, avf: 17, clean: 1 }, cba: { sy: 6e-3, avf: 17, clean: 1 }, ae9: { sy: 0, avf: 26, win: 1 }, utr: { sy: -2e-3, avf: 17, clean: 1 }, hxr: { sy: -8e-3, avf: 17, clean: 1 }, cmp: { sy: 0.01, avf: 20, clean: 1 }, bps: { sy: 4e-3, avf: 18.8, clean: 1 }, cga: { sy: 2e-3, avf: 13, clean: 1 }, odr: { sy: 0, avf: 16.6, clean: 1 }, src: { sy: 0, avf: 14.5, clean: 1 }, cgu: { sy: 2e-3, avf: 20, clean: 1 }, cdb: { sy: 0.01, avf: 20, clean: 1 }, fam: { sy: 0, avf: 32, win: 1 }, harrow: { sy: 0, avf: 13, clean: 1 }, b11: { sy: 6e-3, avf: 13, clean: 1 }, lmu: { sy: 4e-3, avf: 13, clean: 1 }, hts: { sy: 6e-3, avf: 20, clean: 1 }, hpp: { sy: 0.02, avf: 20, clean: 1 }, tkd: { sy: 0, avf: 13, clean: 1 }, six: { sy: -2e-3, avf: 13, clean: 1 }, ddn: { sy: 2e-3, avf: 17, clean: 1 }, bfb: { sy: -2e-3, avf: 20, clean: 1 }, dgs: { sy: 2e-3, avf: 13, clean: 1 }, mag: { sy: 0, avf: 13, clean: 1 }, ped: { sy: 2e-3, avf: 13, clean: 1 }, bal: { sy: 6e-3, avf: 17, clean: 1 }, hmb: { sy: 0, avf: 13, clean: 1 }, tim: { sy: 0, avf: 13, clean: 1 }, wkb: { sy: 0, avf: 13, clean: 1 }, wdc: { sy: -2e-3, avf: 13, clean: 1 }, anr: { sy: 0, avf: 13.5, clean: 1 }, bdg: { sy: 0, avf: 13.4, clean: 1 }, cob: { sy: 6e-3, avf: 13, clean: 1 }, cyc: { sy: 0, avf: 13, clean: 1 }, dog: { sy: 0, avf: 13, clean: 1 }, dom: { sy: 2e-3, avf: 13, clean: 1 }, hgl: { sy: 0, avf: 13, clean: 1 }, hns: { sy: 0, avf: 34, win: 1 }, hyl: { sy: 6e-3, avf: 13, clean: 1 }, jir: { sy: 0, avf: 13, clean: 1 }, kbl: { sy: 4e-3, avf: 20, clean: 1 }, lot: { sy: 4e-3, avf: 13, clean: 1 }, ltm: { sy: -2e-3, avf: 13, clean: 1 }, lzb: { sy: 0, avf: 30, win: 1 }, mam: { sy: 4e-3, avf: 13, clean: 1 }, pat: { avf: 26, win: 1 }, rbz: { sy: -0.01, avf: 13.5, clean: 1 }, rwb: { sy: 4e-3, avf: 14.4, clean: 1 }, shi: { sy: 6e-3, avf: 13, clean: 1 }, spz: { sy: 0, avf: 13, clean: 1 }, thc: { sy: -0.024, avf: 13, clean: 1 }, tmk: { sy: 0, avf: 29, win: 1 }, vgd: { sy: 0, avf: 13, clean: 1 }, wke: { sy: 6e-3, avf: 13, clean: 1 }, kgc: { sy: 0.01, avf: 17, clean: 1 }, ems: { sy: 6e-3, avf: 20, clean: 1 }, bhn: { sy: 0, avf: 13, clean: 1 }, lsk: { sy: 4e-3, avf: 17, clean: 1 }, ppc: { sy: 0.01, avf: 20, clean: 1 }, pbx: { avf: 26, win: 1 }, rgl: { avf: 26, win: 1 }, aac: { sy: 0, avf: 16, clean: 1 }, bct: { sy: 0, avf: 14, clean: 1 }, cpk: { sy: 0, avf: 13, clean: 1 }, dch: { avf: 26, win: 1 }, dyb: { sy: 0, avf: 13, clean: 1 }, fwk: { sy: 0, avf: 15, clean: 1 }, gry: { sy: -6e-3, avf: 16.6, clean: 1 }, mgc: { sy: 0, avf: 20, clean: 1 }, smr: { sy: 4e-3, avf: 17, clean: 1 }, obr: { sy: 4e-3, avf: 17, clean: 1 }, tmu: { sy: 4e-3, avf: 17, clean: 1 }, cif: { avf: 26, win: 1 }, csw: { sy: 0, avf: 15, clean: 1 }, gbl: { sy: 0.01, avf: 17, clean: 1 }, cqc: { sy: 8e-3, avf: 17, clean: 1 }, bmx: { sy: 0, avf: 13, clean: 1 }, srk: { sy: 6e-3, avf: 20, clean: 1 }, vk3: { sy: 4e-3, avf: 17, clean: 1 }, sam: { sy: 4e-3, avf: 20, clean: 1 }, sho: { sy: 5e-3, avf: 20, clean: 1 }, rfd: { sy: 4e-3, avf: 17, clean: 1 }, rsh: { sy: 4e-3, avf: 20, clean: 1 }, phm: { sy: 4e-3, avf: 17, clean: 1 }, prd: { sy: -6e-3, avf: 24.4, clean: 1 }, pdw: { sy: -6e-3, avf: 17, clean: 1 }, ptb: { sy: 0, avf: 13, clean: 1 }, ptl: { sy: 2e-3, avf: 16.7, clean: 1 }, pkp: { sy: 0, avf: 17, clean: 1 }, otb: { sy: 0, avf: 13, clean: 1 }, nmg: { sy: 8e-3, avf: 20, clean: 1 }, nob: { sy: -0.01, avf: 21.8, clean: 1 }, mtd: { sy: 4e-3, avf: 20, clean: 1 }, lkc: { sy: 0.012, avf: 13.8, clean: 1 }, lbt: { sy: 0.01, avf: 13, clean: 1 }, kgp: { sy: -4e-3, avf: 14, clean: 1 }, jsm: { sy: 4e-3, avf: 20.2, clean: 1 }, jkg: { sy: 0, avf: 30, win: 1 }, imc: { avf: 26, win: 1 }, hgg: { sy: 0, avf: 28, win: 1 }, gti: { sy: -2e-3, avf: 13, clean: 1 }, gdn: { sy: 0, avf: 26, win: 1 }, fou: { sy: 0.01, avf: 13, clean: 1 }, ftl: { sy: 0, avf: 32, win: 1 }, ddo: { sy: -8e-3, avf: 20, clean: 1 }, dgm: { sy: 6e-3, avf: 17, clean: 1 }, cnb: { sy: -4e-3, avf: 20, clean: 1 }, brb: { sy: 0.028, avf: 20, clean: 1 }, bdl: { sy: 0.016, avf: 29.5, clean: 1 }, bkc: { sy: 4e-3, avf: 13, clean: 1 }, bcb: { sy: 0.01, avf: 13.6, clean: 1 }, ana: { sy: -0.012, avf: 13, clean: 1 }, art: { sy: -6e-3, avf: 13, clean: 1 }, vov: { sy: 0, avf: 14.5, clean: 1 }, sht: { sy: 0, avf: 13, clean: 1 }, stn: { sy: 0, avf: 14, clean: 1 }, azz: { sy: 0.012, avf: 13, clean: 1 }, bel: { avf: 26, win: 1 }, bls: { sy: 8e-3, avf: 20, clean: 1 }, hol: { avf: 26, win: 1 }, ezm: { sy: 0.012, avf: 20.4, clean: 1 }, crs: { sy: 0, avf: 13.2, clean: 1 }, cel: { sy: -6e-3, avf: 20, clean: 1 }, asm: { sy: 2e-3, avf: 13, clean: 1 }, hpt: { sy: -0.01, avf: 13, clean: 1 }, pain: { sy: 0, avf: 13, clean: 1 }, ofb: { sy: -4e-3, avf: 13, clean: 1 }, mxs: { sy: 4e-3, avf: 13, clean: 1 }, lcf: { sy: 2e-3, avf: 13, clean: 1 }, r3v: { sy: -2e-3, avf: 17, clean: 1 }, pkh: { sy: 0.01, avf: 13, win: 1 }, lhu: { sy: 6e-3, avf: 20, clean: 1 }, lbs: { sy: -0.01, avf: 14.6, clean: 1 }, irbk: { sy: -6e-3, avf: 13, clean: 1 }, icn: { avf: 26, win: 1 }, atm: { avf: 26, win: 1 }, bby: { sy: 0, avf: 32, win: 1 }, mna: { sy: 0, avf: 26, win: 1 }, mgj: { sy: 0.012, avf: 20, clean: 1 }, fcb: { sy: 2e-3, avf: 13, clean: 1 }, pcm: { sy: -2e-3, avf: 14.5, clean: 1 }, snp: { sy: 0, avf: 12, clean: 1 }, sgf: { sy: -2e-3, avf: 14.5, clean: 1 }, rew: { sy: 0, avf: 14.5, clean: 1 }, rat: { sy: 0, avf: 14.5, clean: 1 }, upc: { clean: 1 }, wnf: { sy: 0, avf: 19, clean: 1 }, elk: { sy: 0, avf: 19, clean: 1 }, dlt: { sy: 0, avf: 19, clean: 1 }, eac: { sy: 0, avf: 19, clean: 1 }, fac: { sy: 0, avf: 19, clean: 1 }, bjx: { sy: 0, avf: 19, clean: 1 }, lsw: { sy: 6e-3, avf: 16.8, clean: 1 }, hhr: { sy: 0, avf: 15, clean: 1 }, dmf: { sy: 0, avf: 15, clean: 1 }, djd: { sy: 0, avf: 13, clean: 1 }, ltl: { sy: 0, avf: 14, clean: 1 } };
     }
   });
 
@@ -45879,8 +45879,8 @@ void main(){ vec4 t = vI == 1 ? texture(uF, vU) : texture(uS, vU); if (t.a < .45
         x.lineWidth = Math.max(1.6, R4 * 7e-3);
         x.beginPath();
         for (let i = 0; i <= 48; i++) {
-          const a = i / 48 * Math.PI * 2, rr4 = R4 * (0.13 + 0.035 * Math.max(0, Math.sin(a * 6 - Math.PI / 2)));
-          x[i ? "lineTo" : "moveTo"](cx + rr4 * Math.cos(a), cy + rr4 * Math.sin(a));
+          const a = i / 48 * Math.PI * 2, rr5 = R4 * (0.13 + 0.035 * Math.max(0, Math.sin(a * 6 - Math.PI / 2)));
+          x[i ? "lineTo" : "moveTo"](cx + rr5 * Math.cos(a), cy + rr5 * Math.sin(a));
         }
         x.stroke();
         C(R4 * 0.01 + 1.5);
@@ -45908,8 +45908,8 @@ void main(){ vec4 t = vI == 1 ? texture(uF, vU) : texture(uS, vU); if (t.a < .45
         x.lineWidth = Math.max(1.4, R4 * 6e-3);
         x.beginPath();
         for (let i = 0; i <= 8; i++) {
-          const a = -Math.PI / 2 + i * Math.PI / 4, rr4 = i % 2 ? R4 * 0.04 : R4 * 0.16;
-          x[i ? "lineTo" : "moveTo"](cx + rr4 * Math.cos(a), cy + rr4 * Math.sin(a));
+          const a = -Math.PI / 2 + i * Math.PI / 4, rr5 = i % 2 ? R4 * 0.04 : R4 * 0.16;
+          x[i ? "lineTo" : "moveTo"](cx + rr5 * Math.cos(a), cy + rr5 * Math.sin(a));
         }
         x.stroke();
         C(R4 * 0.24);
@@ -45983,8 +45983,8 @@ void main(){ vec4 t = vI == 1 ? texture(uF, vU) : texture(uS, vU); if (t.a < .45
         for (const s of [-1, 1]) {
           x.beginPath();
           for (let i = 0; i <= 20; i++) {
-            const a = i / 20 * Math.PI * 1.6, rr4 = R4 * (0.04 + i * 6e-3);
-            x[i ? "lineTo" : "moveTo"](cx + s * (R4 * 0.06 + rr4 * Math.cos(a)), cy - rr4 * Math.sin(a) * 0.8);
+            const a = i / 20 * Math.PI * 1.6, rr5 = R4 * (0.04 + i * 6e-3);
+            x[i ? "lineTo" : "moveTo"](cx + s * (R4 * 0.06 + rr5 * Math.cos(a)), cy - rr5 * Math.sin(a) * 0.8);
           }
           x.stroke();
         }
@@ -46527,7 +46527,7 @@ void main(){ vec4 t = vI == 1 ? texture(uF, vU) : texture(uS, vU); if (t.a < .45
     }
     function screen(off, a, t) {
       const H = 0.62 * Math.min(w, h), W = H * 1.12, cx = w / 2, cy = h / 2, ox = cx + off[0], oy = cy + off[1], r = H * 0.08;
-      const rr4 = (X, Y, ww, hh, rad) => {
+      const rr5 = (X, Y, ww, hh, rad) => {
         x.beginPath();
         x.moveTo(X + rad, Y);
         x.arcTo(X + ww, Y, X + ww, Y + hh, rad);
@@ -46540,11 +46540,11 @@ void main(){ vec4 t = vI == 1 ? texture(uF, vU) : texture(uS, vU); if (t.a < .45
       x.fillStyle = "#060806";
       x.fillRect(0, 0, w, h);
       x.globalCompositeOperation = "destination-out";
-      rr4(ox - W / 2, oy - H / 2, W, H, r);
+      rr5(ox - W / 2, oy - H / 2, W, H, r);
       x.fill();
       x.globalCompositeOperation = "source-over";
       x.save();
-      rr4(ox - W / 2, oy - H / 2, W, H, r);
+      rr5(ox - W / 2, oy - H / 2, W, H, r);
       x.clip();
       x.fillStyle = "rgba(30,255,80,0.16)";
       x.fillRect(0, 0, w, h);
@@ -46594,7 +46594,7 @@ void main(){ vec4 t = vI == 1 ? texture(uF, vU) : texture(uS, vU); if (t.a < .45
       x.restore();
       x.strokeStyle = "rgba(40,60,40,0.9)";
       x.lineWidth = 6;
-      rr4(ox - W / 2, oy - H / 2, W, H, r);
+      rr5(ox - W / 2, oy - H / 2, W, H, r);
       x.stroke();
       x.globalAlpha = 1;
     }
@@ -46797,9 +46797,9 @@ void main(){ vec4 t = vI == 1 ? texture(uF, vU) : texture(uS, vU); if (t.a < .45
       x.clip();
       x.fillStyle = "rgba(40,120,255,0.06)";
       for (let yy = cl2; yy < cb; yy += 3) x.fillRect(L, yy, W0, 1);
-      const cx = Math.round(w / 2) + 0.5, cy = Math.round(h / 2) + 0.5, R4 = (cb - cl2) * 0.5, G = "#5ef0ff";
-      x.strokeStyle = G;
-      x.fillStyle = G;
+      const cx = Math.round(w / 2) + 0.5, cy = Math.round(h / 2) + 0.5, R4 = (cb - cl2) * 0.5, G2 = "#5ef0ff";
+      x.strokeStyle = G2;
+      x.fillStyle = G2;
       x.shadowColor = "rgba(80,220,255,0.9)";
       x.shadowBlur = 6;
       x.lineWidth = 1.5;
@@ -46837,7 +46837,7 @@ void main(){ vec4 t = vI == 1 ? texture(uF, vU) : texture(uS, vU); if (t.a < .45
     }
     function shapePath2(sh, cx, cy, W, H) {
       x.beginPath();
-      const rr4 = (X, Y, ww, hh, rad) => {
+      const rr5 = (X, Y, ww, hh, rad) => {
         x.moveTo(X + rad, Y);
         x.arcTo(X + ww, Y, X + ww, Y + hh, rad);
         x.arcTo(X + ww, Y + hh, X, Y + hh, rad);
@@ -46849,8 +46849,8 @@ void main(){ vec4 t = vI == 1 ? texture(uF, vU) : texture(uS, vU); if (t.a < .45
         pts.forEach(([a, b], i) => i ? x.lineTo(cx + a * W / 2, cy + b * H / 2) : x.moveTo(cx + a * W / 2, cy + b * H / 2));
         x.closePath();
       };
-      if (sh === "capsule") rr4(cx - W / 2, cy - H / 2, W, H, H / 2);
-      else if (sh === "rect") rr4(cx - W / 2, cy - H / 2, W, H, H * 0.12);
+      if (sh === "capsule") rr5(cx - W / 2, cy - H / 2, W, H, H / 2);
+      else if (sh === "rect") rr5(cx - W / 2, cy - H / 2, W, H, H * 0.12);
       else if (sh === "round") x.ellipse(cx, cy, H / 2, H / 2, 0, 0, 7);
       else if (sh === "hex") poly([[-1, 0], [-0.55, -1], [0.55, -1], [1, 0], [0.55, 1], [-0.55, 1]]);
       else if (sh === "oct") poly([[-1, -0.45], [-0.7, -1], [0.7, -1], [1, -0.45], [1, 0.45], [0.7, 1], [-0.7, 1], [-1, 0.45]]);
@@ -47472,6 +47472,7 @@ void main(){ vec4 t = vI == 1 ? texture(uF, vU) : texture(uS, vU); if (t.a < .45
         bct: "own",
         xrr: "holo",
         ltl: "own",
+        mgc: "own",
         bdx: "holo",
         fbe: "holo",
         bnm: "holo",
@@ -50328,7 +50329,7 @@ void main(){ vec4 t = vI == 1 ? texture(uF, vU) : texture(uS, vU); if (t.a < .45
         pts.forEach(([a, b], i) => i ? S.lineTo(...r(a, b)) : S.moveTo(...r(a, b)));
         S.closePath();
       };
-      const rr4 = (rad) => {
+      const rr5 = (rad) => {
         const x0 = -w / 2, y0 = -h / 2;
         S.moveTo(x0 + rad, y0);
         S.lineTo(x0 + w - rad, y0);
@@ -50340,8 +50341,8 @@ void main(){ vec4 t = vI == 1 ? texture(uF, vU) : texture(uS, vU); if (t.a < .45
         S.lineTo(x0, y0 + rad);
         S.quadraticCurveTo(x0, y0, x0 + rad, y0);
       };
-      if (sk.shape === "capsule") rr4(h / 2 * 0.999);
-      else if (sk.shape === "rect") rr4(h * 0.12);
+      if (sk.shape === "capsule") rr5(h / 2 * 0.999);
+      else if (sk.shape === "rect") rr5(h * 0.12);
       else if (sk.shape === "round") S.absellipse(0, 0, w / 2, h / 2, 0, Math.PI * 2);
       else if (sk.shape === "hex") poly([[-1, 0], [-0.55, -1], [0.55, -1], [1, 0], [0.55, 1], [-0.55, 1]]);
       else if (sk.shape === "oct") poly([[-1, -0.45], [-0.7, -1], [0.7, -1], [1, -0.45], [1, 0.45], [0.7, 1], [-0.7, 1], [-1, 0.45]]);
@@ -50626,7 +50627,7 @@ void main(){ vec4 t = vI == 1 ? texture(uF, vU) : texture(uS, vU); if (t.a < .45
       red += ((extra.over ? 1 : 0) - red) * Math.min(1, dt * 20);
       x.setTransform(dpr, 0, 0, dpr, 0, 0);
       x.clearRect(0, 0, w, h);
-      const cx = Math.round(w / 2) + 0.5, cy = Math.round(h / 2) + 0.5, G = gap * s * (0.6 + 0.4 * swap), L = tick * s, A = alpha * adsA;
+      const cx = Math.round(w / 2) + 0.5, cy = Math.round(h / 2) + 0.5, G2 = gap * s * (0.6 + 0.4 * swap), L = tick * s, A = alpha * adsA;
       const R4 = Math.round(255), GG = Math.round(255 - 190 * red), B = Math.round(255 - 200 * red), col = `rgba(${R4},${GG},${B},${0.92 * A})`;
       const low = extra.mag > 1 && extra.ammo !== void 0 && extra.ammo <= Math.ceil(extra.mag * 0.25), dotCol = low ? `rgba(255,190,60,${0.95 * A})` : col;
       if (A > 0.02) {
@@ -50640,47 +50641,47 @@ void main(){ vec4 t = vI == 1 ? texture(uF, vU) : texture(uS, vU); if (t.a < .45
             x.restore();
           };
           if (cls === "cross") {
-            line(cx - G - L, cy, cx - G, cy);
-            line(cx + G, cy, cx + G + L, cy);
-            line(cx, cy - G - L, cx, cy - G);
-            line(cx, cy + G, cx, cy + G + L);
+            line(cx - G2 - L, cy, cx - G2, cy);
+            line(cx + G2, cy, cx + G2 + L, cy);
+            line(cx, cy - G2 - L, cx, cy - G2);
+            line(cx, cy + G2, cx, cy + G2 + L);
             dot(1.2 * s);
           } else if (cls === "ring") {
             x.beginPath();
-            x.arc(cx, cy, G, 0, 7);
+            x.arc(cx, cy, G2, 0, 7);
             x.stroke();
             for (const a of [0, 1, 2, 3]) {
               const an = a * Math.PI / 2 + Math.PI / 4;
-              line(cx + Math.cos(an) * (G - 3 * s), cy + Math.sin(an) * (G - 3 * s), cx + Math.cos(an) * (G + L), cy + Math.sin(an) * (G + L));
+              line(cx + Math.cos(an) * (G2 - 3 * s), cy + Math.sin(an) * (G2 - 3 * s), cx + Math.cos(an) * (G2 + L), cy + Math.sin(an) * (G2 + L));
             }
             dot(1.4 * s);
           } else if (cls === "dot") {
             dot(1.8 * s);
             x.beginPath();
-            x.arc(cx, cy, G + 6 * s, 0, 7);
+            x.arc(cx, cy, G2 + 6 * s, 0, 7);
             x.stroke();
           } else if (cls === "marks") {
             dot(1.5 * s);
-            line(cx - G - L, cy, cx - G, cy);
-            line(cx + G, cy, cx + G + L, cy);
-            line(cx, cy + G, cx, cy + G + L);
+            line(cx - G2 - L, cy, cx - G2, cy);
+            line(cx + G2, cy, cx + G2 + L, cy);
+            line(cx, cy + G2, cx, cy + G2 + L);
           } else if (cls === "chevron") {
-            const d = G * 0.9, L2 = tick * s * 1.5;
+            const d = G2 * 0.9, L2 = tick * s * 1.5;
             line(cx - d - L2, cy + d * 0.6 + L2 * 0.5, cx - d, cy + d * 0.6);
             line(cx + d + L2, cy + d * 0.6 + L2 * 0.5, cx + d, cy + d * 0.6);
-            line(cx, cy + G, cx, cy + G + L2);
+            line(cx, cy + G2, cx, cy + G2 + L2);
             dot(1.2 * s);
           } else if (cls === "launcher") {
             x.beginPath();
-            x.arc(cx, cy, G, Math.PI * 1.1, Math.PI * 1.9);
+            x.arc(cx, cy, G2, Math.PI * 1.1, Math.PI * 1.9);
             x.stroke();
             x.beginPath();
-            x.arc(cx, cy, G, Math.PI * 0.1, Math.PI * 0.9);
+            x.arc(cx, cy, G2, Math.PI * 0.1, Math.PI * 0.9);
             x.stroke();
-            for (let i = 1; i <= 3; i++) line(cx - (8 - i * 1.5) * s, cy + G + i * 7 * s, cx + (8 - i * 1.5) * s, cy + G + i * 7 * s);
+            for (let i = 1; i <= 3; i++) line(cx - (8 - i * 1.5) * s, cy + G2 + i * 7 * s, cx + (8 - i * 1.5) * s, cy + G2 + i * 7 * s);
             dot(1.4 * s);
           } else {
-            const b = G, k = L;
+            const b = G2, k = L;
             for (const [sx, sy] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) {
               x.beginPath();
               x.moveTo(cx + sx * b, cy + sy * (b - k));
@@ -50692,10 +50693,10 @@ void main(){ vec4 t = vI == 1 ? texture(uF, vU) : texture(uS, vU); if (t.a < .45
           }
         }, col, lwB * s);
         if (extra.reload >= 0 && extra.reload < 1) {
-          const rr4 = Math.max(G + L + 8 * s, 22 * s);
+          const rr5 = Math.max(G2 + L + 8 * s, 22 * s);
           stroke(() => {
             x.beginPath();
-            x.arc(cx, cy, rr4, -Math.PI / 2, -Math.PI / 2 + extra.reload * Math.PI * 2);
+            x.arc(cx, cy, rr5, -Math.PI / 2, -Math.PI / 2 + extra.reload * Math.PI * 2);
             x.stroke();
           }, `rgba(255,255,255,${0.8 * A})`, 2 * s);
         }
@@ -51269,7 +51270,7 @@ void main(){ vec4 t = vI == 1 ? texture(uF, vU) : texture(uS, vU); if (t.a < .45
     out.update = function(dt, mainCam) {
       const g = S.gun;
       if (!g) return;
-      const P = FPG[g], G = GRIP[g];
+      const P = FPG[g], G2 = GRIP[g];
       F.t += dt;
       DT = Math.min(dt, 0.05);
       GRAV.set(0, -9.8, 0).applyQuaternion(_icq.copy(mainCam.quaternion).invert());
@@ -51405,11 +51406,11 @@ void main(){ vec4 t = vI == 1 ? texture(uF, vU) : texture(uS, vU); if (t.a < .45
       F.kick.y += F.kick.yv * dt;
       const pos = hipPos(g).lerp(adsPos(g), F.ads);
       const so = SIGHT[g].clone().applyQuaternion(QB).add(hipPos(g)), CONV = 12, hw = P.rsight ? 1 : 1 - F.ads;
-      let rp = Math.atan2(-so.y, CONV + so.z) * hw, ry = Math.atan2(so.x, CONV + so.z) * hw, rr4 = 0;
+      let rp = Math.atan2(-so.y, CONV + so.z) * hw, ry = Math.atan2(so.x, CONV + so.z) * hw, rr5 = 0;
       if (P.rsight) {
         rp = 0.015;
         ry = 0.035;
-        rr4 = -0.03;
+        rr5 = -0.03;
       }
       const add = (o, r, w) => {
         if (Math.abs(w) < 1e-4) return;
@@ -51418,7 +51419,7 @@ void main(){ vec4 t = vI == 1 ? texture(uF, vU) : texture(uS, vU); if (t.a < .45
         pos.z += o[2] * w;
         rp += r[0] * w;
         ry += r[1] * w;
-        rr4 += r[2] * w;
+        rr5 += r[2] * w;
       };
       {
         const sp = sprintOf(g);
@@ -51434,27 +51435,27 @@ void main(){ vec4 t = vI == 1 ? texture(uF, vU) : texture(uS, vU); if (t.a < .45
         pos.y += M2.pos[1] * c;
         pos.z += M2.pos[2];
         rp += M2.rot[0] * c;
-        rr4 += M2.rot[2] * c;
+        rr5 += M2.rot[2] * c;
       }
       add([0.05, -0.15, 0.05], [-0.55, 0.25, 0.6], F.climb);
       pos.y += Math.sin(F.cph) * 0.018 * F.climb;
-      rr4 += Math.sin(F.cph) * 0.05 * F.climb;
+      rr5 += Math.sin(F.cph) * 0.05 * F.climb;
       add([0.02, -0.13, 0.04], [-0.65, 0.1, 0.25], F.mant);
       ry += F.sway.x;
       rp += F.sway.y;
       pos.x -= F.sway.x * 0.12;
       pos.y -= F.sway.y * 0.1;
       pos.x -= F.inert.x * 4e-3 * (1 - 0.7 * F.ads);
-      rr4 -= F.inert.x * 0.018 * (1 - 0.7 * F.ads);
+      rr5 -= F.inert.x * 0.018 * (1 - 0.7 * F.ads);
       pos.z += F.inert.z * 3e-3 * (1 - 0.7 * F.ads);
       pos.x += Math.sin(F.bob) * 0.011 * bobA;
       pos.y += -Math.abs(Math.cos(F.bob)) * 9e-3 * bobA + 45e-4 * bobA;
-      rr4 += Math.sin(F.bob) * 0.022 * bobA;
+      rr5 += Math.sin(F.bob) * 0.022 * bobA;
       rp += Math.sin(2 * F.bob) * 0.012 * bobA;
       pos.x += Math.sin(F.bob) * 0.026 * sA;
       pos.y += (0.5 - c3) * 0.03 * sA;
       pos.z += (0.5 - c3) * 8e-3 * sA;
-      rr4 += Math.sin(F.bob - 0.35) * 0.1 * sA;
+      rr5 += Math.sin(F.bob - 0.35) * 0.1 * sA;
       ry += Math.sin(F.bob) * 0.06 * sA;
       rp += (c3 - 0.5) * 0.07 * sA;
       out.cam.y = ((0.5 - c3) * 0.014 * sA + (0.64 - Math.abs(Math.cos(F.bob))) * 4e-3 * bobA) * (1 - F.ads);
@@ -51469,7 +51470,7 @@ void main(){ vec4 t = vI == 1 ? texture(uF, vU) : texture(uS, vU); if (t.a < .45
       pos.z += F.rec[0];
       pos.y += F.rec[4];
       rp += F.rec[1];
-      rr4 += F.rec[2];
+      rr5 += F.rec[2];
       ry += F.rec[3];
       if (S.charging) {
         pos.z += 0.01;
@@ -51478,7 +51479,7 @@ void main(){ vec4 t = vI == 1 ? texture(uF, vU) : texture(uS, vU); if (t.a < .45
         pos.y -= 6e-3;
       }
       if (drawing) {
-        if (P.draw === "twirl") rr4 += (1 - sm(drawP, 0.1, 0.8)) * Math.PI * 2;
+        if (P.draw === "twirl") rr5 += (1 - sm(drawP, 0.1, 0.8)) * Math.PI * 2;
         if (P.draw === "flip") rp += (1 - sm(drawP, 0.1, 0.7)) * -1.2;
         if (P.draw === "heavy") rp += bump(drawP, 0.6, 0.78, 0.98) * 0.06;
       }
@@ -51489,7 +51490,7 @@ void main(){ vec4 t = vI == 1 ? texture(uF, vU) : texture(uS, vU); if (t.a < .45
         pos.z += k[2];
         rp += k[3];
         ry += k[4];
-        rr4 += k[5];
+        rr5 += k[5];
       }
       const RL = reloading ? reloadPose(g, P) : null;
       const rs = F.rs || (F.rs = { p: V(), v: V(), r: V(), w: V() });
@@ -51511,7 +51512,7 @@ void main(){ vec4 t = vI == 1 ? texture(uF, vU) : texture(uS, vU); if (t.a < .45
       pos.add(rs.p);
       rp += rs.r.x;
       ry += rs.r.y;
-      rr4 += rs.r.z;
+      rr5 += rs.r.z;
       F.rlInn = MathUtils.damp(F.rlInn || 0, RL ? RL.inn : 0, 6, dt);
       {
         const n = F.rlInn, t = S.time;
@@ -51520,9 +51521,9 @@ void main(){ vec4 t = vI == 1 ? texture(uF, vU) : texture(uS, vU); if (t.a < .45
         pos.z += n * 3e-3 * Math.sin(t * 1.6);
         rp += n * 0.025 * Math.sin(t * 1.7 + 0.4);
         ry += n * 0.015 * Math.sin(t * 2.3 + 1.1);
-        rr4 += n * 0.035 * Math.sin(t * 1.3 + 2);
+        rr5 += n * 0.035 * Math.sin(t * 1.3 + 2);
       }
-      const q = QB.clone().premultiply(eul(rp, ry, rr4));
+      const q = QB.clone().premultiply(eul(rp, ry, rr5));
       const M = new Matrix4().compose(pos, q, V(1, 1, 1));
       base.rifle.setEffectiveWeight(K(g) === "rifle" ? 1 : 0);
       base.pistol.setEffectiveWeight(K(g) === "pistol" ? 1 : 0);
@@ -51536,7 +51537,7 @@ void main(){ vec4 t = vI == 1 ? texture(uF, vU) : texture(uS, vU); if (t.a < .45
       }
       F.hr = window.__hold ? hr : MathUtils.damp(F.hr || 0, hr, 8, dt);
       const RO = hold.ro ? new Matrix4().makeTranslation(hold.ro[0], hold.ro[1], hold.ro[2]) : null, LO = hold.lo ? new Matrix4().makeTranslation(hold.lo[0], hold.lo[1], hold.lo[2]) : null;
-      const GL0 = F.hr ? new Matrix4().makeTranslation(MUZ[g].x, 0, MUZ[g].z).multiply(new Matrix4().makeRotationY(F.hr)).multiply(new Matrix4().makeTranslation(-MUZ[g].x, 0, -MUZ[g].z)).multiply(G.L) : G.L, GL = LO ? LO.clone().multiply(GL0) : GL0;
+      const GL0 = F.hr ? new Matrix4().makeTranslation(MUZ[g].x, 0, MUZ[g].z).multiply(new Matrix4().makeRotationY(F.hr)).multiply(new Matrix4().makeTranslation(-MUZ[g].x, 0, -MUZ[g].z)).multiply(G2.L) : G2.L, GL = LO ? LO.clone().multiply(GL0) : GL0;
       for (const n of COLLAPSE) vb[n].scale.setScalar(1e-3);
       vm.position.set(0, 0, 0);
       vm.rotation.set(0, Math.PI, 0);
@@ -51554,7 +51555,7 @@ void main(){ vec4 t = vI == 1 ? texture(uF, vU) : texture(uS, vU); if (t.a < .45
         vm.updateMatrixWorld(true);
       }
       {
-        const R4 = ARM * 0.94, tR = V().setFromMatrixPosition(M.clone().multiply(G.rootLocal.clone().invert())), tL = V().setFromMatrixPosition(M.clone().multiply(GL));
+        const R4 = ARM * 0.94, tR = V().setFromMatrixPosition(M.clone().multiply(G2.rootLocal.clone().invert())), tL = V().setFromMatrixPosition(M.clone().multiply(GL));
         let dz = 0;
         for (const [b, t] of [[vb.mixamorigRightArm, tR], [vb.mixamorigLeftArm, tL]]) {
           const p = b.getWorldPosition(V()), h2 = R4 * R4 - (p.x - t.x) ** 2 - (p.y - t.y) ** 2, zMax = t.z + Math.sqrt(Math.max(0, h2));
@@ -51575,7 +51576,7 @@ void main(){ vec4 t = vI == 1 ? texture(uF, vU) : texture(uS, vU); if (t.a < .45
       if (drawing && P.draw === "bolt" && REST[g + "_bolt"]) vb[g + "_bolt"].position.y = REST[g + "_bolt"][0].y + 0.045 * bump(drawP, 0.78, 0.86, 0.94);
       if (drawing && P.draw === "boltcheck") vb.sniper_bolt.quaternion.copy(REST.sniper_bolt[1]).multiply(new Quaternion().setFromAxisAngle(V(0, 1, 0), -1.2 * bump(drawP, 0.7, 0.8, 0.95)));
       if (inspecting) inspectParts(g, S.time - F.inspectT);
-      const rh = vb.mixamorigRightHand, H = (RO ? M.clone().multiply(RO) : M.clone()).multiply(G.rootLocal.clone().invert()), hp = V(), hq = new Quaternion();
+      const rh = vb.mixamorigRightHand, H = (RO ? M.clone().multiply(RO) : M.clone()).multiply(G2.rootLocal.clone().invert()), hp = V(), hq = new Quaternion();
       H.decompose(hp, hq, V());
       {
         const aq = ARMQ[K(g) === "pistol" ? "pistol" : "rifle"];
@@ -51590,7 +51591,7 @@ void main(){ vec4 t = vI == 1 ? texture(uF, vU) : texture(uS, vU); if (t.a < .45
       const local = root.parent.matrixWorld.clone().invert().multiply(M);
       local.decompose(root.position, root.quaternion, V());
       root.updateMatrixWorld(true);
-      for (const n in G.fingers) if (n.includes("RightHand")) vb[n].quaternion.copy(G.fingers[n]);
+      for (const n in G2.fingers) if (n.includes("RightHand")) vb[n].quaternion.copy(G2.fingers[n]);
       const HG = HP[g], since = S.time - (F.shotT ?? -9);
       {
         const want = (S.trigger || F.ads > 0.4 || since < 0.45) && !S.sprint && !reloading && !inspecting && !drawing ? 1 : 0;
@@ -51698,8 +51699,8 @@ void main(){ vec4 t = vI == 1 ? texture(uF, vU) : texture(uS, vU); if (t.a < .45
           const j = +n.slice(-1);
           if (!n.includes("Thumb")) flex(n, -(open * 0.35 + regrip) * (j === 1 ? 0.7 : 1) + life + squeeze * 0.5 * (1 - open) * (j > 1 ? 1 : 0) + F.fist * (j > 1 ? 0.7 : 0.4));
         }
-      } else for (const n in G.fingers) if (n.includes("LeftHand")) {
-        vb[n].quaternion.copy(G.fingers[n]);
+      } else for (const n in G2.fingers) if (n.includes("LeftHand")) {
+        vb[n].quaternion.copy(G2.fingers[n]);
         if (!n.includes("Thumb")) flex(n, -0.35 * lw * (1 - F.hold) + 0.6 * F.fist + (window.__curl ?? P.curl ?? 0) * (1 - lw));
       }
       if (RL && RL.gesture) gesture(RL.gesture, RL.gw, RL.handQ);
@@ -52024,7 +52025,7 @@ void main(){ vec4 t = vI == 1 ? texture(uF, vU) : texture(uS, vU); if (t.a < .45
       if (MYTHR[g]) return mythRel(g, riflePose(g, P, sp, R0, x, null, empty ? sp.D[1] : sp.D[0], hit), sp, x, empty ? sp.D[1] : sp.D[0], hit);
       return riflePose(g, P, sp, R0, x, handOf(g, sp, empty), empty ? sp.D[1] : sp.D[0], hit);
     }
-    const MYTHR = { smx: [["RecoilSlide", "rack"]], aru: [["RecoilSlide", "rack"]], grd: [["RecoilSlide", "rack"]], b11: [["RecoilSlide", "rack"]], dnd: [["RecoilSlide", "rack"]], lmu: [["RecoilSlide", "rack"]], dio: [["RecoilSlide", "rack"]], ol2: [["RecoilSlide", "rack"]], dgs: [["RecoilSlide", "rack"]], sgn: [["SpinCore", "flick"], ["RecoilBolt", "rack"]], spd: [["RecoilBolt", "rack"]], sdr: [["SpinCore", "flick"], ["RecoilBolt", "rack"]], smw: [["RecoilBolt", "rack"]], sep: [["SpinCore", "flick"], ["RecoilBolt", "rack"]], smr: [["SpinCore", "flick"], ["RecoilBolt", "rack"]], rhg: [["RecoilBolt", "rack"]], rmp: [["RecoilBolt", "rack"]], pbl: [["SpinCore", "flick"], ["RecoilBolt", "rack"]], plt: [["SpinHelm", "flick"], ["RecoilBolt", "rack"]], msd: [["SpinCore", "flick"], ["RecoilBolt", "rack"]], mgd: [["SpinCore", "flick"]], mdw: [["RecoilBolt", "rack"]], mgc: [["SpinCore", "flick"]], lnh: [["RecoilBolt", "rack"]], kgk: [["RecoilBolt", "rack"]], jjr: [["SpinCore", "flick"], ["RecoilBolt", "rack"]], hlj: [["SpinCore", "flick"], ["RecoilBolt", "rack"]], gry: [["SpinCore", "flick"], ["RecoilBolt", "rack"]], fex: [["SpinCore", "flick"], ["RecoilBolt", "rack"]], elk: [["RecoilBolt", "rack"]], dch: [["RecoilBolt", "rack"]], ddg: [["SpinCore", "flick"], ["RecoilBolt", "rack"]], cpk: [["SpinCore", "flick"], ["RecoilSlide", "rack"]], bdx: [["SpinCore", "flick"], ["RecoilBolt", "rack"]], asg: [["RecoilSlide", "rack"]], fbe: [["SpinCore", "flick"], ["RecoilBolt", "rack"]], rgl: [["RecoilBolt", "rack"]], old: [["RecoilBolt", "rack"], ["SpinCoils", "flick"]], twl: [["SpinRing", "flick"]], pbx: [["SpinCore", "flick"], ["RecoilBolt", "rack"]], ppc: [["RecoilBolt", "rack"]], lsk: [["RecoilBolt", "rack"]], obr: [["SpinCyl", "flick"], ["RecoilHammer", "rack"]], tmu: [["SpinLight", "flick"], ["RecoilSlide", "rack"]], mbz: [["SpinDrum", "flick"], ["RecoilBolt", "rack"]], vld: [["SpinDrum", "flick"], ["RecoilBolt", "rack"]], nhk: [["SpinCyl", "flick"], ["RecoilHammer", "rack"]], slj: [["SpinCoil", "flick"], ["RecoilBolt", "bolt"]], kgc: [["SpinRod", "flick"], ["RecoilSlide", "rack"]], ckm: [["SpinDrum", "flick"], ["RecoilJaw", "rack"]], mlw: [["SpinCage", "flick"], ["RecoilHandle", "rack"]], gbl: [["RecoilSlide", "rack"], ["RecoilHammer", "rack"]], cqc: [["SpinCylinder", "flick"], ["RecoilHammer", "rack"]], bnm: [["SpinOrb", "flick"], ["PulseCoil", "rack"]], bzg: [["SpinBarrels", "flick"], ["SpinCore", "flick"]], srk: [["SpinDrum", "flick"]], abc: [["SpinCollar", "twist"], ["RecoilBolt", "rack"]], bok: [["RecoilSleeve", "charge"], ["SpinRingRev", "flick"]] };
+    const MYTHR = { smx: [["RecoilSlide", "rack"]], aru: [["RecoilSlide", "rack"]], grd: [["RecoilSlide", "rack"]], b11: [["RecoilSlide", "rack"]], dnd: [["RecoilSlide", "rack"]], lmu: [["RecoilSlide", "rack"]], dio: [["RecoilSlide", "rack"]], ol2: [["RecoilSlide", "rack"]], dgs: [["RecoilSlide", "rack"]], sgn: [["SpinCore", "flick"], ["RecoilBolt", "rack"]], spd: [["RecoilBolt", "rack"]], sdr: [["SpinCore", "flick"], ["RecoilBolt", "rack"]], smw: [["RecoilBolt", "rack"]], sep: [["SpinCore", "flick"], ["RecoilBolt", "rack"]], smr: [["SpinCore", "flick"], ["RecoilBolt", "rack"]], rhg: [["RecoilBolt", "rack"]], rmp: [["RecoilBolt", "rack"]], pbl: [["SpinCore", "flick"], ["RecoilBolt", "rack"]], plt: [["SpinHelm", "flick"], ["RecoilBolt", "rack"]], msd: [["SpinCore", "flick"], ["RecoilBolt", "rack"]], mgd: [["SpinCore", "flick"]], mdw: [["RecoilBolt", "rack"]], lnh: [["RecoilBolt", "rack"]], kgk: [["RecoilBolt", "rack"]], jjr: [["SpinCore", "flick"], ["RecoilBolt", "rack"]], hlj: [["SpinCore", "flick"], ["RecoilBolt", "rack"]], gry: [["SpinCore", "flick"], ["RecoilBolt", "rack"]], fex: [["SpinCore", "flick"], ["RecoilBolt", "rack"]], elk: [["RecoilBolt", "rack"]], dch: [["RecoilBolt", "rack"]], ddg: [["SpinCore", "flick"], ["RecoilBolt", "rack"]], cpk: [["SpinCore", "flick"], ["RecoilSlide", "rack"]], bdx: [["SpinCore", "flick"], ["RecoilBolt", "rack"]], asg: [["RecoilSlide", "rack"]], fbe: [["SpinCore", "flick"], ["RecoilBolt", "rack"]], rgl: [["RecoilBolt", "rack"]], old: [["RecoilBolt", "rack"], ["SpinCoils", "flick"]], twl: [["SpinRing", "flick"]], pbx: [["SpinCore", "flick"], ["RecoilBolt", "rack"]], ppc: [["RecoilBolt", "rack"]], lsk: [["RecoilBolt", "rack"]], obr: [["SpinCyl", "flick"], ["RecoilHammer", "rack"]], tmu: [["SpinLight", "flick"], ["RecoilSlide", "rack"]], mbz: [["SpinDrum", "flick"], ["RecoilBolt", "rack"]], vld: [["SpinDrum", "flick"], ["RecoilBolt", "rack"]], nhk: [["SpinCyl", "flick"], ["RecoilHammer", "rack"]], slj: [["SpinCoil", "flick"], ["RecoilBolt", "bolt"]], kgc: [["SpinRod", "flick"], ["RecoilSlide", "rack"]], ckm: [["SpinDrum", "flick"], ["RecoilJaw", "rack"]], mlw: [["SpinCage", "flick"], ["RecoilHandle", "rack"]], gbl: [["RecoilSlide", "rack"], ["RecoilHammer", "rack"]], cqc: [["SpinCylinder", "flick"], ["RecoilHammer", "rack"]], bnm: [["SpinOrb", "flick"], ["PulseCoil", "rack"]], bzg: [["SpinBarrels", "flick"], ["SpinCore", "flick"]], srk: [["SpinDrum", "flick"]], abc: [["SpinCollar", "twist"], ["RecoilBolt", "rack"]], bok: [["RecoilSleeve", "charge"], ["SpinRingRev", "flick"]] };
     const _s2 = (a, b, x) => {
       const t = Math.min(1, Math.max(0, (x - a) / (b - a)));
       return t * t * (3 - 2 * t);
@@ -53067,14 +53068,14 @@ void main(){ vec4 t = vI == 1 ? texture(uF, vU) : texture(uS, vU); if (t.a < .45
           this.lastHeat = 0;
           this.lastShot = -9;
           this.plk = {};
-          const G = (v, to) => {
+          const G2 = (v, to) => {
             const g = ac.createGain();
             g.gain.value = v;
             if (to) g.connect(to);
             return g;
           };
-          this.duck = G(1, out);
-          this.vol = G(0, this.duck);
+          this.duck = G2(1, out);
+          this.vol = G2(0, this.duck);
           this.level = level;
           const lim = ac.createDynamicsCompressor();
           lim.threshold.value = -12;
@@ -53098,44 +53099,44 @@ void main(){ vec4 t = vI == 1 ? texture(uF, vU) : texture(uS, vU); if (t.a < .45
             }
           }
           rv.buffer = ir;
-          rv.connect(G(0.9, this.mix));
+          rv.connect(G2(0.9, this.mix));
           this.rv = rv;
           const bus = (dry, wet) => {
-            const b = G(1);
-            b.connect(G(dry, this.mix));
-            b.connect(G(wet, rv));
+            const b = G2(1);
+            b.connect(G2(dry, this.mix));
+            b.connect(G2(wet, rv));
             return b;
           };
           this.pad = bus(0.7, 0.5);
           this.bass = bus(1, 0.08);
           this.whi = bus(0.45, 0.8);
-          this.war = G(0);
-          this.war.connect(G(1, this.mix));
-          this.war.connect(G(0.3, rv));
-          this.gtr = G(1.9);
-          const trem = G(0.8), amp = ac.createBiquadFilter();
+          this.war = G2(0);
+          this.war.connect(G2(1, this.mix));
+          this.war.connect(G2(0.3, rv));
+          this.gtr = G2(1.9);
+          const trem = G2(0.8), amp = ac.createBiquadFilter();
           amp.type = "peaking";
           amp.frequency.value = 1500;
           amp.gain.value = 4;
           amp.Q.value = 0.7;
-          const lfo = ac.createOscillator(), ld = G(0.2, trem.gain);
+          const lfo = ac.createOscillator(), ld = G2(0.2, trem.gain);
           lfo.frequency.value = 4.4;
           lfo.connect(ld);
           lfo.start();
-          const dl = ac.createDelay(2), fb = G(0.32, dl), dw = G(0.3);
+          const dl = ac.createDelay(2), fb = G2(0.32, dl), dw = G2(0.3);
           dl.delayTime.value = ST * 3;
           dl.connect(fb);
           dl.connect(dw);
           this.gtr.connect(amp).connect(trem);
-          trem.connect(G(0.8, this.mix));
-          trem.connect(G(0.5, rv));
+          trem.connect(G2(0.8, this.mix));
+          trem.connect(G2(0.5, rv));
           trem.connect(dl);
           dw.connect(this.mix);
-          dw.connect(G(0.5, rv));
+          dw.connect(G2(0.5, rv));
           const nb = ac.createBuffer(1, ac.sampleRate * 4, ac.sampleRate), nd = nb.getChannelData(0);
           for (let i = 0; i < nd.length; i++) nd[i] = Math.random() * 2 - 1;
           this.nb = nb;
-          const w = ac.createBufferSource(), wf = ac.createBiquadFilter(), wg = G(0.02, this.mix), wl = ac.createOscillator(), wd = G(160, wf.frequency), wa = G(0.01, wg.gain);
+          const w = ac.createBufferSource(), wf = ac.createBiquadFilter(), wg = G2(0.02, this.mix), wl = ac.createOscillator(), wd = G2(160, wf.frequency), wa = G2(0.01, wg.gain);
           w.buffer = nb;
           w.loop = true;
           wf.type = "bandpass";
@@ -53782,6 +53783,26 @@ void main(){ vec4 t = vI == 1 ? texture(uF, vU) : texture(uS, vU); if (t.a < .45
     }
     return ok;
   }
+  function sfxSplat(d = 10, pan = 0, vol2 = 1) {
+    if (!AC) return false;
+    let i;
+    do {
+      i = Math.floor(Math.random() * 3);
+    } while (i === SPLN);
+    SPLN = i;
+    const buf = MYB["mgc_splat" + i];
+    if (!buf) return false;
+    const s = AC.createBufferSource(), a = AC.createGain(), f = AC.createBiquadFilter(), P = AC.createStereoPanner();
+    s.buffer = buf;
+    s.playbackRate.value = rnd(0.06);
+    a.gain.value = vol2 / (1 + Math.pow(d / 22, 1.4));
+    f.type = "lowpass";
+    f.frequency.value = 18e3 / (1 + Math.pow(d / 30, 1.5));
+    P.pan.value = Math.max(-0.75, Math.min(0.75, pan * 0.8));
+    s.connect(f).connect(a).connect(P).connect(gdest(0.25));
+    s.start(AC.currentTime + Math.min(0.3, d / 343));
+    return true;
+  }
   function sfxMyth(g, act) {
     if (AC) mythPlay(g, act);
   }
@@ -53916,7 +53937,7 @@ void main(){ vec4 t = vI == 1 ? texture(uF, vU) : texture(uS, vU); if (t.a < .45
     g.setTargetAtTime(0.8, t + at2 + 0.4, 0.28);
     return { at: at2, du };
   }
-  var AC, OUT, VERB, GUN, BLAST, rnd, NB, crack, tail, crackle, R, hash2, CLS, energy, SAMP, POOL, BASE_RATE, PUNCH, FOLEY, FAM, CUR, ENER, CURG, MYS, MYB, CATS, CATP, CATF, MOVE, WORLD, PREP, LASTSTEP, FL, BOOMS, BLAST_T, BLAST_L, SFX_KEYS;
+  var AC, OUT, VERB, GUN, BLAST, rnd, NB, crack, tail, crackle, R, hash2, CLS, energy, SAMP, POOL, BASE_RATE, PUNCH, FOLEY, FAM, CUR, ENER, CURG, MYS, MYB, CATS, CATP, CATF, MOVE, WORLD, PREP, SPLN, LASTSTEP, FL, BOOMS, BLAST_T, BLAST_L, SFX_KEYS;
   var init_sfx = __esm({
     "src/sfx.js"() {
       AC = null;
@@ -54778,14 +54799,14 @@ void main(){ vec4 t = vI == 1 ? texture(uF, vU) : texture(uS, vU); if (t.a < .45
         },
         mgc: {
           real: 1,
-          files: { boom: "wav", whoosh: "wav", tail: "wav", out: "wav", load: "wav", rack: "wav", equip: "wav", impact: "wav" },
-          // Magma Cannon: deep volcanic boom + lava hiss; 12 ga blast + roaring flame whoosh out of the vents, fire crackle tail, pump rack
-          shot: [["boom", 1, 1, 0, 0], ["whoosh", 1.1, 0.35, 0.03, 0], ["tail", 1, 0.4, 0.2, 0]],
+          files: { shot: "magma_shot.wav", roar: "magma_roar.wav", tail: "magma_tail.wav", splat0: "magma_splat0.wav", splat1: "magma_splat1.wav", splat2: "magma_splat2.wav", out: "magma_out.wav", load: "magma_load.wav", rack: "magma_rack.wav", equip: "magma_equip.wav" },
+          // Magma Cannon (Sonniss GDC): wet volcanic thump, roaring globs, Kilauea lava crackle; mud splat + sizzle where they land (mkmagma.py)
+          shot: [["shot", 1, 1.15, 0, 0], ["roar", 1, 0.5, 0.05, 0], ["tail", 1, 0.38, 0.22, 0]],
           magout: [["out", 1, 0.85, 0, 0]],
           magin: [["load", 1, 0.95, 0, 0]],
           rack: [["rack", 1, 0.95, 0, 0]],
           equip: [["equip", 1, 0.7, 0, 0]],
-          impact: [["impact", 1, 0.8, 0, 0]]
+          impact: [["splat0", 1, 0.8, 0, 0]]
         },
         mdw: {
           real: 1,
@@ -55212,12 +55233,187 @@ void main(){ vec4 t = vI == 1 ? texture(uF, vU) : texture(uS, vU); if (t.a < .45
       ];
       WORLD = ["whiz", "cas_a", "cas_b", "cas_s", "imp_c", "imp_m"];
       PREP = /* @__PURE__ */ new Map();
+      SPLN = -1;
       LASTSTEP = -1;
       FL = { on: false };
       BOOMS = ["b0", "b1", "b2", "b3", "t0", "t1", "t2", "d0", "d1", "d2", "f0", "f1"];
       BLAST_T = [];
       BLAST_L = {};
       SFX_KEYS = Object.keys(R);
+    }
+  });
+
+  // src/magmafx.js
+  function createMagmaFX(scene, api) {
+    const g = new IcosahedronGeometry(1, 3), iH = new InstancedBufferAttribute(new Float32Array(MAX * 4), 4);
+    iH.setUsage(DynamicDrawUsage);
+    g.setAttribute("iH", iH);
+    const U = { uT: { value: 0 } }, mesh = new InstancedMesh(g, new ShaderMaterial({ uniforms: U, vertexShader: VS2, fragmentShader: FS2 }), MAX);
+    mesh.frustumCulled = false;
+    mesh.count = 0;
+    scene.add(mesh);
+    const globs = [], bits = [], m4 = new Matrix4(), q = new Quaternion(), s3 = new Vector3(), v = new Vector3(), Z = new Vector3(0, 0, 1), Y = new Vector3(0, 1, 0);
+    const bit = (p, vel, r, o = {}) => {
+      if (bits.length > MAX - 24) {
+        const i = bits.findIndex((b) => b.stuck);
+        bits.splice(i < 0 ? 0 : i, 1);
+      }
+      bits.push({ p: p.clone(), v: vel.clone(), r, heat: 0.85, seed: Math.random(), t: 0, life: rr(4.5, 7), ...o });
+    };
+    const path = (B, t, out) => {
+      out.copy(B.o).addScaledVector(B.d, B.spd * t);
+      out.y -= 0.5 * B.g * t * t;
+      return out;
+    };
+    function fire(B) {
+      B.off = B.a.clone().sub(B.o);
+      B.t = 0;
+      B.seed = Math.random();
+      B.p = B.a.clone();
+      B.e = B.o.clone();
+      B.v = B.d.clone();
+      B.drip = 0;
+      B.tr = 0;
+      B.sp = new Sprite(new SpriteMaterial({ map: api.glow, color: 16738842, blending: AdditiveBlending, depthWrite: false, transparent: true, opacity: 0.32, toneMapped: false }));
+      B.sp.frustumCulled = false;
+      B.sp.position.copy(B.p);
+      scene.add(B.sp);
+      if (B.lit) {
+        B.L = api.light();
+        B.L.color.setHex(16738848);
+        B.L.intensity = 60;
+        B.L.position.copy(B.p);
+      }
+      globs.push(B);
+    }
+    function spit(a, d, n = 9) {
+      for (let i = 0; i < n; i++) bit(a, v.copy(d).multiplyScalar(rr(3, 9)).add(new Vector3(rr(-1.3, 1.3), rr(-0.4, 1.8), rr(-1.3, 1.3))), rr(6e-3, 0.016), { life: rr(0.8, 1.6), noP: 1 });
+    }
+    function splat(p, n, K, pool = true) {
+      const N = n ? n.clone() : Y.clone(), e = Math.round((api.low() ? 7 : 15) * (0.5 + 0.5 * K));
+      for (let i = 0; i < e; i++) {
+        const d = new Vector3(rr(-1, 1), rr(-0.2, 1), rr(-1, 1)).normalize().addScaledVector(N, 0.9).normalize();
+        bit(v.copy(p).addScaledVector(N, 0.08).clone(), d.multiplyScalar(rr(2.2, 7.5) * Math.sqrt(K)), rr(0.025, 0.075) * K * (i % 4 ? 1 : 1.5));
+      }
+      if (n && pool) bits.push({ p: p.clone().addScaledVector(N, 0.01), v: new Vector3(), r: rr(0.42, 0.55) * K, heat: 0.95, seed: Math.random(), t: 0, life: rr(6.5, 8.5), stuck: 1, n: N, st: 0 });
+    }
+    function tick(dt) {
+      U.uT.value += dt;
+      let w = 0;
+      for (let i = globs.length - 1; i >= 0; i--) {
+        const B = globs[i];
+        B.t += dt;
+        const e1 = path(B, B.t, new Vector3()), hit = api.hit(B.e, e1) || (B.t > 3 ? { point: e1.clone(), t: 3, h: null } : null);
+        s3.copy(B.p);
+        B.e.copy(e1);
+        if (hit) B.p.copy(hit.point);
+        else {
+          const k = Math.max(0, 1 - B.t / 0.3);
+          B.p.copy(e1).addScaledVector(B.off, k * k);
+        }
+        if (dt > 0) B.v.copy(B.p).sub(s3).divideScalar(Math.max(dt, 1e-3));
+        B.sp.position.copy(B.p);
+        B.sp.scale.setScalar(B.r * rr(5.4, 6.4));
+        if (B.L) B.L.position.copy(B.p);
+        if ((B.tr -= dt) < 0) {
+          B.tr = api.low() ? 0.04 : 0.022;
+          const c = rr(0.05, 0.09), bk = Math.min(B.t, 0.012 + B.r * 0.05);
+          api.boom.add({ x: B.p.x - B.v.x * bk, y: B.p.y - B.v.y * bk + B.r * 0.3, z: B.p.z - B.v.z * bk, vx: B.v.x * 0.12 + rr(-0.4, 0.4), vy: B.v.y * 0.12 + rr(0, 0.6), vz: B.v.z * 0.12 + rr(-0.4, 0.4), drag: 3, buoy: 1.4, s0: B.r * 0.7, s1: B.r * rr(1.3, 2.1), gk: 6, life: rr(0.14, 0.32), heat: rr(0.8, 1.05), cool: 4.5, a: 0.3, r: c, g: c * 0.9, b: c * 0.8, e0: 0.12, spin: rr(-2, 2), gy: -99 });
+        }
+        if ((B.drip -= dt) < 0) {
+          B.drip = rr(0.03, 0.07);
+          bit(B.p, v.copy(B.v).multiplyScalar(0.55).add(new Vector3(rr(-0.8, 0.8), rr(-1, 0.5), rr(-0.8, 0.8))), B.r * rr(0.14, 0.3), { life: rr(1.2, 2.4) });
+        }
+        if (hit) {
+          scene.remove(B.sp);
+          B.sp.material.dispose();
+          if (B.L) api.free(B.L);
+          globs.splice(i, 1);
+          B.done(hit);
+        }
+      }
+      for (const B of globs) {
+        const l = Math.min(0.55, B.v.length() * 0.012), th = 1 / Math.sqrt(1 + l);
+        q.setFromUnitVectors(Z, s3.copy(B.v).normalize());
+        m4.compose(B.p, q, s3.set(B.r * th, B.r * th, B.r * (1 + l)));
+        mesh.setMatrixAt(w, m4);
+        iH.setXYZW(w++, 0.74, B.seed, 0.24, 2.6);
+      }
+      for (let i = bits.length - 1; i >= 0; i--) {
+        const b = bits[i];
+        b.t += dt;
+        if (b.t > b.life) {
+          bits.splice(i, 1);
+          continue;
+        }
+        if (!b.stuck) {
+          b.v.y -= G * dt;
+          b.v.multiplyScalar(Math.exp(-0.5 * dt));
+          b.p.addScaledVector(b.v, dt);
+          b.heat *= Math.exp(-0.45 * dt);
+          const gy = api.ground(b.p.x, b.p.z, b.p.y + 0.4);
+          if (b.p.y <= gy + b.r * 0.4 && b.v.y < 0) {
+            if (b.noP) {
+              bits.splice(i, 1);
+              continue;
+            }
+            b.p.y = gy + 4e-3;
+            b.stuck = 1;
+            b.n = Y;
+            b.st = b.t;
+            b.r *= rr(1.5, 2.1);
+          }
+        } else b.heat *= Math.exp(-(b.r > 0.15 ? 0.2 : 0.34) * dt);
+      }
+      for (const b of bits) {
+        if (w >= MAX) break;
+        const out = Math.min(1, (b.life - b.t) / 0.7);
+        if (b.stuck) {
+          const k = 1 - Math.exp(-(b.t - b.st) * 11);
+          q.setFromUnitVectors(Z, b.n);
+          s3.set(b.r * (0.45 + 0.55 * k) * out, b.r * (0.45 + 0.55 * k) * out * (0.75 + 0.25 * b.seed), b.r * (0.5 - 0.36 * k) * out);
+          m4.compose(b.p, q, s3);
+          iH.setXYZW(w, b.heat, b.seed, 0.24, 0.5);
+        } else {
+          const sp = b.v.length(), l = Math.min(1.6, sp * 0.16), th = 1 / Math.sqrt(1 + l);
+          q.setFromUnitVectors(Z, sp > 0.01 ? s3.copy(b.v).divideScalar(sp) : Z);
+          m4.compose(b.p, q, s3.set(b.r * th * out, b.r * th * out, b.r * (1 + l) * out));
+          iH.setXYZW(w, b.heat, b.seed, 0.22, 2);
+        }
+        mesh.setMatrixAt(w++, m4);
+      }
+      mesh.count = w;
+      if (w) {
+        mesh.instanceMatrix.needsUpdate = true;
+        iH.needsUpdate = true;
+      }
+    }
+    return { fire, spit, splat, tick, globs, bits };
+  }
+  var MAX, rr, G, VS2, FS2;
+  var init_magmafx = __esm({
+    "src/magmafx.js"() {
+      init_three_module();
+      MAX = 220;
+      rr = (a, b) => a + Math.random() * (b - a);
+      G = 9.8;
+      VS2 = `attribute vec4 iH; uniform float uT; varying vec3 vO; varying vec3 vN; varying vec4 vH; varying vec3 vV;
+float w3(vec3 p){ return sin(p.x * 2.1 + sin(p.y * 1.7 + p.z)) * cos(p.y * 2.3 + sin(p.z * 1.9)) * 0.6 + sin(p.z * 3.7 + p.x * 2.9 + p.y) * 0.4; }
+void main(){ vec3 n = normalize(position); float t = uT * iH.w + iH.y * 17.0; float d = w3(n * 1.25 + vec3(t * 1.3, -t, iH.y * 9.0)); vec3 p = position * (1.0 + iH.z * d);
+ vO = n * 1.25 + iH.y * 31.0; vH = iH; vec4 wp = instanceMatrix * vec4(p, 1.0); vec4 mv = viewMatrix * modelMatrix * wp; vV = -mv.xyz; mat3 m = mat3(instanceMatrix); vec3 s2 = vec3(dot(m[0], m[0]), dot(m[1], m[1]), dot(m[2], m[2]));
+ vN = normalize((viewMatrix * vec4(m * (n / s2), 0.0)).xyz); gl_Position = projectionMatrix * mv; }`;
+      FS2 = `uniform float uT; varying vec3 vO; varying vec3 vN; varying vec4 vH; varying vec3 vV;
+float h(vec3 p){ p = fract(p * 0.3183099 + 0.1); p *= 17.0; return fract(p.x * p.y * p.z * (p.x + p.y + p.z)); }
+float n3(vec3 x){ vec3 i = floor(x), f = fract(x); f = f * f * (3.0 - 2.0 * f); return mix(mix(mix(h(i), h(i + vec3(1,0,0)), f.x), mix(h(i + vec3(0,1,0)), h(i + vec3(1,1,0)), f.x), f.y), mix(mix(h(i + vec3(0,0,1)), h(i + vec3(1,0,1)), f.x), mix(h(i + vec3(0,1,1)), h(i + vec3(1,1,1)), f.x), f.y), f.z); }
+void main(){ float fl = uT * 0.35 * vH.w; vec3 q = vO * 2.3 + vec3(0.0, fl, fl * 0.6); float a = n3(q), b = n3(q * 2.3 + a * 1.8), c = n3(q * 5.1), n = a * 0.55 + b * 0.3 + c * 0.15;
+ float crack = 1.0 - smoothstep(0.0, 0.10, abs(a * 0.6 + b * 0.4 - 0.5)); float heat = vH.x, skin = smoothstep(heat * 0.95 - 0.12, heat * 0.95 + 0.10, n + 0.10);
+ float t = heat * (1.0 - 0.72 * skin) + crack * skin * heat * 0.75 + (0.5 - n) * 0.35 * heat; t = clamp(t, 0.0, 1.25);
+ vec3 e = vec3(3.0 * smoothstep(0.06, 0.80, t), 1.0 * pow(max(t - 0.14, 0.0), 2.0), 0.16 * pow(max(t - 0.5, 0.0), 3.0));
+ vec3 N = normalize(vN), V = normalize(vV); float up = 0.5 + 0.5 * N.y, f = pow(1.0 - max(dot(N, V), 0.0), 2.0); vec3 rock = vec3(0.045, 0.040, 0.038) * (0.5 + 1.2 * up) * (0.6 + 0.8 * c);
+ gl_FragColor = vec4(rock * skin + e * (1.0 - 0.35 * f), 1.0);
+ #include <tonemapping_fragment>
+ #include <colorspace_fragment>
+}`;
     }
   });
 
@@ -55289,7 +55485,7 @@ void main(){ vec4 t = vI == 1 ? texture(uF, vU) : texture(uS, vU); if (t.a < .45
         const q = new Quaternion().setFromUnitVectors(new Vector3(0, 1, 0), dir);
         for (let i = 0; i < 2; i++) {
           const m = new Mesh(plane, new MeshBasicMaterial({ map: PETAL[R2() * 4 | 0], color: hue.clone().lerp(new Color(16765088), 0.4), blending: AdditiveBlending, transparent: true, depthWrite: false, side: DoubleSide, toneMapped: false }));
-          m.scale.set(k * 0.8, k * rr(1.8, 2.6), 1);
+          m.scale.set(k * 0.8, k * rr2(1.8, 2.6), 1);
           m.quaternion.copy(q).multiply(new Quaternion().setFromAxisAngle(new Vector3(0, 1, 0), i * Math.PI / 2 + R2()));
           m.frustumCulled = false;
           m.renderOrder = 6;
@@ -55299,7 +55495,7 @@ void main(){ vec4 t = vI == 1 ? texture(uF, vU) : texture(uS, vU); if (t.a < .45
       }
       if (o.brake) for (const sg of [1, -1]) {
         const m = new Mesh(plane, new MeshBasicMaterial({ map: PETAL[R2() * 4 | 0], color: hue, blending: AdditiveBlending, transparent: true, depthWrite: false, side: DoubleSide, toneMapped: false }));
-        m.scale.set(k * 0.4, k * rr(0.9, 1.3), 1);
+        m.scale.set(k * 0.4, k * rr2(0.9, 1.3), 1);
         m.quaternion.setFromUnitVectors(new Vector3(0, 1, 0), side.clone().multiplyScalar(sg).addScaledVector(dir, 0.35).normalize());
         m.frustumCulled = false;
         scene.add(m);
@@ -55313,13 +55509,13 @@ void main(){ vec4 t = vI == 1 ? texture(uF, vU) : texture(uS, vU); if (t.a < .45
           const w = sprite(scene, ARC[R2() * 4 | 0], hue.clone().lerp(new Color(16777215), i % 2 ? 0.55 : 0.15), NormalBlending, 1);
           w.material.toneMapped = false;
           w.material.rotation = R2() * 6.28;
-          w.scale.setScalar(k * rr(1.3, 2.3));
-          add(w, { t: -i * 0.016, life: rr(0.05, 0.1), flick: 1, off: dir.clone().multiplyScalar(k * rr(0.1, 0.9)).addScaledVector(side, k * rr(-0.8, 0.8)).addScaledVector(vup, k * rr(-0.6, 0.6)) });
+          w.scale.setScalar(k * rr2(1.3, 2.3));
+          add(w, { t: -i * 0.016, life: rr2(0.05, 0.1), flick: 1, off: dir.clone().multiplyScalar(k * rr2(0.1, 0.9)).addScaledVector(side, k * rr2(-0.8, 0.8)).addScaledVector(vup, k * rr2(-0.6, 0.6)) });
         }
       }
       const n = o.needles || 1, fan = o.fan || 0, L = o.nlen || 0.4;
       if (!o.noNeedle) for (let i = 0; i < n; i++) {
-        const an = i / n * 6.283 + rot, sp = n > 1 ? fan * rr(0.35, 1) : 0, d = dir.clone().addScaledVector(side, Math.cos(an) * sp).addScaledVector(vup, Math.sin(an) * sp).normalize(), ln = L * (n > 1 ? rr(0.55, 1) : 1), wd = (o.nw || 35e-4) * (n > 1 ? 0.7 : 1);
+        const an = i / n * 6.283 + rot, sp = n > 1 ? fan * rr2(0.35, 1) : 0, d = dir.clone().addScaledVector(side, Math.cos(an) * sp).addScaledVector(vup, Math.sin(an) * sp).normalize(), ln = L * (n > 1 ? rr2(0.55, 1) : 1), wd = (o.nw || 35e-4) * (n > 1 ? 0.7 : 1);
         for (const [c, w, op, ro] of [[hue, 2.6, 0.75, 7], [new Color(16777215).lerp(hue, E ? 0.18 : 0.08), 1, 1, 8]]) {
           const m = new Mesh(needleGeo, new MeshBasicMaterial({ color: c, transparent: true, opacity: op, depthWrite: false, toneMapped: false }));
           m.frustumCulled = false;
@@ -55337,22 +55533,22 @@ void main(){ vec4 t = vI == 1 ? texture(uF, vU) : texture(uS, vU); if (t.a < .45
       Ls.L.intensity = (o.fp ? 26 : 90) * k;
       Ls.t = life * 1.2;
       Ls.i0 = Ls.L.intensity;
-      for (let i = 0; i < (o.sparks ?? 5); i++) spk(scene, pos.clone().addScaledVector(dir, k * 0.2), dir.clone().multiplyScalar(rr(2, 7) * (o.fp ? 0.6 : 1)).addScaledVector(side, rr(-1.6, 1.6)).addScaledVector(vup, rr(-0.8, 1.8)), i % 3 ? o.sparkCol || 16756816 : 16777215, rr(0.08, 0.26), k * 0.022, 0.8);
+      for (let i = 0; i < (o.sparks ?? 5); i++) spk(scene, pos.clone().addScaledVector(dir, k * 0.2), dir.clone().multiplyScalar(rr2(2, 7) * (o.fp ? 0.6 : 1)).addScaledVector(side, rr2(-1.6, 1.6)).addScaledVector(vup, rr2(-0.8, 1.8)), i % 3 ? o.sparkCol || 16756816 : 16777215, rr2(0.08, 0.26), k * 0.022, 0.8);
     }
     function smoke(scene, pos, dir, o = {}) {
       const n = o.n || 3, k = o.k || 0.2;
       for (let i = 0; i < n; i++) {
         const s = sprite(scene, SMOKE[R2() * 3 | 0], new Color(o.col || 14210768), NormalBlending, 0);
         s.material.rotation = R2() * 6;
-        s.position.copy(pos).addScaledVector(dir, k * rr(0.4, 1.6));
+        s.position.copy(pos).addScaledVector(dir, k * rr2(0.4, 1.6));
         s.visible = false;
-        addP({ o: s, t: -rr(0.025, 0.06), life: rr(1.1, 2.1) * (o.life || 1), kind: "smoke", v: dir.clone().multiplyScalar(rr(0.6, 1.8)).add(new Vector3(rr(-0.15, 0.15), rr(0.1, 0.3), rr(-0.15, 0.15))), s0: k * rr(0.5, 0.9), s1: k * rr(2.8, 4.5), op: (o.op || 0.32) * rr(0.7, 1) });
+        addP({ o: s, t: -rr2(0.025, 0.06), life: rr2(1.1, 2.1) * (o.life || 1), kind: "smoke", v: dir.clone().multiplyScalar(rr2(0.6, 1.8)).add(new Vector3(rr2(-0.15, 0.15), rr2(0.1, 0.3), rr2(-0.15, 0.15))), s0: k * rr2(0.5, 0.9), s1: k * rr2(2.8, 4.5), op: (o.op || 0.32) * rr2(0.7, 1) });
       }
     }
     function wisp(scene, pos) {
       const s = sprite(scene, SMOKE[R2() * 3 | 0], new Color(13619151), NormalBlending, 0);
       s.position.copy(pos);
-      addP({ o: s, t: 0, life: rr(1.2, 1.8), kind: "smoke", v: new Vector3(rr(-0.05, 0.05), rr(0.25, 0.45), rr(-0.05, 0.05)), s0: 0.015, s1: rr(0.08, 0.14), op: 0.18 });
+      addP({ o: s, t: 0, life: rr2(1.2, 1.8), kind: "smoke", v: new Vector3(rr2(-0.05, 0.05), rr2(0.25, 0.45), rr2(-0.05, 0.05)), s0: 0.015, s1: rr2(0.08, 0.14), op: 0.18 });
     }
     function spk(scene, pos, v, col, life, w = 4e-3, grav = 1) {
       const m = new Mesh(streakGeo, new MeshBasicMaterial({ color: col, blending: AdditiveBlending, transparent: true, depthWrite: false, toneMapped: false }));
@@ -55372,37 +55568,37 @@ void main(){ vec4 t = vI == 1 ? texture(uF, vU) : texture(uS, vU); if (t.a < .45
         const base = new Mesh(new CylinderGeometry(0.0113, 0.0113, 0.016, 10).translate(0, -0.07 * 0.32 + 8e-3, 0), brass);
         m.add(base);
       }
-      const v = right.clone().multiplyScalar(rr(1.6, 2.6) * (o.pow || 1)).addScaledVector(up, rr(1.2, 2.2)).addScaledVector(back, rr(0.2, 0.7));
-      addP({ o: m, t: 0, life: o.life || 5, kind: "shell", v, w: new Vector3(rr(-30, 30), rr(-8, 8), rr(-30, 30)), hot: kind !== "shell" && kind !== "link", ground: o.ground ?? 0.012, onBounce: o.onBounce, b: 0 });
+      const v = right.clone().multiplyScalar(rr2(1.6, 2.6) * (o.pow || 1)).addScaledVector(up, rr2(1.2, 2.2)).addScaledVector(back, rr2(0.2, 0.7));
+      addP({ o: m, t: 0, life: o.life || 5, kind: "shell", v, w: new Vector3(rr2(-30, 30), rr2(-8, 8), rr2(-30, 30)), hot: kind !== "shell" && kind !== "link", ground: o.ground ?? 0.012, onBounce: o.onBounce, b: 0 });
     }
     function impact(scene, p, n, surface = "concrete", o = {}) {
       const S = SURF[surface] || SURF.concrete, k = o.k || 1;
       const pop = sprite(scene, STAR[R2() * 4 | 0], new Color(surface === "metal" ? 16773328 : 16767136), AdditiveBlending, 0.9);
       pop.position.copy(p).addScaledVector(n, 0.01);
-      pop.scale.setScalar(rr(0.05, 0.09) * k);
+      pop.scale.setScalar(rr2(0.05, 0.09) * k);
       pop.material.rotation = R2() * 6;
       addP({ o: pop, t: 0, life: 0.035, kind: "flash", s0: pop.scale.x });
       for (let i = 0; i < 3; i++) {
         const s = sprite(scene, SMOKE[R2() * 3 | 0], new Color(S.dust), NormalBlending, 0);
         s.position.copy(p).addScaledVector(n, 0.02);
         s.material.rotation = R2() * 6;
-        addP({ o: s, t: -i * 0.04, life: rr(0.5, 1.1) * (i ? 1.4 : 1), kind: "smoke", v: n.clone().multiplyScalar(rr(0.6, 1.6) / (i + 1)).add(new Vector3(rr(-0.2, 0.2), rr(0, 0.25), rr(-0.2, 0.2))), s0: 0.04 * k, s1: rr(0.22, 0.42) * k * (i ? 1.3 : 1), op: (surface === "metal" ? 0.25 : 0.5) * (i ? 0.6 : 1), drag: 3 });
+        addP({ o: s, t: -i * 0.04, life: rr2(0.5, 1.1) * (i ? 1.4 : 1), kind: "smoke", v: n.clone().multiplyScalar(rr2(0.6, 1.6) / (i + 1)).add(new Vector3(rr2(-0.2, 0.2), rr2(0, 0.25), rr2(-0.2, 0.2))), s0: 0.04 * k, s1: rr2(0.22, 0.42) * k * (i ? 1.3 : 1), op: (surface === "metal" ? 0.25 : 0.5) * (i ? 0.6 : 1), drag: 3 });
       }
       for (let i = 0; i < S.chips * k; i++) {
-        const sz = rr(4e-3, 0.012) * k, c = new Mesh(new BoxGeometry(sz, sz, sz * S.chipL * rr(0.6, 1.4)), new MeshStandardMaterial({ color: new Color(S.chip).multiplyScalar(rr(0.7, 1.2)), roughness: 0.9 }));
+        const sz = rr2(4e-3, 0.012) * k, c = new Mesh(new BoxGeometry(sz, sz, sz * S.chipL * rr2(0.6, 1.4)), new MeshStandardMaterial({ color: new Color(S.chip).multiplyScalar(rr2(0.7, 1.2)), roughness: 0.9 }));
         c.position.copy(p).addScaledVector(n, 0.01);
         c.rotation.set(R2() * 6, R2() * 6, R2() * 6);
         c.castShadow = false;
         scene.add(c);
-        addP({ o: c, t: 0, life: rr(1.5, 3), kind: "shell", v: n.clone().multiplyScalar(rr(1.5, 4)).add(new Vector3(rr(-1.5, 1.5), rr(0.5, 2.5), rr(-1.5, 1.5))), w: new Vector3(rr(-25, 25), rr(-25, 25), rr(-25, 25)), ground: 4e-3, b: 0 });
+        addP({ o: c, t: 0, life: rr2(1.5, 3), kind: "shell", v: n.clone().multiplyScalar(rr2(1.5, 4)).add(new Vector3(rr2(-1.5, 1.5), rr2(0.5, 2.5), rr2(-1.5, 1.5))), w: new Vector3(rr2(-25, 25), rr2(-25, 25), rr2(-25, 25)), ground: 4e-3, b: 0 });
       }
       const ns = (o.sparks ?? S.sparks) | 0;
-      for (let i = 0; i < ns; i++) spk(scene, p, n.clone().multiplyScalar(rr(2, 6)).add(new Vector3(rr(-1, 1), rr(-0.2, 1.4), rr(-1, 1)).multiplyScalar(rr(2, 4))), i % 4 ? o.sparkCol || 16760928 : 16773840, rr(0.12, 0.32), 3e-3, 1);
+      for (let i = 0; i < ns; i++) spk(scene, p, n.clone().multiplyScalar(rr2(2, 6)).add(new Vector3(rr2(-1, 1), rr2(-0.2, 1.4), rr2(-1, 1)).multiplyScalar(rr2(2, 4))), i % 4 ? o.sparkCol || 16760928 : 16773840, rr2(0.12, 0.32), 3e-3, 1);
       if (o.obj) decal(o.obj, p, n, surface, k);
     }
     function decal(obj, p, n, surface, k) {
       const m = new Mesh(new PlaneGeometry(1, 1), new MeshStandardMaterial({ map: DECAL[surface] || DECAL.concrete, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -4, roughness: 0.9 }));
-      const s = rr(0.035, 0.055) * k;
+      const s = rr2(0.035, 0.055) * k;
       m.scale.set(s, s, 1);
       m.position.copy(p).addScaledVector(n, 2e-3);
       m.lookAt(p.clone().add(n));
@@ -55509,12 +55705,12 @@ void main(){ vec4 t = vI == 1 ? texture(uF, vU) : texture(uS, vU); if (t.a < .45
     }
     return { muzzle, smoke, wisp, spark: spk, shell, impact, decal, tick, P, DEC };
   }
-  var R2, rr, STAR, PETAL, SMOKE, DECAL, SURF, POINTS, GLOW, FLARE, ARC, needleGeo, CASE, brass, linkM, hull;
+  var R2, rr2, STAR, PETAL, SMOKE, DECAL, SURF, POINTS, GLOW, FLARE, ARC, needleGeo, CASE, brass, linkM, hull;
   var init_gunfx = __esm({
     "src/gunfx.js"() {
       init_three_module();
       R2 = Math.random;
-      rr = (a, b) => a + (b - a) * R2();
+      rr2 = (a, b) => a + (b - a) * R2();
       STAR = [0, 1, 2, 3].map((v) => cv(128, 128, (x, w) => {
         const n = noise2(v + 3), c = w / 2, spikes = 5 + v;
         x.globalCompositeOperation = "lighter";
@@ -55579,7 +55775,7 @@ void main(){ vec4 t = vI == 1 ? texture(uF, vU) : texture(uS, vU); if (t.a < .45
             const a = R2() * 6.28;
             x.beginPath();
             x.moveTo(c, c);
-            x.lineTo(c + Math.cos(a) * c * rr(0.4, 0.9), c + Math.sin(a) * c * rr(0.4, 0.9));
+            x.lineTo(c + Math.cos(a) * c * rr2(0.4, 0.9), c + Math.sin(a) * c * rr2(0.4, 0.9));
             x.stroke();
           }
         }),
@@ -55666,10 +55862,10 @@ void main(){ vec4 t = vI == 1 ? texture(uF, vU) : texture(uS, vU); if (t.a < .45
           I.push(...[...q.index.array].map((i) => i + o));
           o += q.attributes.position.count;
         }
-        const G = new BufferGeometry();
-        G.setAttribute("position", new Float32BufferAttribute(P, 3));
-        G.setIndex(I);
-        return G.rotateX(Math.PI / 2);
+        const G2 = new BufferGeometry();
+        G2.setAttribute("position", new Float32BufferAttribute(P, 3));
+        G2.setIndex(I);
+        return G2.rotateX(Math.PI / 2);
       })();
       CASE = {
         link: (() => {
@@ -55872,7 +56068,7 @@ void main(){ vec4 t = vI == 1 ? texture(uF, vU) : texture(uS, vU); if (t.a < .45
     const W = c.width, H = c.height;
     let on2 = false;
     const streaks = [];
-    for (let i = 0; i < 34; i++) streaks.push({ a: R3() * Math.PI * 2, d: R3(), s: rr2(0.6, 1.4), w: rr2(0.6, 1.8) });
+    for (let i = 0; i < 34; i++) streaks.push({ a: R3() * Math.PI * 2, d: R3(), s: rr3(0.6, 1.4), w: rr3(0.6, 1.8) });
     function draw(dt, spd, thrust, look) {
       const sk = Math.min(1, Math.max(0, (spd - 7.4) / 7)), k = Math.min(0.55, sk * 0.5 + thrust * 0.22);
       c.style.opacity = k.toFixed(3);
@@ -55918,13 +56114,13 @@ void main(){ vec4 t = vI == 1 ? texture(uF, vU) : texture(uS, vU); if (t.a < .45
     let T = 0, acc = 0, accC = 0, accS = 0, accD = 0, jk = 0;
     const dust = (x, y, z, n, s0, s1, size) => {
       for (let i = 0; i < n; i++) {
-        const a = R3() * 6.283, s = rr2(s0, s1);
-        DU.emit(v.set(x + Math.cos(a) * 0.15, y + rr2(0.03, 0.12), z + Math.sin(a) * 0.15), d.set(Math.cos(a) * s, rr2(0.1, 0.5), Math.sin(a) * s), rr2(0.5, 1.1), size * rr2(0.7, 1.3), C_DUST, C_DUST2, 3.2, -0.15, 2.4);
+        const a = R3() * 6.283, s = rr3(s0, s1);
+        DU.emit(v.set(x + Math.cos(a) * 0.15, y + rr3(0.03, 0.12), z + Math.sin(a) * 0.15), d.set(Math.cos(a) * s, rr3(0.1, 0.5), Math.sin(a) * s), rr3(0.5, 1.1), size * rr3(0.7, 1.3), C_DUST, C_DUST2, 3.2, -0.15, 2.4);
       }
     };
     return {
       kick(p, n) {
-        for (let i = 0; i < 9; i++) DU.emit(v.set(p.x - n.x * 0.3, p.y + rr2(0.2, 0.7), p.z - n.z * 0.3), d.set(n.x * rr2(0.5, 2) + rr2(-0.8, 0.8), rr2(-0.6, 0.6), n.z * rr2(0.5, 2) + rr2(-0.8, 0.8)), rr2(0.35, 0.7), rr2(0.08, 0.16), C_DUST, C_DUST2, 3, 0.4, 2);
+        for (let i = 0; i < 9; i++) DU.emit(v.set(p.x - n.x * 0.3, p.y + rr3(0.2, 0.7), p.z - n.z * 0.3), d.set(n.x * rr3(0.5, 2) + rr3(-0.8, 0.8), rr3(-0.6, 0.6), n.z * rr3(0.5, 2) + rr3(-0.8, 0.8)), rr3(0.35, 0.7), rr3(0.08, 0.16), C_DUST, C_DUST2, 3, 0.4, 2);
       },
       // launch: ground shockwave + air ring at the boots + plasma puff ring + sparks
       burst(p, ground, k = 1) {
@@ -55934,14 +56130,14 @@ void main(){ vec4 t = vI == 1 ? texture(uF, vU) : texture(uS, vU); if (t.a < .45
           const n = 1 - h / 2.5;
           dust(p.x, ground, p.z, Math.round(26 * n * k), 1.5, 5.5, 0.22);
         }
-        for (let i = 0; i < 30 * k; i++) PT.emit(v.set(p.x + rr2(-0.2, 0.2), p.y, p.z + rr2(-0.2, 0.2)), d.set(rr2(-1.6, 1.6), rr2(-7, -2), rr2(-1.6, 1.6)), rr2(0.2, 0.5), rr2(0.012, 0.024), C_CORE, C_CYAN, 1.6, 9);
+        for (let i = 0; i < 30 * k; i++) PT.emit(v.set(p.x + rr3(-0.2, 0.2), p.y, p.z + rr3(-0.2, 0.2)), d.set(rr3(-1.6, 1.6), rr3(-7, -2), rr3(-1.6, 1.6)), rr3(0.2, 0.5), rr3(0.012, 0.024), C_CORE, C_CYAN, 1.6, 9);
         jk = k;
       },
       land(p, power) {
         dust(p.x, p.y, p.z, Math.round(6 + 22 * power), 0.8, 2 + 3 * power, 0.14 + 0.1 * power);
       },
       flameout(p) {
-        for (let i = 0; i < 14; i++) PT.emit(v.set(p.x + rr2(-0.1, 0.1), p.y, p.z + rr2(-0.1, 0.1)), d.set(rr2(-0.6, 0.6), rr2(-1.5, 0.2), rr2(-0.6, 0.6)), rr2(0.4, 0.9), rr2(0.06, 0.12), C_VIO, new Color(1116194), 1.5, -0.5, 1.8);
+        for (let i = 0; i < 14; i++) PT.emit(v.set(p.x + rr3(-0.1, 0.1), p.y, p.z + rr3(-0.1, 0.1)), d.set(rr3(-0.6, 0.6), rr3(-1.5, 0.2), rr3(-0.6, 0.6)), rr3(0.4, 0.9), rr3(0.06, 0.12), C_VIO, new Color(1116194), 1.5, -0.5, 1.8);
       },
       // st: { thrust 0-1, glide 0-1, feet [V3, V3], pos V3, vel V3, ground, camera, res, fp }
       tick(dt, st) {
@@ -55973,13 +56169,13 @@ void main(){ vec4 t = vI == 1 ? texture(uF, vU) : texture(uS, vU); if (t.a < .45
           while (acc >= 1) {
             acc -= 1;
             const f = st.feet[R3() < 0.5 ? 0 : 1];
-            if (R3() < 0.6) PT.emit(v.copy(f).add(d.set(rr2(-0.03, 0.03), -0.1 - 0.3 * th * R3(), rr2(-0.03, 0.03))), d.set(rr2(-0.5, 0.5), -rr2(3, 7) * (0.4 + th), rr2(-0.5, 0.5)).addScaledVector(st.vel, 0.6), rr2(0.25, 0.55), rr2(0.012, 0.028), C_CORE, C_CYAN, 2.5, 3);
-            else PT.emit(v.copy(f).add(d.set(rr2(-0.05, 0.05), -0.25 - 0.4 * th, rr2(-0.05, 0.05))), d.set(rr2(-0.4, 0.4), -rr2(1, 2.5), rr2(-0.4, 0.4)).addScaledVector(st.vel, 0.3), rr2(0.3, 0.6), rr2(0.05, 0.11) * (0.6 + th), C_CYAN, C_VIO, 2.2, 0, 1.6);
+            if (R3() < 0.6) PT.emit(v.copy(f).add(d.set(rr3(-0.03, 0.03), -0.1 - 0.3 * th * R3(), rr3(-0.03, 0.03))), d.set(rr3(-0.5, 0.5), -rr3(3, 7) * (0.4 + th), rr3(-0.5, 0.5)).addScaledVector(st.vel, 0.6), rr3(0.25, 0.55), rr3(0.012, 0.028), C_CORE, C_CYAN, 2.5, 3);
+            else PT.emit(v.copy(f).add(d.set(rr3(-0.05, 0.05), -0.25 - 0.4 * th, rr3(-0.05, 0.05))), d.set(rr3(-0.4, 0.4), -rr3(1, 2.5), rr3(-0.4, 0.4)).addScaledVector(st.vel, 0.3), rr3(0.3, 0.6), rr3(0.05, 0.11) * (0.6 + th), C_CYAN, C_VIO, 2.2, 0, 1.6);
           }
           while (accC >= 1) {
             accC -= 1;
             const f = st.feet[R3() < 0.5 ? 0 : 1];
-            PT.emit(v.copy(f), d.set(0, 0, 0), rr2(0.5, 0.9), rr2(0.02, 0.035), C_CYAN, C_MAG, 0, -0.2);
+            PT.emit(v.copy(f), d.set(0, 0, 0), rr3(0.5, 0.9), rr3(0.02, 0.035), C_CYAN, C_MAG, 0, -0.2);
           }
         }
         const h = Math.max(0, st.pos.y - st.ground), lk = on2 ? Math.min(1, 0.08 + 0.9 * th + 0.25 * gd + jk) : 0;
@@ -55988,7 +56184,7 @@ void main(){ vec4 t = vI == 1 ? texture(uF, vU) : texture(uS, vU); if (t.a < .45
           while (accS >= 1) {
             accS -= 1;
             const f = st.feet[R3() < 0.5 ? 0 : 1];
-            DU.emit(v.set(f.x + rr2(-0.12, 0.12), st.ground + 0.05, f.z + rr2(-0.12, 0.12)), d.set(rr2(-0.5, 0.5), rr2(0.1, 0.5), rr2(-0.5, 0.5)).addScaledVector(st.vel, 0.25), rr2(0.35, 0.8), rr2(0.07, 0.15), C_DUST, C_DUST2, 2.6, -0.1, 2.2);
+            DU.emit(v.set(f.x + rr3(-0.12, 0.12), st.ground + 0.05, f.z + rr3(-0.12, 0.12)), d.set(rr3(-0.5, 0.5), rr3(0.1, 0.5), rr3(-0.5, 0.5)).addScaledVector(st.vel, 0.25), rr3(0.35, 0.8), rr3(0.07, 0.15), C_DUST, C_DUST2, 2.6, -0.1, 2.2);
           }
         }
         if (th > 0.2 && h < 2.2) {
@@ -56019,12 +56215,12 @@ void main(){ vec4 t = vI == 1 ? texture(uF, vU) : texture(uS, vU); if (t.a < .45
       }
     };
   }
-  var R3, rr2, C_CORE, C_CYAN, C_VIO, C_MAG, C_DUST, C_DUST2, JET_VS, JET_FS, _gt, RING_FS;
+  var R3, rr3, C_CORE, C_CYAN, C_VIO, C_MAG, C_DUST, C_DUST2, JET_VS, JET_FS, _gt, RING_FS;
   var init_flightfx = __esm({
     "src/flightfx.js"() {
       init_three_module();
       R3 = Math.random;
-      rr2 = (a, b) => a + (b - a) * R3();
+      rr3 = (a, b) => a + (b - a) * R3();
       C_CORE = new Color(16055295);
       C_CYAN = new Color(7325951);
       C_VIO = new Color(3824895);
@@ -56202,13 +56398,13 @@ void main(){ vec4 t = vI == 1 ? texture(uF, vU) : texture(uS, vU); if (t.a < .45
     g.setIndex([0, 1, 2, 0, 2, 3]);
     const A = {};
     for (const [n, k] of [["iP", 4], ["iA", 4], ["iB", 4], ["iC", 3], ["iV", 4]]) {
-      const a = new InstancedBufferAttribute(new Float32Array(MAX * k), k);
+      const a = new InstancedBufferAttribute(new Float32Array(MAX2 * k), k);
       a.setUsage(DynamicDrawUsage);
       g.setAttribute(n, a);
       A[n] = a;
     }
     const U = { uT: { value: puffAtlas() }, uSun: { value: new Vector3() }, uSunC: { value: new Color(1.5, 1.38, 1.2) }, uSky: { value: new Color(0.5, 0.58, 0.68) }, uGnd: { value: new Color(0.17, 0.15, 0.13) } };
-    const mat = new ShaderMaterial({ uniforms: U, vertexShader: VS2, fragmentShader: FS2, transparent: true, depthWrite: false, blending: CustomBlending, blendSrc: OneFactor, blendDst: OneMinusSrcAlphaFactor, blendSrcAlpha: OneFactor, blendDstAlpha: OneMinusSrcAlphaFactor });
+    const mat = new ShaderMaterial({ uniforms: U, vertexShader: VS3, fragmentShader: FS3, transparent: true, depthWrite: false, blending: CustomBlending, blendSrc: OneFactor, blendDst: OneMinusSrcAlphaFactor, blendSrcAlpha: OneFactor, blendDstAlpha: OneMinusSrcAlphaFactor });
     const mesh = new Mesh(g, mat);
     mesh.frustumCulled = false;
     mesh.renderOrder = 20;
@@ -56225,9 +56421,9 @@ void main(){ vec4 t = vI == 1 ? texture(uF, vU) : texture(uS, vU); if (t.a < .45
       c.width = c.height = N;
       const x = c.getContext("2d");
       for (let i = 0; i < 150; i++) {
-        const a = rr3(0, 6.283), l = rr3(14, 62) * (Math.random() < 0.3 ? 1 : 0.7);
-        x.strokeStyle = `rgba(8,7,6,${rr3(0.05, 0.3)})`;
-        x.lineWidth = rr3(1, 7);
+        const a = rr4(0, 6.283), l = rr4(14, 62) * (Math.random() < 0.3 ? 1 : 0.7);
+        x.strokeStyle = `rgba(8,7,6,${rr4(0.05, 0.3)})`;
+        x.lineWidth = rr4(1, 7);
         x.beginPath();
         x.moveTo(64, 64);
         x.lineTo(64 + Math.cos(a) * l, 64 + Math.sin(a) * l);
@@ -56242,16 +56438,16 @@ void main(){ vec4 t = vI == 1 ? texture(uF, vU) : texture(uS, vU); if (t.a < .45
       return new CanvasTexture(c);
     })(), scG = new PlaneGeometry(1, 1);
     const add = (o) => {
-      if (P.length < MAX) P.push(Object.assign({ x: 0, y: 0, z: 0, vx: 0, vy: 0, vz: 0, s0: 1, s1: 2, gk: 5, life: 1, t: 0, a: 1, heat: 0, cool: 3, drag: 3, buoy: 0, grav: 0, rot: rr3(0, 6.28), spin: 0, seed: Math.floor(rr3(0, 4)) + rr3(0.02, 0.98), kind: 0, tint: 0, r: 0.1, g: 0.09, b: 0.08, e0: 0.05, e1: 0.75, gy: -1e3 }, o));
+      if (P.length < MAX2) P.push(Object.assign({ x: 0, y: 0, z: 0, vx: 0, vy: 0, vz: 0, s0: 1, s1: 2, gk: 5, life: 1, t: 0, a: 1, heat: 0, cool: 3, drag: 3, buoy: 0, grav: 0, rot: rr4(0, 6.28), spin: 0, seed: Math.floor(rr4(0, 4)) + rr4(0.02, 0.98), kind: 0, tint: 0, r: 0.1, g: 0.09, b: 0.08, e0: 0.05, e1: 0.75, gy: -1e3 }, o));
     };
     function blast(p, K = 1, o = {}) {
       const n = o.n || v.set(0, 1, 0), N = [n.x, n.y, n.z], gy = api.ground(p.x, p.z, p.y + 0.3), hg = p.y - gy, busy = P.length > 260 || api.low(), q1 = busy ? 0.55 : 1, tint = o.tint || 0, C = { x: p.x + N[0] * 0.35 * K, y: Math.max(gy + 0.35 * K, p.y + N[1] * 0.35 * K), z: p.z + N[2] * 0.35 * K, gy };
       const dir = (bias = 0.75) => {
         let x, y, z, l;
         do {
-          x = rr3(-1, 1);
-          y = rr3(-1, 1);
-          z = rr3(-1, 1);
+          x = rr4(-1, 1);
+          y = rr4(-1, 1);
+          z = rr4(-1, 1);
           l = Math.hypot(x, y, z);
         } while (l > 1 || l < 0.1);
         x = x / l + N[0] * bias;
@@ -56265,40 +56461,40 @@ void main(){ vec4 t = vI == 1 ? texture(uF, vU) : texture(uS, vU); if (t.a < .45
       add({ ...C, kind: 1, s0: 2.6 * K, s1: 4.4 * K, gk: 8, life: 0.4, a: 0.3, r: hot[0] * 0.6, g: hot[1] * 0.42, b: hot[2] * 0.3 });
       if (hg < 2.2 * K) add({ ...C, y: gy + 0.06, kind: 3, s0: 0.5 * K, s1: 7.5 * K, gk: 9, life: 0.24, a: 0.34, r: 0.9, g: 0.85, b: 0.78 });
       for (let i = 0, e = 26 * q1; i < e; i++) {
-        const d = dir(), k = Math.sqrt(i / e), s = rr3(5.5, 9.5) * (0.25 + 0.75 * k) * K, c = rr3(0.05, 0.1);
-        add({ ...C, x: C.x + d[0] * 0.25 * K, y: C.y + d[1] * 0.25 * K, z: C.z + d[2] * 0.25 * K, vx: d[0] * s, vy: d[1] * s, vz: d[2] * s, drag: 6.5, buoy: rr3(1.2, 2.6), s0: 0.35 * K, s1: rr3(1.1, 1.75) * K, gk: 9, life: rr3(1.1, 2.1), heat: rr3(0.95, 1.2), cool: rr3(1.5, 2.9), spin: rr3(-0.9, 0.9), tint, r: c, g: c * 0.92, b: c * 0.86 });
+        const d = dir(), k = Math.sqrt(i / e), s = rr4(5.5, 9.5) * (0.25 + 0.75 * k) * K, c = rr4(0.05, 0.1);
+        add({ ...C, x: C.x + d[0] * 0.25 * K, y: C.y + d[1] * 0.25 * K, z: C.z + d[2] * 0.25 * K, vx: d[0] * s, vy: d[1] * s, vz: d[2] * s, drag: 6.5, buoy: rr4(1.2, 2.6), s0: 0.35 * K, s1: rr4(1.1, 1.75) * K, gk: 9, life: rr4(1.1, 2.1), heat: rr4(0.95, 1.2), cool: rr4(1.5, 2.9), spin: rr4(-0.9, 0.9), tint, r: c, g: c * 0.92, b: c * 0.86 });
       }
       for (let j = 0, e = busy ? 5 : 9; j < e; j++) {
-        const d = dir(1), s = rr3(11, 19) * K;
+        const d = dir(1), s = rr4(11, 19) * K;
         for (let i = 0; i < 5; i++) {
-          const f = 1 - i * 0.17, c = rr3(0.07, 0.14);
-          add({ ...C, vx: d[0] * s * f, vy: d[1] * s * f, vz: d[2] * s * f, drag: 5, grav: 2.5, s0: 0.12 * K, s1: (0.28 + i * 0.13) * K, gk: 6, life: rr3(0.35, 0.75), heat: 1.15 * f, cool: 3.6, tint, r: c, g: c * 0.9, b: c * 0.8, a: 0.55, e0: 0.22, spin: rr3(-2, 2) });
+          const f = 1 - i * 0.17, c = rr4(0.07, 0.14);
+          add({ ...C, vx: d[0] * s * f, vy: d[1] * s * f, vz: d[2] * s * f, drag: 5, grav: 2.5, s0: 0.12 * K, s1: (0.28 + i * 0.13) * K, gk: 6, life: rr4(0.35, 0.75), heat: 1.15 * f, cool: 3.6, tint, r: c, g: c * 0.9, b: c * 0.8, a: 0.55, e0: 0.22, spin: rr4(-2, 2) });
         }
       }
       for (let i = 0, e = 15 * q1; i < e; i++) {
-        const c = rr3(0.07, 0.2);
-        add({ ...C, x: C.x + rr3(-0.5, 0.5) * K, z: C.z + rr3(-0.5, 0.5) * K, t: -rr3(0.05, 0.3), vx: rr3(-1.7, 1.7) + 0.5, vy: rr3(1.4, 5.6) * K, vz: rr3(-1.7, 1.7), drag: 1.7, buoy: 0.9, s0: 0.7 * K, s1: rr3(1, 2.5) * K, gk: 1.5, life: rr3(1.9, 4.6), heat: rr3(0.6, 0.95), cool: 2.1, spin: rr3(-0.35, 0.35), tint, r: c, g: c * 0.95, b: c * 0.9, a: 0.74, e0: 0.12, e1: 0.9 });
+        const c = rr4(0.07, 0.2);
+        add({ ...C, x: C.x + rr4(-0.5, 0.5) * K, z: C.z + rr4(-0.5, 0.5) * K, t: -rr4(0.05, 0.3), vx: rr4(-1.7, 1.7) + 0.5, vy: rr4(1.4, 5.6) * K, vz: rr4(-1.7, 1.7), drag: 1.7, buoy: 0.9, s0: 0.7 * K, s1: rr4(1, 2.5) * K, gk: 1.5, life: rr4(1.9, 4.6), heat: rr4(0.6, 0.95), cool: 2.1, spin: rr4(-0.35, 0.35), tint, r: c, g: c * 0.95, b: c * 0.9, a: 0.74, e0: 0.12, e1: 0.9 });
       }
       if (hg < 1.6 * K) for (let i = 0, e = 20 * q1; i < e; i++) {
-        const a = (i + Math.random()) / e * 6.283, s = rr3(6, 11) * K, c = rr3(0.13, 0.2);
-        add({ ...C, x: C.x + Math.cos(a) * 0.5 * K, z: C.z + Math.sin(a) * 0.5 * K, y: gy + 0.25 * K, vx: Math.cos(a) * s, vz: Math.sin(a) * s, vy: rr3(0.3, 1.1), drag: 3.6, s0: 0.4 * K, s1: rr3(1, 1.8) * K, gk: 2.6, life: rr3(1.2, 2.5), r: c, g: c * 0.9, b: c * 0.77, a: 0.34, e0: 0.04, spin: rr3(-0.4, 0.4) });
+        const a = (i + Math.random()) / e * 6.283, s = rr4(6, 11) * K, c = rr4(0.13, 0.2);
+        add({ ...C, x: C.x + Math.cos(a) * 0.5 * K, z: C.z + Math.sin(a) * 0.5 * K, y: gy + 0.25 * K, vx: Math.cos(a) * s, vz: Math.sin(a) * s, vy: rr4(0.3, 1.1), drag: 3.6, s0: 0.4 * K, s1: rr4(1, 1.8) * K, gk: 2.6, life: rr4(1.2, 2.5), r: c, g: c * 0.9, b: c * 0.77, a: 0.34, e0: 0.04, spin: rr4(-0.4, 0.4) });
       }
       for (let i = 0, e = 64 * q1; i < e; i++) {
-        const d = dir(0.8), s = rr3(5, 24) * Math.sqrt(K);
-        add({ ...C, kind: 2, vx: d[0] * s, vy: d[1] * s + 1.5, vz: d[2] * s, drag: rr3(1.2, 2.6), grav: 8.5, s0: rr3(0.012, 0.03), s1: 0.01, gk: 1, life: rr3(0.35, 1.5), heat: rr3(0.8, 1.2), cool: 0.8, r: tint ? 0.4 : 1, g: tint ? 1.6 : 1, b: tint ? 7 : 1, e0: 0, turb: 9 });
+        const d = dir(0.8), s = rr4(5, 24) * Math.sqrt(K);
+        add({ ...C, kind: 2, vx: d[0] * s, vy: d[1] * s + 1.5, vz: d[2] * s, drag: rr4(1.2, 2.6), grav: 8.5, s0: rr4(0.012, 0.03), s1: 0.01, gk: 1, life: rr4(0.35, 1.5), heat: rr4(0.8, 1.2), cool: 0.8, r: tint ? 0.4 : 1, g: tint ? 1.6 : 1, b: tint ? 7 : 1, e0: 0, turb: 9 });
       }
       for (let i = 0, e = busy ? 7 : 16; i < e; i++) {
         if (CH.length >= NC) CH.shift();
-        const d = dir(1), s = rr3(4, 12) * Math.sqrt(K);
-        CH.push({ p: new Vector3(C.x, C.y, C.z), v: new Vector3(d[0] * s, d[1] * s + 2, d[2] * s), q: new Quaternion().random(), w: new Vector3(...dir(0)), sp: rr3(6, 22), s: new Vector3(rr3(0.5, 1), rr3(0.35, 0.9), rr3(0.5, 1.2)).multiplyScalar(rr3(0.018, 0.055) * Math.sqrt(K)), t: 0, life: rr3(1.8, 3.2), gy, smk: i < 5 ? 0.02 : 1e9 });
+        const d = dir(1), s = rr4(4, 12) * Math.sqrt(K);
+        CH.push({ p: new Vector3(C.x, C.y, C.z), v: new Vector3(d[0] * s, d[1] * s + 2, d[2] * s), q: new Quaternion().random(), w: new Vector3(...dir(0)), sp: rr4(6, 22), s: new Vector3(rr4(0.5, 1), rr4(0.35, 0.9), rr4(0.5, 1.2)).multiplyScalar(rr4(0.018, 0.055) * Math.sqrt(K)), t: 0, life: rr4(1.8, 3.2), gy, smk: i < 5 ? 0.02 : 1e9 });
       }
       if (o.n || hg < 0.9 * K) {
         const m = new Mesh(scG, new MeshBasicMaterial({ map: scT, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -4, opacity: 0.9 }));
         const nn = o.n ? new Vector3(...N) : new Vector3(0, 1, 0);
         m.position.set(p.x, o.n ? p.y : gy, p.z).addScaledVector(nn, 0.012);
         m.quaternion.setFromUnitVectors(v.set(0, 0, 1), nn);
-        m.rotateZ(rr3(0, 6.28));
-        m.scale.setScalar(rr3(2.2, 2.9) * K);
+        m.rotateZ(rr4(0, 6.28));
+        m.scale.setScalar(rr4(2.2, 2.9) * K);
         scene.add(m);
         SC2.push({ m, t: 0 });
         if (SC2.length > 14) {
@@ -56377,8 +56573,8 @@ void main(){ vec4 t = vI == 1 ? texture(uF, vU) : texture(uS, vU); if (t.a < .45
         p.vz *= d;
         p.vy = p.vy * d + (p.buoy * (0.4 + p.heat) - p.grav) * dt;
         if (p.turb) {
-          p.vx += rr3(-p.turb, p.turb) * dt * 4;
-          p.vz += rr3(-p.turb, p.turb) * dt * 4;
+          p.vx += rr4(-p.turb, p.turb) * dt * 4;
+          p.vz += rr4(-p.turb, p.turb) * dt * 4;
         }
         p.x += p.vx * dt;
         p.y += p.vy * dt;
@@ -56422,25 +56618,25 @@ void main(){ vec4 t = vI == 1 ? texture(uF, vU) : texture(uS, vU); if (t.a < .45
         A[k].needsUpdate = true;
       }
     }
-    return { blast, tick, get n() {
+    return { blast, tick, add, get n() {
       return P.length;
     }, clear() {
       P.length = CH.length = 0;
     } };
   }
-  var MAX, rr3, VS2, FS2;
+  var MAX2, rr4, VS3, FS3;
   var init_boomfx = __esm({
     "src/boomfx.js"() {
       init_three_module();
-      MAX = 520;
-      rr3 = (a, b) => a + Math.random() * (b - a);
-      VS2 = `attribute vec4 iP; attribute vec4 iA; attribute vec4 iB; attribute vec3 iC; attribute vec4 iV; uniform vec2 uG; varying vec2 vU; varying vec4 vA; varying vec4 vB; varying vec3 vC; varying float vY; varying float vZ; varying vec2 vR; varying float vG;
+      MAX2 = 520;
+      rr4 = (a, b) => a + Math.random() * (b - a);
+      VS3 = `attribute vec4 iP; attribute vec4 iA; attribute vec4 iB; attribute vec3 iC; attribute vec4 iV; uniform vec2 uG; varying vec2 vU; varying vec4 vA; varying vec4 vB; varying vec3 vC; varying float vY; varying float vZ; varying vec2 vR; varying float vG;
 void main(){ vU = position.xy; vA = iA; vB = iB; vC = iC; vG = iV.w; vec4 mv = viewMatrix * vec4(iP.xyz, 1.0); vec2 o; float c = cos(iB.x), s = sin(iB.x); vR = vec2(c, s);
  if (iB.w > 1.5 && iB.w < 2.5) { vec3 v = (viewMatrix * vec4(iV.xyz, 0.0)).xyz; float l = length(v.xy); vec2 d = l > 0.001 ? v.xy / l : vec2(1.0, 0.0); o = d * position.x * (iP.w + l * 0.012) + vec2(-d.y, d.x) * position.y * iP.w; mv.xy += o; }
  else if (iB.w > 2.5) { vec4 w = vec4(iP.xyz + vec3(position.x, 0.0, position.y) * iP.w, 1.0); mv = viewMatrix * w; }
  else { o = mat2(c, s, -s, c) * position.xy * iP.w; mv.xy += o; }
  vec3 right = vec3(viewMatrix[0][1], viewMatrix[1][1], viewMatrix[2][1]); vY = iP.y + (iB.w < 1.5 ? right.y * o.y + viewMatrix[1][0] * o.x : 1.0e3) - iV.w; vZ = -mv.z; gl_Position = projectionMatrix * mv; }`;
-      FS2 = `uniform sampler2D uT; uniform vec3 uSun; uniform vec3 uSunC; uniform vec3 uSky; uniform vec3 uGnd; varying vec2 vU; varying vec4 vA; varying vec4 vB; varying vec3 vC; varying float vY; varying float vZ; varying vec2 vR; varying float vG;
+      FS3 = `uniform sampler2D uT; uniform vec3 uSun; uniform vec3 uSunC; uniform vec3 uSky; uniform vec3 uGnd; varying vec2 vU; varying vec4 vA; varying vec4 vB; varying vec3 vC; varying float vY; varying float vZ; varying vec2 vR; varying float vG;
 vec3 bb(float t){ t = clamp(t, 0.0, 1.3); float k = smoothstep(0.10, 0.42, t); return k * vec3(3.4 * t * t, 1.45 * pow(t, 3.6), 0.42 * pow(t, 6.5)); }
 vec4 tile(vec2 p, float k){ vec2 b = vec2(mod(k, 2.0), floor(k * 0.5)); return texture2D(uT, (clamp(p * 0.5 + 0.5, 0.012, 0.988) + b) * 0.5); }
 void main(){ float r = length(vU); vec4 o;
@@ -56834,8 +57030,8 @@ void main(){ float r = length(vU); vec4 o;
       if (rt) rt.traverse((o) => {
         if (!o.isMesh) return;
         me++;
-        const G = o.geometry;
-        tr += (G.index ? G.index.count : G.attributes.position.count) / 3;
+        const G2 = o.geometry;
+        tr += (G2.index ? G2.index.count : G2.attributes.position.count) / 3;
         for (const m of [].concat(o.material)) {
           mt.add(m);
           for (const q of ["map", "normalMap", "roughnessMap", "metalnessMap", "aoMap", "emissiveMap"]) if (m[q] && m[q].image) tx.add(m[q]);
@@ -57248,13 +57444,13 @@ measured ${marks[0].distanceTo(marks[1]).toFixed(2)} m` : "") + "\n\n" + gunStat
     b.fillStyle = "#808080";
     b.fillRect(0, 0, N, N);
     for (let i = 0; i < 900; i++) {
-      const px2 = R4() * N, py2 = R4() * N, rr4 = 6 + R4() * 40, a = 0.04 + R4() * 0.06, d = R4() < 0.5;
+      const px2 = R4() * N, py2 = R4() * N, rr5 = 6 + R4() * 40, a = 0.04 + R4() * 0.06, d = R4() < 0.5;
       for (const [ctx, col] of [[x, d ? `rgba(40,40,44,${a})` : `rgba(170,172,176,${a * 0.6})`], [r, d ? `rgba(200,200,200,${a})` : `rgba(40,40,40,${a})`]]) {
-        const gr = ctx.createRadialGradient(px2, py2, 0, px2, py2, rr4);
+        const gr = ctx.createRadialGradient(px2, py2, 0, px2, py2, rr5);
         gr.addColorStop(0, col);
         gr.addColorStop(1, "rgba(0,0,0,0)");
         ctx.fillStyle = gr;
-        ctx.fillRect(px2 - rr4, py2 - rr4, rr4 * 2, rr4 * 2);
+        ctx.fillRect(px2 - rr5, py2 - rr5, rr5 * 2, rr5 * 2);
       }
     }
     for (let i = 0; i < 260; i++) {
@@ -57276,11 +57472,11 @@ measured ${marks[0].distanceTo(marks[1]).toFixed(2)} m` : "") + "\n\n" + gunStat
       b.fillRect(px2, py2, s2, s2);
     }
     for (let i = 0; i < 120; i++) {
-      const px2 = R4() * N, py2 = R4() * N, rr4 = 10 + R4() * 30, gr = x.createRadialGradient(px2, py2, 0, px2, py2, rr4);
+      const px2 = R4() * N, py2 = R4() * N, rr5 = 10 + R4() * 30, gr = x.createRadialGradient(px2, py2, 0, px2, py2, rr5);
       gr.addColorStop(0, "rgba(60,48,34,0.18)");
       gr.addColorStop(1, "rgba(0,0,0,0)");
       x.fillStyle = gr;
-      x.fillRect(px2 - rr4, py2 - rr4, rr4 * 2, rr4 * 2);
+      x.fillRect(px2 - rr5, py2 - rr5, rr5 * 2, rr5 * 2);
     }
     const T = (c, srgb) => {
       const t = new THREE.CanvasTexture(c);
@@ -57369,11 +57565,11 @@ measured ${marks[0].distanceTo(marks[1]).toFixed(2)} m` : "") + "\n\n" + gunStat
     else if (named.s) fs = -Math.sign(named.s.getCenter(new THREE.Vector3())[ax] - gc[ax]) || 1;
     const fwd = V3(ax, fs), side = new THREE.Vector3().crossVectors(fwd, up);
     const osz = ob.getSize(new THREE.Vector3()), L = osz[ax], H = osz[upA], W = osz[["x", "y", "z"].find((a) => a !== ax && a !== upA)];
-    const G = new THREE.Group();
-    G.name = "OpticNew";
-    G.matrixAutoUpdate = false;
-    G.matrix.makeBasis(fwd, up, side).setPosition(oc);
-    G.matrix.premultiply(new THREE.Matrix4());
+    const G2 = new THREE.Group();
+    G2.name = "OpticNew";
+    G2.matrixAutoUpdate = false;
+    G2.matrix.makeBasis(fwd, up, side).setPosition(oc);
+    G2.matrix.premultiply(new THREE.Matrix4());
     const col = new THREE.Color(gcol), Wt = wearTex2(THREE), kn = knurlTex(THREE), M = {
       body: new THREE.MeshStandardMaterial({ color: 3817028, map: Wt.map, roughnessMap: Wt.rough, bumpMap: Wt.bump, bumpScale: 0.6, metalness: 0.8, roughness: 0.75 }),
       dark: new THREE.MeshStandardMaterial({ color: 2369066, map: Wt.map, roughnessMap: Wt.rough, bumpMap: Wt.bump, bumpScale: 0.5, metalness: 0.55, roughness: 0.9 }),
@@ -57390,7 +57586,7 @@ measured ${marks[0].distanceTo(marks[1]).toFixed(2)} m` : "") + "\n\n" + gunStat
       o.position.set(...pos);
       if (rot) o.rotation.set(...rot);
       o.castShadow = true;
-      G.add(o);
+      G2.add(o);
       return o;
     };
     const half = [L / 2, H / 2, W / 2];
@@ -57407,7 +57603,7 @@ measured ${marks[0].distanceTo(marks[1]).toFixed(2)} m` : "") + "\n\n" + gunStat
       const pts = prof.map(([x, r]) => new THREE.Vector2(r * R4, x * L));
       const body = add(new THREE.LatheGeometry(pts, 40), M.body, "Tube", [0, cy, 0], [0, 0, -Math.PI / 2]);
       body.material.side = THREE.DoubleSide;
-      for (const [x, rr4] of [[-0.47, 1.02], [0.44, 1.02], [0.12, 0.74]]) add(new THREE.TorusGeometry(R4 * rr4, R4 * 0.05, 6, 40), M.trim, "Band", [x * L, cy, 0], [0, Math.PI / 2, 0]);
+      for (const [x, rr5] of [[-0.47, 1.02], [0.44, 1.02], [0.12, 0.74]]) add(new THREE.TorusGeometry(R4 * rr5, R4 * 0.05, 6, 40), M.trim, "Band", [x * L, cy, 0], [0, Math.PI / 2, 0]);
       add(new THREE.CircleGeometry(R4 * 0.9, 40), M.glass, "GlassF", [L * 0.497, cy, 0], [0, Math.PI / 2, 0]);
       add(new THREE.CircleGeometry(R4 * 0.58, 40), M.glass, "GlassR", [-L * 0.497, cy, 0], [0, -Math.PI / 2, 0]);
       add(new THREE.CylinderGeometry(R4 * 0.86, R4 * 0.86, L * 0.01, 40, 1, true), M.dark, "Inner", [L * 0.49, cy, 0], [0, 0, Math.PI / 2]);
@@ -57496,9 +57692,9 @@ measured ${marks[0].distanceTo(marks[1]).toFixed(2)} m` : "") + "\n\n" + gunStat
     if (!keep) for (const o of om) o.visible = false;
     const holder = new THREE.Group();
     holder.name = "OpticNewHolder";
-    holder.add(G);
+    holder.add(G2);
     root.add(holder);
-    return { replaced: !keep, n: G.children.length };
+    return { replaced: !keep, n: G2.children.length };
   }
   var SLAB_OPT, OPTRE, GLASSRE, WEAR2;
   var init_optics3d = __esm({
@@ -57803,6 +57999,7 @@ measured ${marks[0].distanceTo(marks[1]).toFixed(2)} m` : "") + "\n\n" + gunStat
       init_fp();
       init_music();
       init_sfx();
+      init_magmafx();
       init_crosshair();
       init_gunfx();
       init_flightfx();
@@ -58071,7 +58268,7 @@ measured ${marks[0].distanceTo(marks[1]).toFixed(2)} m` : "") + "\n\n" + gunStat
         ltl: { label: "LET THERE BE LIGHT \u2014 Mythic star-chart furnace shotgun", base: "rifle", bd: 1, leg: 1, lfx: 1, env: 0.95, f90: 0.09, lux: 1, cls: "pump", gcol: 16747036, fcol: 16756784, gcol2: 16765024, gcol3: 4253920, anchor: [-694, -146], lt: [-280, -134], muzzle: [0, 0], sight: [-560, 61.4], auto: 0, flash: 2.4, mag: 6, rate: 0.8, mech: "pump", parts: { Slide: "pump", Trigger: "trigger" }, groups: { Rail: "upper", Muzzle: "upper", Receiver: "upper", Optic: "upper", GlowCyan: "upper", Glow2: "upper", Glow3: "upper", OpticGlass: "upper", Chin: "lower", Body: "lower", Slide: "lower", Tube: "lower", SpinCore: "lower", Frame: "attach", Trigger: "attach", Grip: "attach", Stock: "attach" }, hide: [] },
         lnh: { label: "LIONHUNTER \u2014 Mythic engraved marksman rifle", base: "rifle", bd: 1, leg: 1, lfx: 1, cls: "marksman", gcol: 5918975, fcol: 5918975, anchor: [-1020.8, -96.8], lt: [-756.8, -70.4], muzzle: [0, 0], sight: [-932.8, 65.1], auto: 0, flash: 2.4, mag: 20, rate: 0.32, mech: "none", parts: { Trigger: "trigger" }, groups: { Body: "upper", Receiver: "upper", Optic: "upper", Muzzle: "lower", Frame: "lower", Magazine: "lower", Trigger: "lower", RecoilBolt: "lower", Grip: "attach", Stock: "attach" }, hide: [] },
         lsw: { label: "LITESHOW \u2014 Mythic gilded crystal SMG", base: "rifle", bd: 1, leg: 1, lfx: 1, env: 1.1, lux: 1, cls: "ar", gcol: 5308376, gcol3: 16768144, fcol: 5308376, anchor: [-405, -92], lt: [-246, -118], lh: { c: [-244, -118], ax: [-0.29, -0.957], r: 23 }, muzzle: [0, 0], sight: [-365, 74], auto: 1, flash: 1.9, mag: 40, rate: 0.07, mech: "none", parts: { Trigger: "trigger", Mag: "mag" }, groups: { Barrel: "upper", Shell: "upper", Tube: "upper", Crystal: "upper", PlasmaFire: "upper", GlowCyan: "upper", Glow3: "upper", OpticGlass: "upper", Recv: "lower", Trigger: "lower", Mag: "lower", Sight: "lower", Fore: "lower", Stock: "attach", Grip: "attach" }, hide: [] },
-        mgc: { label: "MAGMA CANNON \u2014 Mythic volcanic pump shotgun", base: "shotgun", bd: 1, leg: 1, lfx: 1, cls: "pump", gcol: 16734736, fcol: 16734736, anchor: [-826.8, -117], lt: [-631.8, -109.2], muzzle: [0, 0], sight: [-745.7, 70.2], auto: 0, flash: 2.6, mag: 5, rate: 0.85, mech: "pump", parts: { Pump: "pump", Trigger: "trigger" }, groups: { Body: "upper", Receiver: "upper", Optic: "upper", SpinCore: "upper", Muzzle: "lower", Frame: "lower", Pump: "lower", Trigger: "lower", Magazine: "lower", Grip: "attach", Stock: "attach" }, hide: [] },
+        mgc: { label: "MAGMA CANNON \u2014 Mythic volcanic pump shotgun", base: "rifle", bd: 1, leg: 1, lfx: 1, env: 0.95, f90: 0.09, lux: 1, cls: "pump", gcol: 16754214, fcol: 16742936, gcol2: 16730632, gcol3: 13640708, anchor: [-722, -146], lt: [-318, -138], muzzle: [0, 0], sight: [-645, 53.5], auto: 0, flash: 2.6, mag: 5, rate: 0.85, mech: "pump", parts: { Slide: "pump", Trigger: "trigger" }, groups: { Rail: "upper", Muzzle: "upper", Receiver: "upper", GlowCyan: "upper", Glow2: "upper", Glow3: "upper", Chin: "lower", Body: "lower", Slide: "lower", Tube: "lower", SpinCore: "lower", Frame: "attach", Trigger: "attach", Grip: "attach", Stock: "attach" }, hide: [] },
         mdw: { label: "MEDAL OF WAR \u2014 Mythic camo bullpup carbine", base: "rifle", bd: 1, leg: 1, lfx: 1, cls: "ar", gcol: 3211104, fcol: 3211104, anchor: [-540.6, -135.2], lt: [-227.9, -55.7], muzzle: [0, 0], sight: [-530, 61], auto: 1, flash: 2.2, mag: 30, rate: 0.09, mech: "none", parts: { Trigger: "trigger" }, groups: { Body: "upper", Receiver: "upper", Optic: "upper", Muzzle: "lower", Frame: "lower", Magazine: "lower", Trigger: "lower", RecoilBolt: "lower", Grip: "attach", Stock: "attach" }, hide: [] },
         mgd: { label: "MEGA DEATH \u2014 Mythic void-stream bullpup projector", base: "rifle", bd: 1, leg: 1, lfx: 1, cls: "ar", gcol: 10502399, fcol: 10502399, anchor: [-733.5, -126], lt: [-560, -140], muzzle: [0, 0], sight: [-595, 132], auto: 1, flash: 2.6, mag: 24, rate: 0.11, mech: "none", parts: { Trigger: "trigger" }, groups: { Body: "upper", Receiver: "upper", Optic: "upper", OpticGlass: "upper", SpinCore: "upper", GlassTubes: "upper", Muzzle: "lower", Frame: "lower", Sleeve: "lower", Trigger: "lower", Magazine: "lower", Grip: "attach", Stock: "attach" }, hide: [] },
         msd: { label: "MONSTEROUS DESTROYER \u2014 Mythic dragon-scale shoulder launcher", base: "rifle", bd: 1, leg: 1, lfx: 1, cls: "launcher", gcol: 3205375, fcol: 3205375, anchor: [-793, -119], lt: [-521, -133], muzzle: [0, 0], sight: [-618, 123], auto: 0, flash: 3.6, mag: 1, rate: 1.25, mech: "none", parts: { Trigger: "trigger" }, groups: { Tube: "upper", Shroud: "upper", Receiver: "upper", Optic: "upper", Rail: "lower", Frame: "lower", Trigger: "lower", Fore: "lower", RecoilBolt: "lower", SpinCore: "lower", Grip: "attach", Exhaust: "attach" }, hide: [] },
@@ -58386,8 +58583,8 @@ measured ${marks[0].distanceTo(marks[1]).toFixed(2)} m` : "") + "\n\n" + gunStat
       var lazyN = 0;
       var STREAM = 0;
       var gunReady = (g) => !LAZY[g] || LAZY[g].on;
-      async function tangentsOf(G) {
-        const ix = G.index.array, P = G.attributes.position.array, N = G.attributes.normal.array, U = G.attributes.uv.array, n = P.length / 3, A = new Float32Array(n * 3), B = new Float32Array(n * 3), T = new Int8Array(n * 4);
+      async function tangentsOf(G2) {
+        const ix = G2.index.array, P = G2.attributes.position.array, N = G2.attributes.normal.array, U = G2.attributes.uv.array, n = P.length / 3, A = new Float32Array(n * 3), B = new Float32Array(n * 3), T = new Int8Array(n * 4);
         let t0 = performance.now();
         for (let i = 0; i < ix.length; i += 3) {
           const a = ix[i], b = ix[i + 1], c = ix[i + 2], a3 = a * 3, b3 = b * 3, c3 = c * 3;
@@ -58510,12 +58707,12 @@ measured ${marks[0].distanceTo(marks[1]).toFixed(2)} m` : "") + "\n\n" + gunStat
           });
           if (ms.length !== L.geo.length) throw new Error("guns.bin out of date for " + g);
           for (let i = 0; i < ms.length; i++) {
-            const G = L.geo[i].g, F = ms[i];
-            G.dispose();
-            for (const k in F.attributes) G.setAttribute(k, F.attributes[k]);
-            G.setIndex(F.index);
-            if (G.userData.screen) frontOnly(G);
-            if (cfg.base && F.attributes.uv && F.index) G.setAttribute("tangent", await tangentsOf(F));
+            const G2 = L.geo[i].g, F = ms[i];
+            G2.dispose();
+            for (const k in F.attributes) G2.setAttribute(k, F.attributes[k]);
+            G2.setIndex(F.index);
+            if (G2.userData.screen) frontOnly(G2);
+            if (cfg.base && F.attributes.uv && F.index) G2.setAttribute("tangent", await tangentsOf(F));
           }
           if (L.drum) drumFill(g);
           const im = await ims;
@@ -58541,11 +58738,11 @@ measured ${marks[0].distanceTo(marks[1]).toFixed(2)} m` : "") + "\n\n" + gunStat
         L.on = false;
         L.p = null;
         if (L.drum) drumDrop(g);
-        for (const { g: G, s } of L.geo) {
-          G.dispose();
-          for (const k in G.attributes) G.deleteAttribute(k);
-          G.setAttribute("position", s.p);
-          G.setIndex(s.i);
+        for (const { g: G2, s } of L.geo) {
+          G2.dispose();
+          for (const k in G2.attributes) G2.deleteAttribute(k);
+          G2.setAttribute("position", s.p);
+          G2.setIndex(s.i);
         }
         for (const t of L.tex) {
           t.dispose();
@@ -58739,15 +58936,14 @@ measured ${marks[0].distanceTo(marks[1]).toFixed(2)} m` : "") + "\n\n" + gunStat
           [-575, 25, -50, 70, 20, 0.7]
         ], rate: 130, burst: 110, N: 1e3, sz: 0.34, sp: 0.35 },
         mgc: { vents: [
-          [-200, 31, -5, 34, 17, 1.4],
-          [-306, 32, -5, 37, 17, 1.4],
-          [-404, 33, -5, 36, 17, 1.3],
-          [-497, 34, -5, 33, 17, 1.2],
-          [-250, 41, -107, 50, 21, 0.9],
-          [-470, 30, -175, 70, 10, 0.6],
-          [-755, 41, -48, 52, 30, 0.7],
-          [-60, 30, 40, 16, 10, 0.5]
-        ], rate: 120, burst: 80, N: 1200 }
+          [-78, 29, 2, 28, 7, 1.2],
+          [-157, 29, 2, 28, 7, 1.2],
+          [-240, 29, 2, 28, 7, 1.2],
+          [-322, 29, 2, 26, 7, 1.2],
+          [-124, 40, -64, 34, 14, 0.5],
+          [-575, 28, -50, 60, 18, 0.6],
+          [-18, 7, 40, 8, 6, 0.4]
+        ], rate: 130, burst: 110, N: 1e3, sz: 0.34, sp: 0.35 }
       };
       var FIRE = {};
       var FIRESPR = null;
@@ -59167,11 +59363,11 @@ measured ${marks[0].distanceTo(marks[1]).toFixed(2)} m` : "") + "\n\n" + gunStat
       var _sc = new Vector3();
       var _vt2 = new Vector3();
       function applyGrips(dt, clipName, act) {
-        const G = GRIP[S.gun];
-        if (!G) return;
-        if (!G.root.parent) {
+        const G2 = GRIP[S.gun];
+        if (!G2) return;
+        if (!G2.root.parent) {
           parkGun(S.gun, false);
-          if (!G.root.parent && PARKP.get(G.root)) PARKP.get(G.root).add(G.root);
+          if (!G2.root.parent && PARKP.get(G2.root)) PARKP.get(G2.root).add(G2.root);
         }
         let want = !clipName || NOGRIP.test(clipName) ? 0 : 1;
         if (clipName && DRAW.test(clipName)) want = drawPhase(act);
@@ -59182,7 +59378,7 @@ measured ${marks[0].distanceTo(marks[1]).toFixed(2)} m` : "") + "\n\n" + gunStat
         const rh = bones.mixamorigRightHand;
         rh.updateMatrixWorld(true);
         if (dt && S.reachW > 1e-3 && S.curSlot) {
-          _m13.copy(bones[SLOT[S.curSlot][0]].matrixWorld).multiply(SLOTOFF[S.curSlot]).multiply(_mT.copy(G.rootLocal).invert());
+          _m13.copy(bones[SLOT[S.curSlot][0]].matrixWorld).multiply(SLOTOFF[S.curSlot]).multiply(_mT.copy(G2.rootLocal).invert());
           const hp = new Vector3(), hq = new Quaternion();
           _m13.decompose(hp, hq, _sc);
           twoBoneIK(bones.mixamorigRightArm, bones.mixamorigRightForeArm, rh, hp, S.reachW);
@@ -59191,8 +59387,8 @@ measured ${marks[0].distanceTo(marks[1]).toFixed(2)} m` : "") + "\n\n" + gunStat
           rh.quaternion.copy(_qb.multiply(_qa));
           rh.updateMatrixWorld(true);
         }
-        _m13.copy(rh.matrixWorld).multiply(G.rootLocal);
-        const r = G.root;
+        _m13.copy(rh.matrixWorld).multiply(G2.rootLocal);
+        const r = G2.root;
         _m22.copy(r.parent.matrixWorld).invert().multiply(_m13);
         const p = new Vector3(), q = new Quaternion();
         _m22.decompose(p, q, _sc);
@@ -59212,7 +59408,7 @@ measured ${marks[0].distanceTo(marks[1]).toFixed(2)} m` : "") + "\n\n" + gunStat
         }
         r.updateMatrixWorld(true);
         if (S.freeW <= 1e-3) S.relM.copy(bones.mixamorigSpine2.matrixWorld).invert().multiply(r.matrixWorld);
-        for (const n in G.fingers) if (n.includes("RightHand")) bones[n].quaternion.slerp(G.fingers[n], seatW);
+        for (const n in G2.fingers) if (n.includes("RightHand")) bones[n].quaternion.slerp(G2.fingers[n], seatW);
         if (S.rhW > 1e-3 && S.rhF) twoBoneIK(bones.mixamorigRightArm, bones.mixamorigRightForeArm, rh, S.rhF(_vt2), S.rhW);
         const lw = gripW * hW, ow = S.lhW || 0;
         if (lw < 0.01 && ow < 0.01) {
@@ -59225,7 +59421,7 @@ measured ${marks[0].distanceTo(marks[1]).toFixed(2)} m` : "") + "\n\n" + gunStat
         }
         const cr = cradleOf(S.gun, r);
         if (cr) _m13.multiply(cr.M);
-        else _m13.multiply(G.L);
+        else _m13.multiply(G2.L);
         _m13.decompose(p, q, _sc);
         if (cr) {
           const sh = bones.mixamorigLeftArm.getWorldPosition(_va), reach = 0.97 * (cr.len || (cr.len = sh.distanceTo(bones.mixamorigLeftForeArm.getWorldPosition(_vb)) + _vb.distanceTo(bones.mixamorigLeftHand.getWorldPosition(_vt))));
@@ -59256,7 +59452,7 @@ measured ${marks[0].distanceTo(marks[1]).toFixed(2)} m` : "") + "\n\n" + gunStat
           lh.updateMatrixWorld(true);
           if (cr) {
             for (const n in cr.F) bones[n].quaternion.slerp(cr.F[n], qw);
-          } else for (const n in G.fingers) if (n.includes("LeftHand")) bones[n].quaternion.slerp(G.fingers[n], qw);
+          } else for (const n in G2.fingers) if (n.includes("LeftHand")) bones[n].quaternion.slerp(G2.fingers[n], qw);
         }
         man.updateMatrixWorld(true);
       }
@@ -59512,10 +59708,10 @@ measured ${marks[0].distanceTo(marks[1]).toFixed(2)} m` : "") + "\n\n" + gunStat
           };
           gg.scene.traverse((o) => {
             if (o.isMesh) {
-              const G = o.geometry;
-              G.computeBoundingBox();
-              G.boundingSphere = G.boundingBox.getBoundingSphere(new Sphere());
-              LZ.geo.push({ g: G, s: { p: G.attributes.position, i: G.index } });
+              const G2 = o.geometry;
+              G2.computeBoundingBox();
+              G2.boundingSphere = G2.boundingBox.getBoundingSphere(new Sphere());
+              LZ.geo.push({ g: G2, s: { p: G2.attributes.position, i: G2.index } });
             }
           });
           for (const part2 of ["upper", "lower", "attach"]) {
@@ -59916,7 +60112,7 @@ measured ${marks[0].distanceTo(marks[1]).toFixed(2)} m` : "") + "\n\n" + gunStat
       function scaleGun(name, k) {
         const cfg = GUNS[name], A = ANCH[cfg.base || name] || [0, 0], r = bones[name + "_root"] || man.getObjectByName(name + "_root");
         if (!r || k === 1) return;
-        const G = new Vector3(0, -A[0] / 1e3, A[1] / 1e3), sc = (p) => p.sub(G).multiplyScalar(k).add(G);
+        const G2 = new Vector3(0, -A[0] / 1e3, A[1] / 1e3), sc = (p) => p.sub(G2).multiplyScalar(k).add(G2);
         for (const ch of r.children) {
           sc(ch.position);
           if (ch.name === "SOCKET_" + name) ch.scale.multiplyScalar(k);
@@ -59935,7 +60131,7 @@ measured ${marks[0].distanceTo(marks[1]).toFixed(2)} m` : "") + "\n\n" + gunStat
       var BDY_FWD = 0.026;
       var BDY_MZ = [0.268, 82e-4];
       function seatRevolver(piv, k) {
-        const A = ANCH.revolver, G = new Vector3(0, -A[0] / 1e3, A[1] / 1e3), at2 = (x, y, z) => new Vector3(-z, -x - BDY_FWD, y).sub(G).multiplyScalar(k).add(G), sk = man.getObjectByName("SOCKET_revolver");
+        const A = ANCH.revolver, G2 = new Vector3(0, -A[0] / 1e3, A[1] / 1e3), at2 = (x, y, z) => new Vector3(-z, -x - BDY_FWD, y).sub(G2).multiplyScalar(k).add(G2), sk = man.getObjectByName("SOCKET_revolver");
         sk.position.copy(at2(0, 0, 0));
         bones.revolver_muzzle.position.copy(at2(BDY_MZ[0], BDY_MZ[1], 0));
         for (const [p, b] of [["Hammer", "revolver_hammer"], ["Trigger", "revolver_trigger"]]) if (piv[p]) bones[b].position.copy(at2(piv[p].x, piv[p].y, piv[p].z));
@@ -60406,21 +60602,21 @@ measured ${marks[0].distanceTo(marks[1]).toFixed(2)} m` : "") + "\n\n" + gunStat
         const y = man.position.y, P = MV.radius;
         for (const b of colsNear(man.position.x, man.position.z)) {
           if (b.max.y <= y + MV.step || b.min.y >= y + 1.8) continue;
-          const x = man.position.x, z = man.position.z, l = x - (b.min.x - P), rr4 = b.max.x + P - x, f = z - (b.min.z - P), k = b.max.z + P - z;
+          const x = man.position.x, z = man.position.z, l = x - (b.min.x - P), rr5 = b.max.x + P - x, f = z - (b.min.z - P), k = b.max.z + P - z;
           const E = -0.04;
-          if (l <= E || rr4 <= E || f <= E || k <= E) continue;
-          if (b.min.y > y + 1.1 || b.min.y > y + MV.step && Math.min(l, rr4, f, k) > 0.4) {
-            if (S.vy > 0 && Math.min(l, rr4, f, k) > 0.06) S.vy = 0;
-            if (Math.min(l, rr4, f, k) > 0.06 && S.airborne && b.min.y - 1.8 >= groundAt(x, z, y)) {
+          if (l <= E || rr5 <= E || f <= E || k <= E) continue;
+          if (b.min.y > y + 1.1 || b.min.y > y + MV.step && Math.min(l, rr5, f, k) > 0.4) {
+            if (S.vy > 0 && Math.min(l, rr5, f, k) > 0.06) S.vy = 0;
+            if (Math.min(l, rr5, f, k) > 0.06 && S.airborne && b.min.y - 1.8 >= groundAt(x, z, y)) {
               man.position.y = b.min.y - 1.8;
               if (S.vy > 0) S.vy = 0;
             }
-            if (Math.min(l, rr4, f, k) > 0.12) continue;
+            if (Math.min(l, rr5, f, k) > 0.12) continue;
           }
           const n = new Vector3();
-          if (Math.min(l, rr4) < Math.min(f, k)) {
-            n.x = l < rr4 ? -1 : 1;
-            man.position.x += n.x * Math.max(0, Math.min(l, rr4));
+          if (Math.min(l, rr5) < Math.min(f, k)) {
+            n.x = l < rr5 ? -1 : 1;
+            man.position.x += n.x * Math.max(0, Math.min(l, rr5));
             if (S.vel.x * n.x < 0) S.vel.x = 0;
           } else {
             n.z = f < k ? -1 : 1;
@@ -61127,12 +61323,23 @@ measured ${marks[0].distanceTo(marks[1]).toFixed(2)} m` : "") + "\n\n" + gunStat
       }
       var _bR = new Raycaster();
       var _bD = new Vector3();
+      function segHit(p, n) {
+        _bD.subVectors(n, p);
+        const L = _bD.length();
+        if (L < 1e-5) return null;
+        _bR.set(p, _bD.normalize());
+        _bR.far = L;
+        const hit = _bR.intersectObjects(targets, false)[0];
+        if (hit) return { point: hit.point.clone(), h: hit };
+        if (n.y <= 0 && p.y > 0) return { point: p.clone().lerp(n, p.y / (p.y - n.y)), h: null, ground: true };
+        return null;
+      }
       function flight(o, d, spd, gs) {
-        const p = o.clone(), v = d.clone().multiplyScalar(spd), h = 1 / 120, G = 750 * HU * gs;
+        const p = o.clone(), v = d.clone().multiplyScalar(spd), h = 1 / 120, G2 = 750 * HU * gs;
         for (let t = 0; t < 2; t += h) {
           const n = p.clone().addScaledVector(v, h);
-          n.y -= 0.5 * G * h * h;
-          v.y -= G * h;
+          n.y -= 0.5 * G2 * h * h;
+          v.y -= G2 * h;
           _bD.subVectors(n, p);
           const L = _bD.length();
           _bR.set(p, _bD.normalize());
@@ -61763,12 +61970,12 @@ measured ${marks[0].distanceTo(marks[1]).toFixed(2)} m` : "") + "\n\n" + gunStat
         for (let i = 0; i < n; i++) {
           const d = dir0.clone();
           if (spr2) d.add(new Vector3((Math.random() - 0.5) * 2, (Math.random() - 0.5) * 2, (Math.random() - 0.5) * 2).multiplyScalar(spr2)).normalize();
-          const mk = (c, rr4, op) => {
+          const mk = (c, rr5, op) => {
             const m = new Mesh(trcGeo, new MeshBasicMaterial({ color: c, transparent: true, opacity: op, blending: AdditiveBlending, depthWrite: false, toneMapped: false }));
             if (op > 0.5) m.material.blending = NormalBlending;
             m.frustumCulled = false;
             m.renderOrder = op > 0.95 ? 5 : 4;
-            m.userData.r = rr4;
+            m.userData.r = rr5;
             scene.add(m);
             return m;
           };
@@ -61808,8 +62015,8 @@ measured ${marks[0].distanceTo(marks[1]).toFixed(2)} m` : "") + "\n\n" + gunStat
           for (const m of T.parts) {
             m.position.copy(p0);
             m.lookAt(p1);
-            const rr4 = m.userData.r * dm;
-            m.scale.set(rr4, rr4, L);
+            const rr5 = m.userData.r * dm;
+            m.scale.set(rr5, rr5, L);
             m.material.opacity = m.material.opacity && k ? m.material.opacity : 0;
             m.visible = k > 0;
           }
@@ -61817,8 +62024,8 @@ measured ${marks[0].distanceTo(marks[1]).toFixed(2)} m` : "") + "\n\n" + gunStat
             const m = T.trail;
             m.position.copy(T.a);
             m.lookAt(p1);
-            const rr4 = m.userData.r * (1 + T.t * 3);
-            m.scale.set(rr4, rr4, Math.max(1e-3, head));
+            const rr5 = m.userData.r * (1 + T.t * 3);
+            m.scale.set(rr5, rr5, Math.max(1e-3, head));
             const fade = T.done < 0 ? 1 : Math.max(0, 1 - (T.t - T.done) / T.smoke);
             m.material.opacity = (m.userData.op ??= m.material.opacity) * fade;
           }
@@ -62044,6 +62251,28 @@ measured ${marks[0].distanceTo(marks[1]).toFixed(2)} m` : "") + "\n\n" + gunStat
         }
       }
       var BOOM = window.__boom = createBoomFX(scene, camera, { ground: groundAt, sun, light: lightGet, free: lightPut, low: () => QUAL === "low" });
+      var MAGMA = { mgc: 1 };
+      var LAVA = window.__lava = createMagmaFX(scene, { ground: groundAt, boom: BOOM, light: lightGet, free: lightPut, glow: solarCore, low: () => QUAL === "low", hit: segHit });
+      var lavaT = -9;
+      function magmaShot(g, o, fwd) {
+        const a = beamStart(g, new Vector3()), spd = 38, gs = 0.5;
+        LAVA.spit(a, fwd);
+        for (let i = 0; i < 5; i++) {
+          const d = i ? dirAt(fwd, (3 - 1.1 * adsAmt()) * (0.8 + 0.4 * Math.random()), (i - 1) / 4 * 6.283 + 0.785 + (Math.random() - 0.5) * 0.5) : fwd.clone(), sp = spd * (i ? 0.9 + 0.2 * Math.random() : 1), K2 = i ? 0.42 : 0.8;
+          LAVA.fire({ o: o.clone(), d, spd: sp, g: 750 * HU * gs, a, r: i ? 0.075 + 0.025 * Math.random() : 0.16, lit: !i, done: (r) => {
+            const p = r.point, n = hitN(r) || (r.ground ? new Vector3(0, 1, 0) : null), dist = p.distanceTo(camera.position), first = S.time - lavaT > 0.1;
+            if (first) lavaT = S.time;
+            blast(p, g, K2, { n, quiet: i > 0, snd: null });
+            if (n) LAVA.splat(p, n, K2 * 1.15, !!r.ground || !!(r.h && r.h.object.userData.world));
+            if (first || !i) sfxSplat(dist, BPV.copy(p).applyMatrix4(camera.matrixWorldInverse).x / Math.max(1, dist), i ? 0.6 : 1);
+            impact(g, r);
+            if (!i) {
+              for (let k = 0; k < 3; k++) if (r.h && !r.h.object.userData.world) impact(g, r);
+            }
+            splash(g, p, r.h && r.h.object, i ? 1.6 : 3);
+          } });
+        }
+      }
       var BPV = new Vector3();
       function blast(p, g, K2 = 1, o = {}) {
         const d = p.distanceTo(camera.position), pan = BPV.copy(p).applyMatrix4(camera.matrixWorldInverse).x / Math.max(1, d);
@@ -62165,6 +62394,7 @@ measured ${marks[0].distanceTo(marks[1]).toFixed(2)} m` : "") + "\n\n" + gunStat
           return;
         }
         if (g === "trusted") return;
+        if (MAGMA[g]) return magmaShot(g, o, fwd);
         const n = shotgun ? 9 : 1, R4 = [];
         for (let i = 0; i < n; i++) {
           const d = shotgun ? dirAt(fwd, i ? 3.2 - 1 * adsAmt() : 0, (i - 1) / 8 * 6.283) : dirAt(fwd, coneDeg(g) * Math.sqrt(Math.random()), Math.random() * 6.283);
@@ -62258,7 +62488,7 @@ measured ${marks[0].distanceTo(marks[1]).toFixed(2)} m` : "") + "\n\n" + gunStat
       window.__sciOf = sciOf;
       function gfxShot(g) {
         const cfg = GUNS[g], cl2 = gunCls(g), dir = camera.getWorldDirection(new Vector3()), en = isEnergy(g), col = shotCol(g), myth = TIER[g] === "mythic", pump = cl2 === "pump" || g === "shotgun" || g === "defender", heavy = pump || ["sniper", "marksman", "hcannon", "launcher", "lmg"].includes(cl2) || g === "amr";
-        const k = MathUtils.clamp((cfg.flash || 0.4) * 0.18, 0.062, 0.092) * (heavy ? 1.3 : 1), rk = cl2 === "launcher" || GL_IDS.includes(g) || SOLAR[g] || g === "trusted" || MICRO.includes(g);
+        const k = MathUtils.clamp((cfg.flash || 0.4) * 0.18, 0.062, 0.092) * (heavy ? 1.3 : 1), rk = cl2 === "launcher" || GL_IDS.includes(g) || SOLAR[g] || g === "trusted" || MICRO.includes(g) || !!MAGMA[g];
         const o = { k, col, energy: en, big: heavy, brake: ["sniper", "marksman"].includes(cl2) || g === "amr", sparks: (pump ? 9 : 5) + (myth ? 4 : 0), ads: S.fp ? adsAmt() : 0, sparkCol: col || 16756816, needles: pump ? 7 : cl2 === "fusion" ? 5 : 1, fan: cl2 === "fusion" ? 0.14 : 0.26, noNeedle: rk || !!cfg.beam, nlen: heavy ? 0.5 : 0.38, nw: heavy ? 36e-4 : 28e-4 };
         if (S.fp && fp && fp.vb[g + "_muzzle"]) {
           const mb = fp.vb[g + "_muzzle"], vp = mb.getWorldPosition(new Vector3()), vd = fp.vmCam.getWorldPosition(new Vector3()).addScaledVector(fp.vmCam.getWorldDirection(new Vector3()), 18).sub(vp).normalize();
@@ -62616,6 +62846,7 @@ measured ${marks[0].distanceTo(marks[1]).toFixed(2)} m` : "") + "\n\n" + gunStat
         tickTracers(dt);
         stepRockets(dt);
         stepSolars(dt);
+        LAVA.tick(dt);
         stepShells(dt);
         GFX.tick(dt);
         {
@@ -62973,7 +63204,7 @@ measured ${marks[0].distanceTo(marks[1]).toFixed(2)} m` : "") + "\n\n" + gunStat
       }
       addEventListener("resize", resize);
       resize();
-      var MUZF = { pistol: 78, ae9: 16, ryu: 12, cob: 12, otb: 12, utr: 10, ddg: -12, kgk: -12, fex: -15, sdr: -16, spd: -17, sep: -22, lnh: -32, sgn: -35, smr: -46, mgc: -50, msd: -55, rhg: -9, smw: -9 };
+      var MUZF = { pistol: 78, ae9: 16, ryu: 12, cob: 12, otb: 12, utr: 10, ddg: -12, kgk: -12, fex: -15, sdr: -16, spd: -17, sep: -22, lnh: -32, sgn: -35, smr: -46, msd: -55, rhg: -9, smw: -9 };
       var MUZX = { rifle: 700, shotgun: 547, sniper: 814, charge: 395 };
       var MUZY = { rifle: -1, shotgun: 5, sniper: 0, charge: 1.5 };
       function fixMuzzles() {
