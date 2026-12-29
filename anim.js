@@ -58521,6 +58521,35 @@ void main(){ float d = texture2D(tD, v).x; if (d >= .999999) { gl_FragColor = ve
  #include <tonemapping_fragment>
  #include <colorspace_fragment>
  gl_FragColor.rgb += (fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(.06711056, .00583715)))) - .5) / 255.; }`, { t: U(main.texture), b: U(B2[0].texture), a: U(aoS.texture), ak: U(0), bk: U(0), dbg: U(0) }, { toneMapped: true });
+    const finL = M2(`#include <tonemapping_pars_fragment>
+` + fin.fragmentShader.replace("#include <tonemapping_fragment>", "gl_FragColor.rgb = ACESFilmicToneMapping(gl_FragColor.rgb);").replace("#include <colorspace_fragment>", "gl_FragColor = sRGBTransferOETF(gl_FragColor);").replace(/ gl_FragColor\.rgb \+= \(fract[^;]+;/, ""), { ...fin.uniforms, toneMappingExposure: U(1) });
+    const EASU = `varying vec2 v; uniform highp sampler2D t; uniform vec2 sz;
+vec3 T(ivec2 p){ return texelFetch(t, clamp(p, ivec2(0), ivec2(sz) - 1), 0).rgb; } float L(vec3 c){ return c.g + .5 * (c.r + c.b); }
+void st(inout vec2 d, inout float l, float w, float a, float b, float c, float e, float f){ float x = max(abs(e - c), abs(c - b)), y = f - a, D = e - b; d.x += D * w; float q = clamp(abs(D) / max(x, 1e-5), 0., 1.); l += q * q * w; float D2 = f - a; x = max(abs(f - c), abs(c - a)); d.y += D2 * w; q = clamp(abs(D2) / max(x, 1e-5), 0., 1.); l += q * q * w; }
+void tap(inout vec3 ac, inout float aw, vec2 o, vec2 d, vec2 n, float lob, float clp, vec3 c){ vec2 r = vec2(dot(o, d), dot(o, vec2(-d.y, d.x))) * n; float d2 = min(dot(r, r), clp), b = .4 * d2 - 1., a = lob * d2 - 1.; b *= b; a *= a; float w = (1.5625 * b - .5625) * a; ac += c * w; aw += w; }
+void main(){ vec2 p = v * sz - .5, f = floor(p); p -= f; ivec2 i = ivec2(f);
+  vec3 cb = T(i + ivec2(0, -1)), cc = T(i + ivec2(1, -1)), ce = T(i + ivec2(-1, 0)), cf = T(i), cg = T(i + ivec2(1, 0)), ch = T(i + ivec2(2, 0)), ci = T(i + ivec2(-1, 1)), cj = T(i + ivec2(0, 1)), ck = T(i + ivec2(1, 1)), cl = T(i + ivec2(2, 1)), cn = T(i + ivec2(0, 2)), co = T(i + ivec2(1, 2));
+  float bL = L(cb), cL = L(cc), eL = L(ce), fL = L(cf), gL = L(cg), hL = L(ch), iL = L(ci), jL = L(cj), kL = L(ck), lL = L(cl), nL = L(cn), oL = L(co); vec2 d = vec2(0.); float l = 0.;
+  st(d, l, (1. - p.x) * (1. - p.y), bL, eL, fL, gL, jL); st(d, l, p.x * (1. - p.y), cL, fL, gL, hL, kL); st(d, l, (1. - p.x) * p.y, fL, iL, jL, kL, nL); st(d, l, p.x * p.y, gL, jL, kL, lL, oL);
+  float dr = dot(d, d); if (dr < 1. / 32768.) d = vec2(1., 0.); else d *= inversesqrt(dr); l *= .5; l *= l; float s = dot(d, d) / max(abs(d.x), abs(d.y)); vec2 n = vec2(1. + (s - 1.) * l, 1. - .5 * l); float lob = .5 + (.21 - .5) * l, clp = 1. / lob; vec3 ac = vec3(0.); float aw = 0.;
+  tap(ac, aw, vec2(0., -1.) - p, d, n, lob, clp, cb); tap(ac, aw, vec2(1., -1.) - p, d, n, lob, clp, cc); tap(ac, aw, vec2(-1., 1.) - p, d, n, lob, clp, ci); tap(ac, aw, vec2(0., 1.) - p, d, n, lob, clp, cj); tap(ac, aw, -p, d, n, lob, clp, cf); tap(ac, aw, vec2(-1., 0.) - p, d, n, lob, clp, ce); tap(ac, aw, vec2(1., 1.) - p, d, n, lob, clp, ck); tap(ac, aw, vec2(2., 1.) - p, d, n, lob, clp, cl); tap(ac, aw, vec2(2., 0.) - p, d, n, lob, clp, ch); tap(ac, aw, vec2(1., 0.) - p, d, n, lob, clp, cg); tap(ac, aw, vec2(1., 2.) - p, d, n, lob, clp, co); tap(ac, aw, vec2(0., 2.) - p, d, n, lob, clp, cn);
+  gl_FragColor = vec4(clamp(ac / aw, min(min(cf, cg), min(cj, ck)), max(max(cf, cg), max(cj, ck))), 1.); }`;
+    const RCAS = `varying vec2 v; uniform highp sampler2D t; uniform vec2 sz; uniform float sh; vec3 T(ivec2 p){ return texelFetch(t, clamp(p, ivec2(0), ivec2(sz) - 1), 0).rgb; }
+void main(){ ivec2 i = ivec2(gl_FragCoord.xy); vec3 e = T(i), b = T(i + ivec2(0, -1)), d = T(i + ivec2(-1, 0)), f = T(i + ivec2(1, 0)), h = T(i + ivec2(0, 1)); vec3 mn = min(min(b, d), min(f, h)), mx = max(max(b, d), max(f, h));
+  vec3 a = min(mn, e) / (4. * mx + 1e-4), c = (1. - max(mx, e)) / (4. * mn - 4. - 1e-4), q = max(-a, c); float l = max(-.1875, min(max(q.r, max(q.g, q.b)), 0.)) * sh; vec3 o = (l * (b + d + f + h) + e) / (4. * l + 1.);
+  gl_FragColor = vec4(o + (fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(.06711056, .00583715)))) - .5) / 255., 1.); }`;
+    const easu = M2(EASU, { t: U(null), sz: U(new Vector2()) }), rcas = M2(RCAS, { t: U(null), sz: U(new Vector2()), sh: U(0.8) });
+    let ldr = null, big = null;
+    const full = new Vector2();
+    P.scale = 1;
+    P.dispose = () => {
+      for (const r of [main, aoT, aoS, ...B2, ldr, big]) if (r) {
+        r.depthTexture && r.depthTexture.dispose();
+        r.dispose();
+      }
+      for (const m of [aoM, aoB, aoC, dn, up, fin, finL, easu, rcas]) m.dispose();
+      tri.dispose();
+    };
     const pass = (m, to) => {
       quad.material = m;
       renderer.setRenderTarget(to);
@@ -58534,6 +58563,8 @@ void main(){ float d = texture2D(tD, v).x; if (d >= .999999) { gl_FragColor = ve
     P.target = main;
     P.begin = () => {
       renderer.getDrawingBufferSize(sz);
+      full.copy(sz);
+      if (P.scale < 1) sz.set(Math.max(8, Math.round(sz.x * P.scale)), Math.max(8, Math.round(sz.y * P.scale)));
       if (!sz.equals(cur)) {
         cur.copy(sz);
         main.setSize(sz.x, sz.y);
@@ -58580,7 +58611,21 @@ void main(){ float d = texture2D(tD, v).x; if (d >= .999999) { gl_FragColor = ve
       }
       fin.uniforms.bk.value = P.bloomK;
       fin.uniforms.dbg.value = P.dbg;
-      pass(fin, null);
+      if (P.scale >= 1) return pass(fin, null);
+      if (!ldr) {
+        ldr = rt({ type: UnsignedByteType, format: RGBAFormat, minFilter: NearestFilter, magFilter: NearestFilter });
+        big = rt({ type: UnsignedByteType, format: RGBAFormat, minFilter: NearestFilter, magFilter: NearestFilter });
+      }
+      if (ldr.width !== sz.x || ldr.height !== sz.y) ldr.setSize(sz.x, sz.y);
+      if (big.width !== full.x || big.height !== full.y) big.setSize(full.x, full.y);
+      finL.uniforms.toneMappingExposure.value = renderer.toneMappingExposure;
+      pass(finL, ldr);
+      easu.uniforms.t.value = ldr.texture;
+      easu.uniforms.sz.value.copy(sz);
+      pass(easu, big);
+      rcas.uniforms.t.value = big.texture;
+      rcas.uniforms.sz.value.copy(full);
+      pass(rcas, null);
     };
     return P;
   }
@@ -60468,6 +60513,21 @@ void main(){ float d = texture2D(tD, v).x; if (d >= .999999) { gl_FragColor = ve
       var SKYENV = skyEnv(renderer);
       scene.environment = SKYENV;
       scene.environmentIntensity = 1;
+      var rScale = () => POST ? POST.scale * renderer.getPixelRatio() : renderer.getPixelRatio();
+      var setScale = (v) => {
+        if (POST) POST.scale = v;
+        else if (renderer.getPixelRatio() !== v) renderer.setPixelRatio(v);
+      };
+      var limFor = () => {
+        let v = null;
+        try {
+          v = localStorage.getItem("mr_fps");
+        } catch (e) {
+        }
+        const u = (/[?&]fps=(\d+)/.exec(location.search) || [])[1];
+        return u != null ? +u : v != null ? +v : QUAL === "high" ? 0 : 60;
+      };
+      var LIM = limFor();
       var POST = null;
       var postFor = (q) => q === "low" || /[?&]nopost/.test(location.search) ? null : createPost(renderer, { samples: q === "high" ? 4 : 2, ao: q === "high" });
       var STUDIO = studioEnv(renderer);
@@ -60784,8 +60844,15 @@ void main(){ float d = texture2D(tD, v).x; if (d >= .999999) { gl_FragColor = ve
         }
       }
       function setQuality(q) {
+        const sc0 = rScale(), old = POST;
         QUAL = q;
         POST = postFor(q);
+        if (old) old.dispose();
+        if (!HQ) {
+          renderer.setPixelRatio(1);
+          setScale(sc0);
+        }
+        LIM = limFor();
         try {
           localStorage.setItem("mr_q", q);
         } catch (e) {
@@ -65241,6 +65308,16 @@ void main(){ float d = texture2D(tD, v).x; if (d >= .999999) { gl_FragColor = ve
         if (e.code === "KeyK") die();
         if (e.code === "KeyB" && HERO && !e.repeat) HERO.next();
         if (e.code === "KeyG") setQuality(QN[(QN.indexOf(QUAL) + 1) % 3]);
+        if (e.code === "KeyL") {
+          const o = [60, 90, 120, 0, 30];
+          LIM = o[(o.indexOf(LIM) + 1) % o.length];
+          try {
+            localStorage.setItem("mr_fps", LIM);
+          } catch (_) {
+          }
+          toast(LIM ? "FRAME LIMIT " + LIM : "FRAME LIMIT OFF");
+          hud();
+        }
         if (e.code === "KeyM" && !e.repeat) toast(music.toggle());
         if (e.code === "Comma" || e.code === "Period") toast(music.nudge(e.code === "Comma" ? -0.1 : 0.1));
         if (e.code === "KeyV") {
@@ -65326,10 +65403,19 @@ void main(){ float d = texture2D(tD, v).x; if (d >= .999999) { gl_FragColor = ve
         }, 1300);
       }
       window.__music = music;
+      var hudA = "";
+      var hudB = null;
       function hud() {
         if (!S.gun) return;
         const c = GUNS[S.gun];
-        hudEl.innerHTML = `<b>${c.label}</b><span>${S.ammo[S.gun]} / ${c.mag}${S.loadWant ? " \xB7 loading " + GUNS[S.loadWant].label.split(" \u2014 ")[0] : ""}</span><div class=k>${PAD && PAD.on ? PAD.help() + " \xB7 graphics: " + QUAL : `M: music on/off \xB7 , . music volume \xB7 I: animation inspector \xB7 1-9 0 - / Q E / wheel: weapon (wheel while aiming: zoom level) \xB7 LMB fire${c.auto ? " (hold)" : ""} \xB7 RMB aim \xB7 R reload \xB7 WASD move \xB7 Shift sprint (any direction) \xB7 C crouch / slide while sprinting \xB7 Space jump \xB7 Space again in the air: FLY (hold = fly while held, tap = on / off, floats when empty, lands = refill) \xB7 C or Shift while flying: AIR DASH in the direction you move (burns half the jet meter) \xB7 jump at a wall while running along it: WALL RUN (Space = jump off, C = drop) \xB7 Space while climbing: wall bounce \xB7 new direction right after a jump: lurch \xB7 jump at the top of a mantle: superglide \xB7 jump into a ledge + W: mantle \xB7 W into a wall in the air: climb \xB7 H hit \xB7 K die/get up \xB7 V first/third person \xB7 F inspect (first person) \xB7 F2 developer tools \xB7 G graphics: ${QUAL}`}</div><div class=k>arms: ${S.upperAct ? S.upperAct.getClip().name.replace("_up", "") : ""} | ${S.vel.length().toFixed(1)} m/s</div>`;
+        const h = `<b>${c.label}</b><span>${S.ammo[S.gun]} / ${c.mag}${S.loadWant ? " \xB7 loading " + GUNS[S.loadWant].label.split(" \u2014 ")[0] : ""}</span><div class=k>${PAD && PAD.on ? PAD.help() + " \xB7 graphics: " + QUAL : `M: music on/off \xB7 , . music volume \xB7 I: animation inspector \xB7 1-9 0 - / Q E / wheel: weapon (wheel while aiming: zoom level) \xB7 LMB fire${c.auto ? " (hold)" : ""} \xB7 RMB aim \xB7 R reload \xB7 WASD move \xB7 Shift sprint (any direction) \xB7 C crouch / slide while sprinting \xB7 Space jump \xB7 Space again in the air: FLY (hold = fly while held, tap = on / off, floats when empty, lands = refill) \xB7 C or Shift while flying: AIR DASH in the direction you move (burns half the jet meter) \xB7 jump at a wall while running along it: WALL RUN (Space = jump off, C = drop) \xB7 Space while climbing: wall bounce \xB7 new direction right after a jump: lurch \xB7 jump at the top of a mantle: superglide \xB7 jump into a ledge + W: mantle \xB7 W into a wall in the air: climb \xB7 H hit \xB7 K die/get up \xB7 V first/third person \xB7 F inspect (first person) \xB7 F2 developer tools \xB7 G graphics: ${QUAL} \xB7 L frame limit: ${LIM || "off"}`}</div>`;
+        if (h !== hudA || !hudB || !hudB.isConnected) {
+          hudA = h;
+          hudEl.innerHTML = h + "<div class=k></div>";
+          hudB = hudEl.lastChild;
+        }
+        const d = `arms: ${S.upperAct ? S.upperAct.getClip().name.replace("_up", "") : ""} | ${S.vel.length().toFixed(1)} m/s`;
+        if (hudB.textContent !== d) hudB.textContent = d;
       }
       var clock = new Clock();
       var hudT = 0;
@@ -65352,8 +65438,38 @@ void main(){ float d = texture2D(tD, v).x; if (d >= .999999) { gl_FragColor = ve
       var drawEnd = () => {
         if (POST && !DBG.on && !window.__noR) POST.end();
       };
+      var rafT = 0;
+      var rafP = 16.7;
+      var rafK = 0;
+      var skipN = 1;
+      var lastIn = 0;
+      var gapF = 0;
+      for (const t of ["keydown", "mousedown", "mousemove", "wheel", "touchstart"]) addEventListener(t, () => {
+        lastIn = performance.now();
+      }, { passive: true, capture: true });
+      function frameGap(now) {
+        const lim = LIM ? 1e3 / LIM : 0;
+        if (window.__full || DBG.on || INS.on || PAD.on || document.pointerLockElement === canvas) return gapF = lim;
+        return gapF = Math.max(lim, !document.hasFocus() ? 1e3 / 15 : now - lastIn > 3e3 ? 1e3 / 30 : 0);
+      }
+      var STEPS = [1, 0.8, 0.7, 0.62, 0.56, 0.5, 0.45];
       function frame() {
         requestAnimationFrame(frame);
+        {
+          const now = performance.now(), d = now - rafT;
+          rafT = now;
+          if (d > 2 && d < 100) rafP += (d - rafP) * 0.04;
+          const iv = frameGap(now);
+          {
+            const w = iv / rafP;
+            if (!iv) skipN = 1;
+            else if (Math.abs(w - skipN) > 0.7) skipN = Math.max(1, Math.round(w));
+          }
+          if (skipN > 1 && !window.__hold && !window.__pause) {
+            if (++rafK < skipN) return;
+            rafK = 0;
+          }
+        }
         if (window.__hold || window.__pause) {
           clock.getDelta();
           return;
@@ -65383,20 +65499,21 @@ void main(){ float d = texture2D(tD, v).x; if (d >= .999999) { gl_FragColor = ve
         movTick(performance.now() / 1e3, Math.min(dt, 0.05));
         slotTick();
         DYN.cpu = DYN.cpu * 0.95 + (performance.now() - t0) * 0.05;
-        if (!HQ && dt < 0.25 && !STREAM && performance.now() > DYN.skip) {
+        const tgt = Math.max(16.7, LIM ? skipN * rafP : 0);
+        if (!HQ && dt < 0.25 && !STREAM && gapF <= (LIM ? 1e3 / LIM : 0) + 0.1 && performance.now() > DYN.skip) {
           DYN.ft = DYN.ft * 0.95 + dt * 1e3 * 0.05;
           if (++DYN.n > 30) {
-            const pr = renderer.getPixelRatio();
-            const lo = QUAL === "low" ? 0.45 : 0.6, now = performance.now();
-            if (DYN.ft > 19 && DYN.cpu < DYN.ft * 0.75 && pr > lo + 0.01) {
-              renderer.setPixelRatio(Math.max(lo, pr - 0.1));
+            const pr = rScale(), k = STEPS.reduce((b, v, i) => Math.abs(v - pr) < Math.abs(STEPS[b] - pr) ? i : b, 0);
+            const lo = QUAL === "low" ? 0.45 : 0.56, now = performance.now();
+            if (DYN.ft > tgt + 2.3 && DYN.cpu < DYN.ft * 0.75 && pr > lo + 0.01) {
+              setScale(Math.max(lo, STEPS[Math.min(STEPS.length - 1, k + (DYN.ft > tgt * 1.6 && now - DYN.up > 6e3 ? 2 : 1))]));
               DYN.n = 0;
               if (now - DYN.up < 6e3) {
                 DYN.wait = Math.min(12e4, DYN.wait * 2);
               }
               DYN.dn = now;
-            } else if (DYN.ft < 17.4 && pr < 1 && DYN.n > 90 && now - DYN.dn > DYN.wait) {
-              renderer.setPixelRatio(Math.min(1, pr + 0.1));
+            } else if (DYN.ft < tgt + 0.7 && pr < 1 && DYN.n > 90 && now - DYN.dn > DYN.wait) {
+              setScale(STEPS[Math.max(0, k - 1)]);
               DYN.n = 0;
               DYN.up = now;
             }
@@ -65681,7 +65798,7 @@ void main(){ float d = texture2D(tD, v).x; if (d >= .999999) { gl_FragColor = ve
           sun.position.y = man.position.y + 8;
           const g = groundAt(man.position.x, man.position.z, man.position.y);
           shadowCatch.position.set(man.position.x, g + 0.03, man.position.z);
-          CITY.lod = HQ ? 1 : MathUtils.damp(CITY.lod, MathUtils.clamp(0.55 + 0.45 * (renderer.getPixelRatio() - 0.6) / 0.4, 0.55, 1), 1, dt);
+          CITY.lod = HQ ? 1 : MathUtils.damp(CITY.lod, MathUtils.clamp(0.55 + 0.45 * (rScale() - 0.6) / 0.4, 0.55, 1), 1, dt);
           CITY.tick(DBG.on && DBG.cam || camera, S.time);
           if ((S.shN = (S.shN || 0) + 1) % 6 === 0 && CITY.ready) S.shade = CITY.cast(_shR.set(man.position.x, man.position.y + 1.5, man.position.z), SUN_DIR, 0.3, 120) ? 1 : 0;
           S.shK = MathUtils.damp(S.shK || 0, S.shade || 0, 5, dt);
@@ -66028,6 +66145,12 @@ void main(){ float d = texture2D(tD, v).x; if (d >= .999999) { gl_FragColor = ve
         DBG.start();
         window.__ORDER = ORDER;
         window.__rend = renderer;
+        window.__post = () => POST;
+        window.__pace0 = () => ({ rafP, skipN, gapF, LIM });
+        window.__setLim = (v) => {
+          LIM = v;
+        };
+        window.__scale = (v) => (v && setScale(v), rScale());
         window.__S = S;
         window.__man = man;
         window.__mixer = mixer;
